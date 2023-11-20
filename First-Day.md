@@ -1,7 +1,7 @@
-# [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset)
+## [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset)
 
-# [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
+## [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
 
-# [Single partition phylogenetic inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset)
+## [Gene tree Maximum Likelihood inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference)
 
-# [Partitioned analysis](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset)
+## [Concatenation-Partitioned Maximum Likelihood inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation-Partitioned-Maximum-Likelihood-inference)
