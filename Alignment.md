@@ -9,35 +9,65 @@ In this tutorial we will use [mafft](https://mafft.cbrc.jp/alignment/software/) 
 
 ## Alignment with mafft
 
-make sure you are in the "alignments" subfolder. 
+make sure you are in the "alignments" subfolder. There are three major "accuracy-oriented" algorithms for aligning with Mafft:
 
-for a single alignment, the command is:
+1. **L-INS-i ** (Large - Iterative Refinement method with local pairwise alignment)**: Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions. 
 
-```bash
-mafft --auto XXXX.fasta > XXX.mafft
 ```
-We have in total 100 alignments. To save some time we will only align the first 10 fasta file and download the rest
-for multiple alignments, we run the alignments with a bash for-loop:
+ooooooooooooooooooooooooooooooooXXXXXXXXXXX-XXXXXXXXXXXXXXX------------------
+--------------------------------XX-XXXXXXXXXXXXXXX-XXXXXXXXooooooooooo-------
+------------------ooooooooooooooXXXXX----XXXXXXXX---XXXXXXXooooooooooo-------
+--------ooooooooooooooooooooooooXXXXX-XXXXXXXXXX----XXXXXXXoooooooooooooooooo
+--------------------------------XXXXXXXXXXXXXXXX----XXXXXXX------------------
+```
+
+
+1. **E-INS-i (Express - Iterative Refinement method with local pairwise alignment). This approach is suitable for sequences containing large unalignable regions in the middle of the sequences as shown in the alignment below. It is recommended for <200 sequences.
+
+```
+oooooooooXXX------XXXXooooooooooo---------------oooooooXXXXXooooooooooooooooo--oooooooooooooooo
+---------XXXXX----XXXXoooooooooooooooooooooooooooooooooXXXXX-ooooooooooooooooooooooo-----------
+oooooooo-XXXXX----XXXX---------------------------------XXXXX---oooooooooo--oooooooooooo--------
+---------XXXXXX---XXXX---------------------------------XXXXX-----------------------------------
+---------XXXXXXXXXXXXX---------------------------------XXXXX-----------------------------------
+---------XX-------XXXX---------------------------------XXXXX-----------------------------------
+```
+
+
+3. **G-INS-i (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the Needleman-Wunsch algorithm. It is suitable for sequences of similar lengths as shown below. 
+
+```
+XXXXXXXXXXX-XXXXXXXXXXXXXXX
+XX-XXXXXXXXXXXXXXX-XXXXXXXX
+XXXXX----XXXXXXXX---XXXXXXX
+XXXXX-XXXXXXXXXX----XXXXXXX
+XXXXXXXXXXXXXXXX----XXXXXXX
+```
+
+For more details check [here](https://mafft.cbrc.jp/alignment/software/manual/manual.html) and [here](https://mafft.cbrc.jp/alignment/software/algorithms/algorithms.html). 
+
+We will use the L-INS-i algorithm for our alignments:
 
 ```bash
-for i in `ls ../data/*fasta | head -n 10`; do mafft --auto $i > $i.mafft
+mafft --localpair --maxiterate 1000 XXXX.fasta > XXX.mafft
+```
+
+```bash
+for i in *fasta; do mafft --localpair --maxiterate 1000 $i > $i.mafft
 mv ../data/*mafft .
-wget XXX
 ```
 
 Use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments in the terminal:
 
 ```bash
-alan cds10010_intron1.fasta.mafft
+alan XXXX.mafft
 ```
 
 # Alignment Filtering
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary, and hence trimming should be used cautiously.
 
-A sensible way of assessing the best level and type of filtering for your data is to quantify a
-
-We will follow a very mild trimming approach that has proven to be the least consequential in terms of biasing the results aiming to remove sites that are represented by a small portion of the taxa involved in the alignment. This usually corresponds to the most gappy regions of the alignment and consequently, the hardest to align. We will remove extremely divergent sequences that possibly signal data errors and also sequences and loci with mostly missing data.
+We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will also remove sequences and loci with mostly missing data.
 
 Convert fasta files to phylip: 
 
@@ -80,3 +110,5 @@ mv filtered data to the folder "filtered-alignments"
 ```bash
 mv *keep ../filtered-alignments/
 ```
+
+**Q: How many loci and sequences were removed?**
