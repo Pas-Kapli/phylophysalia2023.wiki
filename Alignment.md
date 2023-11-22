@@ -1,5 +1,3 @@
-# Alignment
-
 ## Background
 Identifying homologous residues across genes entails aligning the genes, through the addition of gaps within the sequences so that, in the final multiple sequence alignment, the residues in each column of the alignment should have descended from the same ancestral residue.
 
