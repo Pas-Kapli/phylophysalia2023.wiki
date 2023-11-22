@@ -61,7 +61,7 @@ In this case the outgroup is XXXX and if we want to output rooted phylogenies we
  raxml-ng --msa geneXXX --model GTR+G --prefix T2 --threads 2 --outgroup XXXX
 
 # IQTree command:
-# iqtree -s geneXXX -m GTR+G -pre T2s -T 2 -o XXXX -seed $RANDOM
+# iqtree -s geneXXX -m GTR+G -pre T2s -T 2 -o XXXX
 ```
 
 
@@ -109,23 +109,28 @@ for i in *genes; do raxml-ng --all --msa ${i} --model GTR+G --threads 2 --bs-tre
 
 ### Model selection & tree inference
 
-with IQtree it is possible to run model selection prior to the phylogenetic inference
+with IQtree it is possible to run model selection prior to the phylogenetic inference. If we don't define the model with the `-m` option IQtree will automatically run model selection prior to the phylogenetic inference. 
 
 ```bash
-iqtree XXXX
+iqtree -s XXX
 ```
 
 for all our alignments:
 
 ```bash
-for i in *; do iqtree XXXX; done
+for i in *; do iqtree -s XXX; done
 ```
 
-### Calculate average bootstrap support per gene:
+Try now with a Maximum likelihood tree instead of a parsimony starting tree:
 
 ```bash
-
+for i in *; do iqtree -s XXX -g YYY; done
 ```
 
-Q1 Is bootstrap support better for the genetrees run under GTR+G for all genes or the best fitting model selected by iqtree?
+Try also with a random set of trees:
 
+```bash
+for i in *; do iqtree -s XXX -g YYY; done
+```
+
+** Q: Does the best fitting model change with respect to the starting tree?**
