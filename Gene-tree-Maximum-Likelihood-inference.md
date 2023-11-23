@@ -4,10 +4,10 @@ In the next steps, we will perform phylogenetic inference under Maximum likeliho
 cd phylo
 ```
 
-### Getting help
+## Getting help
 `--help` option displays the help menu (you can also run RAxML-NG without parameters).
 
-### Data and Model
+## Data and Model
 
 We have to specify our data and model in all RAxML-NG commands.
 `--msa` <FILE> option (required) specifies alignment
@@ -18,12 +18,18 @@ RAxML-NG supports alignments in FASTA and PHYLIP formats. By default, RAxML-NG w
 
 Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. 
 
-### Output
+## Output
 `--prefix` <NAME> option (optional) adds prefix to output files.
 
-RAxML-NG will generate several output files. Use the `--prefix` <NAME> option to avoid overwriting them.
+RAxML-NG will generate several output files. We will use the `--prefix` <NAME> option to avoid overwriting them.
 
-### Checking your data
+The main output files that we will be looking into are: 
+1. `prefix.raxml.bestTree` which contains the ML tree
+2. `prefix.raxml.log` which contains the screen log with all the important information for your run
+3. `prefix.raxml.support` the best-scoring ML tree with bootstrap support values
+For more details on output files check [here](https://github.com/amkozlov/raxml-ng/wiki/Output:-files-and-settings)
+
+## Checking your data
 
 Use the `--check` command to check/optimize your dataset.
 
@@ -33,18 +39,17 @@ Use the `--check` command to check/optimize your dataset.
 raxml-ng --check --msa concatenated.fas --model GTR+G --prefix T1
 ```
 
-### Running ML search
+## Running ML search
 
 `--search` conducts a heurstic search for the ML tree
 
 By default, `--search` will perform 20 tree searches using 10 random and 10 parsimony-based starting trees, and pick the best-scoring topology. 
-(You can add the `--seed SPECIFIC NUMBER` option for reproducibility.
 
 ```bash
- raxml-ng --msa geneXXX --model GTR+G --prefix T2 --threads 2
+ raxml-ng --msa geneXXX --model GTR+G --prefix T2
 
 # IQTree command:
-# iqtree -s geneXXX -m GTR+G -pre T2s -T 2
+# iqtree -s geneXXX -m GTR+G -pre T2iq
 ```
 
 ## Outgroup rooting
@@ -53,78 +58,105 @@ The `--outgroup sp1,sp2,..` option specifies outgroups when drawing a tree
 
 The outgroup can be a single taxon or a list of taxa which form a monophyletic group.
 
-_Please note that outgroup rooting is just a drawing option and will not affect tree inference process or score in any way!_
+_Please note that outgroup rooting is just a drawing option and will not affect the tree inference process or score in any way!_
 
-In this case the outgroup is XXXX and if we want to output rooted phylogenies we would run the analysis:
+In this case, the outgroup is XXXX and if we want to output rooted phylogenies we would run the analysis:
 
 ```bash
- raxml-ng --msa geneXXX --model GTR+G --prefix T2 --threads 2 --outgroup XXXX
+ raxml-ng --msa geneXXX --model GTR+G --prefix T3 --outgroup XXXX
 
 # IQTree command:
-# iqtree -s geneXXX -m GTR+G -pre T2s -T 2 -o XXXX -seed $RANDOM
+# iqtree -s geneXXX -m GTR+G -pre T3iq -o XXXX
 ```
+** We will not be using the outgroup option in the rest of the tutorial. **
 
-### Bootstrapping
-
-with the argument `--bootstrap` we activate non-parametric bootstrap analysis. 
-
-```
-raxml-ng --bootstrap --msa geneXXX --model GTR_G --bs-trees 100 --prefix T3 --seed $RANDOM --threads 2
-```
-
-_In your real analysis you can do even 1000 if it is computationally sensible._
-
-The argument `--support` maps bootstrap values on the ML tree
-
-We can map bootstrap values onto the best-scoring/best-known ML tree. We will use the ML tree obtained in the run T2:
-
-```
-raxml-ng --support --tree T2.raxml.bestTree --bs-trees T3.raxml.bootstraps --prefix T4 --threads 2
-```
-
-We can use a tree viewer (e.g., figtree or seaview) to visualize the ML tree with mapped bootstrap values 
-
-SEAVIEW FIGURE
-
-### Running ML search and bootstrap analysis in one step
+## Running ML search and bootstrap analysis in one step
 
 The `--all` command runs both ML search and bootstrap analysis;
 
 ```bash
-raxml-ng --all --msa geneXXX --model GTR+G --threads 2 --bs-trees 100
+raxml-ng --all --msa geneXXX --model GTR+G --bs-trees 100 -prefix T4
 
-# IQTree
-# iqtree xxx
+# IQTree command:
+# iqtree -s geneXXX -m GTR+G -pre T4iq -b 100
 ```
 
-### Run the same analysis for all our alignments
+## Run the same analysis for all alignments
+
+notice that if you do not specify the `-prefix` option the output files will be named after the locus name. 
 
 ```bash
-for i in *genes; do raxml-ng --all --msa ${i} --model GTR+G --threads 2 --bs-trees 100
+for i in *genes; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
 
-# IQTree
-# iqtree xxx
+# IQTree command:
+# for i in *genes; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
 ```
 
-### Model selection & tree inference
-
-with IQtree it is possible to run model selection before the phylogenetic inference
+Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, it will still take a long time. If you have several threads available in your computer or server you can use the `parallel` command instead:
 
 ```bash
-iqtree XXXX
+
+ls *loci > alignment_names.txt
+
+parallel --jobs 20 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100" < alignment_names.txt
+```
+
+In the above example, I would run 20 of my analyses at the same time. When each of the initial 20 would finish another one would start running, until there is no other alignment left. 
+
+Given that there are many of us and the computational resources are limited for the workshop we will download the data from XXXhereXXX
+
+```bash
+wget XXX
+```
+
+Let's now see the average bootstrap support per locus:
+
+```bash
+for i in *support; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
+
+# IQTree command:
+# the same for loop as above but instead of "*support" we would need to use "*contree"
+```
+
+**Q: How are the average bootstrap values? Can you imagine the reasons why?**
+
+## Model selection & tree inference
+
+With IQtree it is possible to run model selection before the phylogenetic inference. 
+In fact, it is the default action of the program if there is no model flag `-m` in the command.
+
+```bash
+iqtree -s XXXlocus
 ```
 
 for all our alignments:
 
 ```bash
-for i in *; do iqtree XXXX; done
+for i in *; do iqtree -s XXXX; done
 ```
 
-### Calculate average bootstrap support per gene:
+The default option in iqtree is to compare the likelihood or BIC/AIC scores among different models assuming a parsimony starting tree. The model with the highest BIC score is selected as the best-fitting model. 
+
+Store the best-fitting model for all your loci:
 
 ```bash
-
+grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" "
 ```
 
-## **Q1 Is bootstrap support better for the genetrees run under GTR+G for all genes or the best fitting model selected by iqtree?**
+Let's now do the model selection but this time using the ML tree that we calculated before and also collect the best-fit models
+
+```bash
+iqtree XXXX
+grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" "
+```
+
+Finally, let's do the model selection using a random tree and collect the best-fit models:
+
+```bash
+create random trees based on the alignment
+iqtree XXXX
+grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" "
+```
+
+**Q: Does the tree used for model selection affect the inference of the best-fitting model?**
 
