@@ -47,11 +47,11 @@ For more details check [here](https://mafft.cbrc.jp/alignment/software/manual/ma
 We will use the L-INS-i algorithm for our alignments:
 
 ```bash
-mafft --localpair --maxiterate 1000 XXXX.fasta > XXX.mafft
+mafft --localpair --maxiterate 1000 --preservecase XXXX.fasta > XXX.mafft
 ```
 
 ```bash
-for i in *fasta; do mafft --localpair --maxiterate 1000 $i > $i.mafft
+for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft
 mv ../data/*mafft .
 ```
 
