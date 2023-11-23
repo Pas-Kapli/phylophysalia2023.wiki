@@ -1,12 +1,26 @@
 # Data
 
+The Lacertidae are the family of the wall lizards or also known as true lizards, or sometimes simply lacertas, which are native to Afro-Eurasia. It is a diverse family with about 360 species in 39 genera. They represent the most common reptile group in Europe.
+
+There have been several attempts to unravel the relationships among the lacertid genera based on both, genetic, and morphological markers. However, most phylogenetic inference efforts to date yielded unresolved or conflicting topologies. The most problematic relationships in the family are those among the 19 Lacertini genera that mostly occur across Eurasia. All attempts to unravel the relationships among its genera resulted in topologies with small internal, and long external branches, thus, resembling a “bush”.
+
+For our tutorial, we will use a subset of the most recent publication on the Lacertini relationships by [Garcia-Porta et al, 2019](https://www.nature.com/articles/s41467-019-11943-x). In this study, they performed RNA-seq and identified orthologous sequences based on a previously compiled set of markers across vertebrates. 
+
+<img src="https://github.com/Pas-Kapli/phylophysalia2023/blob/9f007995c7283a619590b072804e05e919b790ec/lacertidae.png" class="centerImage" alt="drawing" width="400"/>
+<br/>
+
+The total amount of loci was 6269 and the relevant phylogeny 
+is shown in the Figure above in panel a. 
+For practical reasons, we will use a subset of 50 loci for 
+20 samples corresponding to 18 species and 17 genera.</p></td>
+
 # Pre-processing
 
 Prepare the folders that we will be using throughout the tutorial
 
 ```bash
-mkdir birds-exerc
-cd birds-exerc
+mkdir lizard-exercise
+cd lizard-exercise
 mkdir data alignments scripts concatenation phylo
 cd data 
 wget XXXX
