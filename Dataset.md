@@ -1,4 +1,4 @@
-# Data
+## Data
 
 The Lacertidae are the family of the wall lizards or also known as true lizards, or sometimes simply lacertas, which are native to Afro-Eurasia. It is a diverse family with about 360 species in 39 genera. They represent the most common reptile group in Europe.
 
@@ -9,12 +9,10 @@ For our tutorial, we will use a subset of the most recent publication on the Lac
 <img src="https://github.com/Pas-Kapli/phylophysalia2023/blob/9f007995c7283a619590b072804e05e919b790ec/lacertidae.png" class="centerImage" alt="drawing" width="400"/>
 <br/>
 
-The total amount of loci was 6269 and the relevant phylogeny 
-is shown in the Figure above in panel a. 
-For practical reasons, we will use a subset of 50 loci for 
-20 samples corresponding to 18 species and 17 genera.</p></td>
+The total amount of loci was 6269 and the relevant phylogeny is shown in the Figure above in panel a. 
+For practical reasons, we will use a subset of 50 loci for 20 samples corresponding to 18 species and 17 genera (compared to the original data shown in a in the figure above we have removed the two most distant outgroup _Gallotia_ and _Psammodromus_ and two problematic taxa _Hellenolacerta_ and one of the _Podarcis liolepis_ samples) .
 
-# Pre-processing
+## Pre-processing
 
 Prepare the folders that we will be using throughout the tutorial
 
