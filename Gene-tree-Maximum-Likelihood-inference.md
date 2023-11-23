@@ -1,6 +1,4 @@
-# Maximum likelihood analysis with RAxML-NG/IQTree
-
-In the next steps we will perform phylogenetic inference under Maximum likelihood. There are two very popular tools for this task [RAxML-ng](https://github.com/amkozlov/raxml-ng) and [IQtree](https://github.com/iqtree). The two tools are very similar in their core functions and should provide identical results under identical parameters. We will be using RAxML as the main tool for the tutorial but the equivalent IQtree commands will also be provided throughout the exercise (except when there is no correspondence among the two tools). 
+In the next steps, we will perform phylogenetic inference under Maximum likelihood. There are two very popular tools for this task [RAxML-ng](https://github.com/amkozlov/raxml-ng) and [IQtree](https://github.com/iqtree). The two tools are very similar in their core functions and should provide identical results under identical parameters. We will be using RAxML as the main tool for the tutorial but the equivalent IQtree commands will also be provided throughout the exercise (except when there is no correspondence among the two tools). 
 
 ```bash
 cd phylo
@@ -11,26 +9,28 @@ cd phylo
 
 ### Data and Model
 
-So we have to specify our data and model in all RAxML-NG commands.
+We have to specify our data and model in all RAxML-NG commands.
 `--msa` <FILE> option (required) specifies alignment
 
 RAxML-NG supports alignments in FASTA and PHYLIP formats. By default, RAxML-NG will try to automatically detect alignment format based on the file contents. 
 
 `--model` <MODEL> option (required) specifies the model of evolution in the case of analysing a single locus. Examples of possible models are GTR+G for nucleotide data, JTT+G for aa data and BIN for binary data.
 
+Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. 
+
 ### Output
 `--prefix` <NAME> option (optional) adds prefix to output files.
 
-RAxML-NG will generate several output files. Use the `--prefix` <NAME> option to avoid over-writing them.
+RAxML-NG will generate several output files. Use the `--prefix` <NAME> option to avoid overwriting them.
 
-### Checking/optimizing your data
+### Checking your data
 
 Use the `--check` command to check/optimize your dataset.
 
 `--check` command checks that the MSA can actually be read and doesn’t contain sites with only undetermined characters or sequences with undetermined characters or duplicate taxon names, etc. etc. If the problems are found, a “cleaned” file is written.
 
 ```bash
-raxml-ng --check --msa concatenated.fas --model partitions.txt --prefix T1
+raxml-ng --check --msa concatenated.fas --model GTR+G --prefix T1
 ```
 
 ### Running ML search
@@ -61,9 +61,8 @@ In this case the outgroup is XXXX and if we want to output rooted phylogenies we
  raxml-ng --msa geneXXX --model GTR+G --prefix T2 --threads 2 --outgroup XXXX
 
 # IQTree command:
-# iqtree -s geneXXX -m GTR+G -pre T2s -T 2 -o XXXX
+# iqtree -s geneXXX -m GTR+G -pre T2s -T 2 -o XXXX -seed $RANDOM
 ```
-
 
 ### Bootstrapping
 
@@ -109,28 +108,23 @@ for i in *genes; do raxml-ng --all --msa ${i} --model GTR+G --threads 2 --bs-tre
 
 ### Model selection & tree inference
 
-with IQtree it is possible to run model selection prior to the phylogenetic inference. If we don't define the model with the `-m` option IQtree will automatically run model selection prior to the phylogenetic inference. 
+with IQtree it is possible to run model selection before the phylogenetic inference
 
 ```bash
-iqtree -s XXX
+iqtree XXXX
 ```
 
 for all our alignments:
 
 ```bash
-for i in *; do iqtree -s XXX; done
+for i in *; do iqtree XXXX; done
 ```
 
-Try now with a Maximum likelihood tree instead of a parsimony starting tree:
+### Calculate average bootstrap support per gene:
 
 ```bash
-for i in *; do iqtree -s XXX -g YYY; done
+
 ```
 
-Try also with a random set of trees:
+## **Q1 Is bootstrap support better for the genetrees run under GTR+G for all genes or the best fitting model selected by iqtree?**
 
-```bash
-for i in *; do iqtree -s XXX -g YYY; done
-```
-
-** Q: Does the best fitting model change with respect to the starting tree?**
