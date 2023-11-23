@@ -20,7 +20,7 @@ RAxML-NG supports alignments in FASTA and PHYLIP formats. By default, RAxML-NG w
 
 Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. 
 
-## Output naming
+## Output prefix
 `--prefix` <NAME> option (optional) adds prefix to output files.
 
 RAxML-NG will generate several output files. We will use the `--prefix` <NAME> option to avoid overwriting them.
@@ -35,6 +35,8 @@ Use the `--check` command to check/optimize your dataset.
 raxml-ng --check --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T1
 ```
 This command produces a single log file (T1.raxml.log) that contains the screen output, which inform us that the alignment was successfully parsed.
+
+***
 
 ## Running ML search
 
@@ -76,6 +78,8 @@ raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean
 # iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
 ```
 ** We will not be using the outgroup option in the rest of the tutorial. **
+
+***
 
 ## Running ML search and bootstrap analysis in one step
 
@@ -155,6 +159,8 @@ mkdir raxml-gene-trees
 mv *.raxml.* raxml-gene-trees
 ```
 
+***
+
 ## Model selection & tree inference
 
 With IQtree it is possible to run model selection before the phylogenetic inference. 
@@ -230,6 +236,16 @@ grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " > modsel3.txt
 mkdir iqtree-gene-trees-modsel3
 mv *.keep.* iqtree-gene-trees-modsel3/
 ```
+
+Compare the best-fitting models from each of the three runs:
+
+```bash 
+paste -d" " modsel1.txt modsel2.txt modsel3.txt
+
+# Download the results
+wget XXX
+```
+
 
 **Q: Does the tree used for model selection affect the inference of the best-fitting model?**
 
