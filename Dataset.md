@@ -19,7 +19,7 @@ Prepare the folders that we will be using throughout the tutorial
 ```bash
 mkdir lizard-exercise
 cd lizard-exercise
-mkdir data alignments scripts concatenation phylo
+mkdir data alignments scripts concatenation phylo filtered-alignments
 cd scripts
 wget XXXX
 cd ../data 
