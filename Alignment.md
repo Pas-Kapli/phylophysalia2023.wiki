@@ -47,18 +47,30 @@ For more details check [here](https://mafft.cbrc.jp/alignment/software/manual/ma
 We will use the L-INS-i algorithm for our alignments:
 
 ```bash
-mafft --localpair --maxiterate 1000 --preservecase XXXX.fasta > XXX.mafft
+# Make sure you are in the "data" repository 
+pwd
+# This should return:
+~/lizard-exercise/data
+
+# If you are in the right folder run mafft
+
+mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta.mafft
+
+# with "--preservecase" we maintain the upper lower case of the sequences, if this is not defined mafft will convert all sequences to lower case.
 ```
+
+Now let's run mafft for all our loci:
 
 ```bash
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft
-mv ../data/*mafft .
+mv *mafft ../alignments
+cd ../alignments
 ```
 
 Use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments in the terminal:
 
 ```bash
-alan XXXX.mafft
+alan locus_1.fasta.mafft
 ```
 
 ## Alignment Filtering
@@ -69,20 +81,16 @@ We will follow a very mild trimming approach that aims to remove extremely diver
 
 Convert fasta files to phylip: 
 
-```bash
-for i in *mafft; do ../scripts/fasta_to_phylip.py $i; done
-```
-
 Step 1: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here galGal!)
 
 ```bash
-for i in *phylip; do ../scripts/remove_alien_fasta.py $i 0.4; done
+for i in *mafft; do ../scripts/remove_alien_fasta.py $i 0.4; done
 ```
 
 Step 2: remove sequences that have >50% missing data.
 
 ```bash
-for i in *phylip_filt.txt; do ../scripts/filter_gappy_taxa.py $i 0.5; done
+for i in *filt.txt; do ../scripts/filter_gappy_taxa.py $i 0.5; done
 ```
 
 Step 3: remove columns with no states (all gaps).
@@ -97,10 +105,10 @@ Step 4: remove loci that comprise >50% of columns with missing data.
 for i in *clean0; do ../scripts/identify_nongappy_loci.py $i 0.5; done
 ```
 
-tidy up:
+Tidy up:
 
 ```bash
-rm *phylip *phylip_filt.txt *phylip_filt.txt.nogappy *phylip_filt.txt.nogappy.clean0
+rm *filt.txt *nogappy *clean0
 ```
 
 mv filtered data to the folder "filtered-alignments"
