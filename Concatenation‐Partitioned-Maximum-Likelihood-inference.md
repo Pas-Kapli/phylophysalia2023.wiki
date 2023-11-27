@@ -38,8 +38,10 @@ So far we were assuming the default of raxml which is the `scaled` branch length
 ```bash
 raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix T5
 
-# IQtree command
-# iqtree -s concatenated.fas -m partitions.txt -pre iqtree-T5 -b 100
+# IQtree command for running under the "GTR+G" model
+# iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T5 -b 100
+# IQtree command for running under the best fitting model
+# iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T6 -b 100 -MFP
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
