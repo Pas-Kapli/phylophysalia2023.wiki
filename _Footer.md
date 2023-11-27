@@ -1,1 +1,1 @@
-[First day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day)
+[First day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day) | [Next: Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
