@@ -18,7 +18,11 @@ RAxML-NG supports alignments in FASTA and PHYLIP formats. By default, RAxML-NG w
 
 `--model` <MODEL> option (required) specifies the model of evolution in the case of analysing a single locus. Examples of possible models are GTR+G for nucleotide data, JTT+G for aa data and BIN for binary data.
 
-Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. 
+Selecting a suitable substitution model is not a straightforward task. The conventional approach involves employing automated model selection methods that maximize the likelihood of a given topology. Despite being a widely adopted practice in phylogenetic inference, some studies challenge this practice and show that for nucleotide data using the most complex model (GTR+G) is expected to be as efficient as using the best fitting model based on model selection ([Abadi et al., 2019](https://www.nature.com/articles/s41467-019-08822-w), [Darriba and Posada, 2015](https://www.biorxiv.org/content/10.1101/023978v2)).
+
+For amino acid data, model selection is even less straightforward given our poor understanding of amino acid exchangeability rules and thus the use of empirical matrices. Recent studies show that automated aa model selection is not necessarily associated with phylogenetic tree accuracy ([Spielman, 2020](https://academic.oup.com/mbe/article/37/7/2110/5810088)) while [Del Amparo and Arenas, 2022](https://academic.oup.com/mbe/article/39/7/msac144/6628884?login=true) showed that using the best fitting aa model leads to more accurate reconstruction of ancestral states. 
+
+Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. In an empirical dataset like here we cannot possibly evaluate the effect of the model specification on the resulting phylogeny because we don't know the true relationships. We can however assess some aspects of model selection. 
 
 ## Output prefix
 `--prefix` <NAME> option (optional) adds prefix to output files.
@@ -242,11 +246,11 @@ Compare the best-fitting models from each of the three runs:
 ```bash 
 paste -d" " modsel1.txt modsel2.txt modsel3.txt
 
-# Download the results
+# Download the results if you prefer
 wget XXX
 ```
 
-
 **Q: Does the tree used for model selection affect the inference of the best-fitting model?**
+
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
