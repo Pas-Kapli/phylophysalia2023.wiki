@@ -1,0 +1,147 @@
+BPP implements two models of gene flow, the **mutlispecies coalescent with introgression (MSC-I)** (see Flouri et al. 2020) and the **multispecies coalescent with migration (MSC-M)** model (see Flouri et al. 2023).
+
+## Multispecies coalescent with introgression (MSC-I) model
+
+The MSC-I model allows episodic (one-off) introgression between species or populations. At the moment only the A00 analysis is available. In other words, the user has to specify the number of introgression events, their direction, and the populations involved. The program will then estimate the parameters in the MSC-I model using MCMC. We are working on implementing MCMC moves that change the MSC-I model.
+The four types of MSC-I models that are implemented are illustrated in the figure below.
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-models-0.png)
+
+* In model (a), two parental species *SH* and *TH* merge to form a hybrid species *H*, at time *&tau;<sub>H</sub>*
+* In model (b), there is introgression from species *RSA* to species *THC* at time &tau;<sub>H</sub> = &tau;<sub>S</sub>, with introgression probability &phi;.
+* In (c), species *RSA* and *RTB* come into contact to form hybrid species *H* at time &tau;<sub>S</sub>=&tau;<sub>H</sub>=&tau;<sub>T</sub>, which evolves into species *C*, while the two parent species become *A* and *B*.
+* In (d), bidirectional introgression occurs between species *RXA* and *RYB* at time &tau;<sub>X</sub> = &tau;<sub>Y</sub>, with introgression probabilities &phi;<sub>X</sub> and &phi;<sub>Y</sub>.
+
+The MSC-I model involves three types of parameters: the **species divergence or hybridization times** (&tau;s), the **population size** parameters (&theta;s), and the **introgression probabilities** (&phi;s).
+
+The following illustration shows an example of an MSC-I model with one embedded gene tree.
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-example.png)
+
+### Specifying an MSC-I model
+
+Even with a single introgression event, constructing an extended newick format for the MSC-I model can be tedious. BPP provides a simple tool for specifying the introgression events on a binary species tree using source and target branches, and prints out the extended newick notation for the MSC-I model.
+The command works by providing a text file with the specifications of the model, an
+
+```bash
+bpp --msci-create msci.txt
+```
+
+The following block `msci.txt` file provides the instructions for constructing model (a).
+```
+tree (A,(B,C));
+define T as B,C
+define R as A,B
+hybridization R A, T C as S H tau=yes,yes phi=0.10
+```
+Another way of producing model (a) is to specify the inner node labels directly on the species tree instead of using the `define` directives:
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=yes,yes phi=0.10
+```
+We can construct model (b) using the following definition:
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=no,yes phi=0.10
+```
+
+For model (c):
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=no,no phi=0.4
+```
+
+For model (d):
+```
+tree (A,B)R;
+bidirection A R, B R as X Y phi=0.1,0.2
+```
+
+Below you can see the newick formats for the four models:
+```
+Model A: ((H[&phi=0.100000,tau-parent=yes],A)S, (B,(C)H[&phi=0.900000,tau-parent=yes])T)R;
+Model B: ((H[&phi=0.100000,tau-parent=no],A)S, (B,(C)H[&phi=0.900000,tau-parent=yes])T)R;
+Model C: ((H[&phi=0.400000,tau-parent=no],A)S, (B,(C)H[&phi=0.600000,tau-parent=no])T)R;
+Model D: ((A,Y[&phi=0.200000])X, (B,X[&phi=0.100000])Y)R;
+```
+
+### BPP Control file
+
+We use the same control file as for the A00 MSC analyses with the following two changes:
+
+1. We specify the MSC-I model instead of a binary tree for the `species&tree` tag.
+
+2. We introduce a new keyword `phiprior = a b` which specifies a Beta(a,b) prior for the introgression probability parameter.
+
+## Multispecies coalescent with migration (MSC-M) model
+
+In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration model) allows for continuous migration between populations or species. The following figure illustrates the differences between the MSC-I and the MSC-M model in terms of model specification, parameters and the embedded gene trees.
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-mscm.png)
+
+From left to right: (a) MSC-I model, (b) MSC-M model, (c) MSC-I model from (a) with an embedded gene tree, (d) MSC-M model from (b) with embedded gene tree.
+
+BPP implements two flavours of the MSC-M model:
+1. A basic MSC-M model with gamma priors on migration rates
+2. A model of variable migration rates among loci.
+
+We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration. We specify migrations on the species tree using the keyword `migration` and the optional keyword `migprior`. 
+
+### Basic MSC-M model and gamma priors on migration rates
+
+Suppose we have the following balanced species tree:
+```
+species&tree = 4 A B C D
+                 2 2 2 2
+                 ((A,B)S, (C,D)T)R;
+
+migration = 2 200
+migration = 2
+            A C
+            S C
+```
+
+The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* commkon ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
+The `migration` line specifies 2 migration events, from the source population $A$ to the target population $C$, and from $S$ to $C$, with migration rates $M_{AC}$ and $M_{SC}$.
+
+The migration rate $M_{AC}=m_{AC}N_C$ is the expected number of immigrants in population $C$ that are from population $A$ per generation under the real-world view with time running forward, where $m_{AC}$ is the proportion of immigrants in population $C$ that are from population $A$.
+
+The keyword `migprior` specifies a default gamma prior for all migration rates. Here, both $M_{AC}$ $M_{SC}$ are assigned the gamma prior $G(2,200)$, with prior mean 2/200=0/01.
+
+Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification takes precedence. For example, if we specify
+
+```
+migprior = 2 200
+migration = 2
+            A C 2 100
+            S C
+```
+
+the priors are $M_{AC} \sim G(2,100)$ with the prior mean 0.02 and $M_{SC} \sim G(2,200)$ from the default prior specified by `migprior`.
+
+### Model of variable migration rates among loci
+
+In this model, the migration rate $M_i$ at each locus $i$ varies according to a gamma distribution $M_i \sim G(\alpha_M,\alpha_M / \overline{M})$, with shape parameter $\alpha_M$ while the mean rate $\overline{M}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_M$ is a parameter that characterize the variation of $M_i$ among loci, with a small $\alpha_M$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_M$ meaning nearly constant migration rates among loci (with $\alpha_M = \inf$ meaning that all loci have the same rate).
+
+```
+ migprior = 2 200
+migration = 2
+            A C 2 100 5
+            S C         
+```
+
+In the above example, $M_{SC}$ is applied to all loci with the default prior $G(2,200)$, but $M_{AC}$ varies among loci according to the shape parameter $\alpha_M = 5$, and the mean rate for all loci $\overline{M}_{AC}$ is assigned the gamma prior $G(2,100)$.
+
+#### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+
+## References
+
+* Flouri T., Jiao X., Rannala B., Yang Z. (2020)
+**A Bayesian Implementation of the Multispecies Coalescent Model with Introgression for Phylogenomic Analysis.**
+*Molecular Biology and Evolution*, 37(4):1211-1223.
+doi:[10.1093/molbev/msz296](https://doi.org/10.1093/molbev/msz296)
+
+* Flouri T., Jiao X., Huang J., Rannala B., Yang Z. (2023)
+**Efficient Bayesian inference under the multispecies coalescent with migration.**
+*Proceedings of the National Academy of Sciences*, 120(44):e2310708120.
+doi:[10.1073/pnas.2310708120](https://doi.org/10.1073/pnas.2310708120)
