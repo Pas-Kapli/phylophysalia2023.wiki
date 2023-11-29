@@ -3,13 +3,13 @@ Identifying homologous residues across genes entails aligning the genes, through
 
 The most commonly used methods adopt the progressive approach, including Muscle, Clustal and MAFFT. These methods first make a rough estimate of how similar each pair of sequences is and use this information to produce an approximate guide tree of relationships between sequences. They then build up the alignment by first aligning the most similar pair of sequences and progressively adding more distantly related sequences, according to the guide tree, to this fixed alignment. The major drawback of this approach is that the alignment errors early on propagate throughout the alignment of all sequences. To address this problem most of these aligners include refinement steps, in which they improve the guide tree and subsequently the alignment.
 
-In this tutorial we will use [mafft](https://mafft.cbrc.jp/alignment/software/) that has been shown across several independent studies to perform consistently better (EXAMPLE PAPERS)
+In this tutorial we will use [mafft](https://mafft.cbrc.jp/alignment/software/) that has been shown across several independent studies to perform consistently better.
 
 ## Alignment with mafft
 
 make sure you are in the "alignments" subfolder. There are three major "accuracy-oriented" algorithms for aligning with Mafft:
 
-1. **L-INS-i ** (Large - Iterative Refinement method with local pairwise alignment)**: Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions. 
+1. **L-INS-i** (Large - Iterative Refinement method with local pairwise alignment)**: Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. **In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions.** 
 
 ```
 ooooooooooooooooooooooooooooooooXXXXXXXXXXX-XXXXXXXXXXXXXXX------------------
@@ -20,7 +20,7 @@ ooooooooooooooooooooooooooooooooXXXXXXXXXXX-XXXXXXXXXXXXXXX------------------
 ```
 
 
-1. **E-INS-i (Express - Iterative Refinement method with local pairwise alignment). This approach is suitable for sequences containing large unalignable regions in the middle of the sequences as shown in the alignment below. It is recommended for <200 sequences.
+1. **E-INS-i** (Express - Iterative Refinement method with local pairwise alignment). This approach is suitable for sequences containing large unalignable regions in the middle of the sequences as shown in the alignment below. It is recommended for <200 sequences.
 
 ```
 oooooooooXXX------XXXXooooooooooo---------------oooooooXXXXXooooooooooooooooo--oooooooooooooooo
@@ -32,7 +32,7 @@ oooooooo-XXXXX----XXXX---------------------------------XXXXX---oooooooooo--ooooo
 ```
 
 
-3. **G-INS-i (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the Needleman-Wunsch algorithm. It is suitable for sequences of similar lengths as shown below. 
+3. **G-INS-i** (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the Needleman-Wunsch algorithm. It is suitable for sequences of similar lengths as shown below. 
 
 ```
 XXXXXXXXXXX-XXXXXXXXXXXXXXX
@@ -65,23 +65,29 @@ Now let's run mafft for all our loci:
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft
 mv *mafft ../alignments
 cd ../alignments
+
+# Download the alignments if you did not manage to run them:
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
+# tar -xvzf alignments.tar.gz
+# rm alignments.tar.gz
 ```
 
-Use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments in the terminal:
+Use alan to display one of the alignments in the terminal:
 
 ```bash
 alan locus_1.fasta.mafft
 ```
 
+You will now notice that the sequences are now aligned!
+
+
 ## Alignment Filtering
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary, and hence trimming should be used cautiously.
 
-We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will also remove sequences and loci with mostly missing data.
+We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will sequences with mostly missing data.
 
-Convert fasta files to phylip: 
-
-Step 1: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here galGal!)
+Step 1: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
 
 ```bash
 for i in *mafft; do ../scripts/remove_alien_fasta.py $i 0.4; done
@@ -115,6 +121,12 @@ mv filtered data to the folder "filtered-alignments"
 
 ```bash
 mv *keep ../filtered-alignments/
+cd ../filtered-alignments/
+
+# Download filtered data if you had trouble creating them
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/filtered_alignments.tar.gz?raw=true > filtered_alignments.tar.gz
+# tar -xvzf filtered_alignments.tar.gz
+# rm filtered_alignments.tar.gz
 ```
 ## **Q: How many loci and sequences were removed?**
 
