@@ -31,9 +31,17 @@ rm scripts.tar.gz
 # Enter the "data" folder and download the compressed fasta files and uncompress
 cd ../data 
 wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/fasta-files.tar.gz?raw=true > fasta-files.tar.gz
-tar -xvzf short_samples.tar.gz
-rm short_samples.tar.gz
+tar -xvzf fasta-files.tar.gz
+rm fasta-files.tar.gz
 ```
+
+Use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments in the terminal:
+```
+alan locus_1.fasta
+```
+
+You will notice that the sequences are not aligned! We need to align them before moving to phylogenetic inference.
+
 
 Next, [alignment and alignment filtering](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
 
