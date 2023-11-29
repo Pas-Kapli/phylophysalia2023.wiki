@@ -425,5 +425,3 @@ Node (+1)       Tau      Theta    Label
   <td>2819.888803</td>
   </tr>
 </table>
-
-#### Next: [Models of gene flow](Models-of-gene-flow)
