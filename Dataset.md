@@ -20,10 +20,19 @@ Prepare the folders that we will be using throughout the tutorial
 mkdir lizard-exercise
 cd lizard-exercise
 mkdir data alignments scripts concatenation phylo filtered-alignments
+
+# Enter the "scripts" folder and download the compressed necessary scripts with wget and uncompress
 cd scripts
-wget XXXX
+wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/scripts.tar.gz?raw=true > scripts.tar.gz
+tar -xvzf scripts.tar.gz
+rm scripts.tar.gz
+
+
+# Enter the "data" folder and download the compressed fasta files and uncompress
 cd ../data 
-wget XXXX
+wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/fasta-files.tar.gz?raw=true > fasta-files.tar.gz
+tar -xvzf short_samples.tar.gz
+rm short_samples.tar.gz
 ```
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
