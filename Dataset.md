@@ -35,4 +35,7 @@ tar -xvzf short_samples.tar.gz
 rm short_samples.tar.gz
 ```
 
+Next, [alignment and alignment filtering](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
+
+
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
