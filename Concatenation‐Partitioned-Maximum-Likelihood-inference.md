@@ -29,14 +29,27 @@ There are three common ways to estimate branch lengths (sometimes called branch 
     
 **linked**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
 
+<p align="center">
+  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/linked.png">
+</p>
+
 **scaled (proportional)**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (#branches + #partitions).
 
+
+<p align="center">
+  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/proportional.png">
+</p>
+
 **unlinked**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (#branches * #partitions), which makes it prone to overfitting.
-    
-So far we were assuming the default of raxml which is the `scaled` branch lengths which is a very sensible choice for most cases.
+
+<p align="center">
+  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/unlinked.png">
+</p>
+
+For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
 
 ```bash
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix T5
+raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --brlen scaled --prefix T5
 
 # IQtree command for running under the "GTR+G" model
 # iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T5 -b 100
@@ -69,7 +82,7 @@ raxml-ng --search1 --msa concatenated.fas --model partitions.txt --prefix T7
 See the difference in Final log likelihood with the following command:
 
 ```bash
-grep "Final LogLikelihood:" T*log
+grep "Final LogLikelihood:" T[67]*log
 ```
 
 There are some differences but are they because of the topology?
@@ -78,7 +91,7 @@ There are some differences but are they because of the topology?
 We can check this by using the `--rfdist` command to compute the topological Robinson-Foulds (RF) distance among all trees:
 
 ```bash
-cat T*bestTree > mltrees
+cat T[67]*bestTree > mltrees
 raxml-ng --rfdist --tree mltrees --prefix RF
 ```
 
