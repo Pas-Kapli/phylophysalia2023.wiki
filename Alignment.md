@@ -87,25 +87,25 @@ In phylogenetics, we are interested in accurately reconstructing orthologous seq
 
 We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will sequences with mostly missing data.
 
-Step 1: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
+**Step 1**: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
 
 ```bash
 for i in *mafft; do ../scripts/remove_alien_fasta.py $i 0.4; done
 ```
 
-Step 2: remove sequences that have >50% missing data.
+**Step 2**: remove sequences that have >50% missing data.
 
 ```bash
 for i in *filt.txt; do ../scripts/filter_gappy_taxa.py $i 0.5; done
 ```
 
-Step 3: remove columns with no states (all gaps).
+**Step 3**: remove columns with no states (all gaps).
 
 ```bash
 for i in *nogappy; do ../scripts/filter_alignment_empty_columns.py $i; done
 ```
 
-Step 4: remove loci that comprise >50% of columns with missing data.
+**Step 4**: remove loci that comprise >50% of columns with missing data.
 
 ```bash
 for i in *clean0; do ../scripts/identify_nongappy_loci.py $i 0.5; done
