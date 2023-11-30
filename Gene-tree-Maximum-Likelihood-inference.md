@@ -60,7 +60,7 @@ raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean
 # IQTree command:
 # iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
 ```
-** We will not be using the outgroup option in the rest of the tutorial. **
+**We will not be using the outgroup option in the rest of the tutorial.**
 
 ***
 
@@ -125,7 +125,7 @@ for i in ../filtered_alignments/*keep; do raxml-ng --all --msa $i --model GTR+G 
 # for i in ../filtered_alignments/*keep; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
 ```
 
-Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, it will still take a long time. If you have several threads available in your computer or server you can use the `parallel` command instead:
+Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, will still take a long time. If you have several CPUs available in your computer or server you can use the `parallel` command instead:
 
 ```bash
 #Store in a file the names of the input files
