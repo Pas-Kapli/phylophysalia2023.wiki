@@ -210,7 +210,7 @@ Let's run it for all our alignments:
 for i in ../filtered-alignments/locus_*keep; do iqtree -s $i; done
 mv ../filtered-alignments/*.keep.* .
 
-# Dowload the data if you run into trouble
+# Dowload the data if you prefer
 # wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel1.tar.gz?raw=true > iqtree-gene-trees-modsel1.tar.gz
 # tar -xvzf iqtree-gene-trees-modsel1.tar.gz
 # rm iqtree-gene-trees-modsel1.tar.gz
@@ -243,7 +243,7 @@ Let's now do the model selection but this time using the ML tree that we calcula
 ```bash
 for i in `ls  ../filtered-alignments/*keep`; do iqtree -s $i -g iqtree-gene-trees-modsel1/`echo $i | sed "s/..\/filtered-alignments\///g"`.treefile; done
 
-# Dowload the data if you ran into trouble
+# Dowload the data if you prefer
 # wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel2.tar.gz?raw=true > iqtree-gene-trees-modsel2.tar.gz
 # tar -xvzf iqtree-gene-trees-modsel2.tar.gz
 # rm iqtree-gene-trees-modsel2.tar.gz
@@ -253,6 +253,8 @@ mv ../filtered-alignments/*.keep.* .
 
 # Collect the best-fitting models
 grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " > modsel2.txt
+```
+
 
 Finally, let's do the model selection using a random tree:
 
@@ -276,7 +278,7 @@ for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" alignment_names.txt` -g ran.$i
 # Move the files from the "filtered alignments" here
 mv ../filtered-alignments/*.keep.* .
 
-# Dowload the data if you ran into trouble
+# Dowload the data if you prefer
 # wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel2.tar.gz?raw=true > iqtree-gene-trees-modsel3.tar.gz
 # tar -xvzf iqtree-gene-trees-modsel3.tar.gz
 # rm iqtree-gene-trees-modsel3.tar.gz
@@ -295,7 +297,7 @@ Compare the best-fitting models from each of the three runs:
 paste -d" " modsel1.txt modsel2.txt modsel3.txt
 
 # Download the results if you prefer
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/modsel1-2-3.txt
+# wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/modsel1-2-3.txt
 ```
 
 **Q: Does the tree used for model selection affect the inference of the best-fitting model?**
