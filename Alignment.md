@@ -67,9 +67,9 @@ mv *mafft ../alignments
 cd ../alignments
 
 # Download the alignments if you did not manage to run them:
-# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
-# tar -xvzf alignments.tar.gz
-# rm alignments.tar.gz
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
+# tar -xvzf raxml-gene-trees.tar.gz
+# rm raxml-gene-trees.tar.gz
 ```
 
 Use alan to display one of the alignments in the terminal:
@@ -87,7 +87,7 @@ In phylogenetics, we are interested in accurately reconstructing orthologous seq
 
 We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will sequences with mostly missing data.
 
-**Step 1**: remove sequences with an average of >40% differences from other sequences in the alignment (with the exception of potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
+**Step 1**: remove sequences with an average of >40% differences from other sequences in the alignment (except for potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
 
 ```bash
 for i in *mafft; do ../scripts/remove_alien_fasta.py $i 0.4; done
