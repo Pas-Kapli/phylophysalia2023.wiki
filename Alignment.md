@@ -62,7 +62,7 @@ mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta
 Now let's run mafft for all our loci:
 
 ```bash
-for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft
+for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft; done
 mv *mafft ../alignments
 cd ../alignments
 
