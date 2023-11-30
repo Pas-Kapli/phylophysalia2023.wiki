@@ -8,10 +8,12 @@ Move into the "phylo" folder:
 cd ../phylo
 ```
 
-## Getting help
+## Basic commands
+
+### Getting help
 `--help` option displays the help menu (you can also run RAxML-NG without parameters).
 
-## Data and Model
+### Data and Model
 
 We have to specify our data and model in all RAxML-NG commands.
 `--msa` <FILE> option (required) specifies alignment
@@ -26,12 +28,12 @@ For amino acid data, model selection is even less straightforward given our poor
 
 Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. In an empirical dataset like here we cannot possibly evaluate the effect of the model specification on the resulting phylogeny because we don't know the true relationships. We can however assess some aspects of model selection. 
 
-## Output prefix
+### Output prefix
 `--prefix` <NAME> option (optional) adds prefix to output files.
 
 RAxML-NG will generate several output files. We will use the `--prefix` <NAME> option to avoid overwriting them.
 
-## Checking your data
+### Checking your data
 
 Use the `--check` command to check/optimize your dataset.
 
@@ -41,6 +43,24 @@ Use the `--check` command to check/optimize your dataset.
 raxml-ng --check --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T1
 ```
 This command produces a single log file (T1.raxml.log) that contains the screen output, which inform us that the alignment was successfully parsed.
+
+### Outgroup rooting
+
+The `--outgroup sp1,sp2,..` option specifies outgroups when drawing a tree
+
+The outgroup can be a single taxon or a list of taxa which form a monophyletic group.
+
+_Please note that outgroup rooting is just a drawing option and will not affect the tree inference process or score in any way!_
+
+In this case, the outgroup is "Mesalina_olivieri_S19" and "Holaspis_guentheri" and if we want to output rooted phylogenies we would run the analysis:
+
+```bash
+raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T3 --outgroup Mesalina_olivieri_S19,Holaspis_guentheri
+
+# IQTree command:
+# iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
+```
+** We will not be using the outgroup option in the rest of the tutorial. **
 
 ***
 
@@ -67,27 +87,9 @@ This run produced seven output files:
 
 **Q: Check out the bestTree with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
-## Outgroup rooting
-
-The `--outgroup sp1,sp2,..` option specifies outgroups when drawing a tree
-
-The outgroup can be a single taxon or a list of taxa which form a monophyletic group.
-
-_Please note that outgroup rooting is just a drawing option and will not affect the tree inference process or score in any way!_
-
-In this case, the outgroup is "Mesalina_olivieri_S19" and "Holaspis_guentheri" and if we want to output rooted phylogenies we would run the analysis:
-
-```bash
-raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T3 --outgroup Mesalina_olivieri_S19,Holaspis_guentheri
-
-# IQTree command:
-# iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
-```
-** We will not be using the outgroup option in the rest of the tutorial. **
-
 ***
 
-## Running ML search and bootstrap analysis in one step
+### Running ML search and bootstrap analysis in one step
 
 The `--all` command runs both ML search and bootstrap analysis;
 
@@ -98,7 +100,7 @@ raxml-ng --all --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy
 # iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T4iq -b 100
 ```
 
-## Additional output files when also running bootstrap:
+### Additional output files when also running bootstrap:
 
 1) prefix.raxml.bootstraps: Trees inferred for each bootstrap replicate
 2) prefix.raxml.support: Best-scoring ML tree with bootstrap support values
@@ -112,7 +114,7 @@ mkdir T1-T4-tests
 mv *raxml* T1-T4-tests
 ```
 
-## Run the same analysis for all alignments
+### Run the same analysis for all alignments
 
 notice that if you do not specify the `-prefix` option the output files will be named after the locus name. 
 
@@ -155,7 +157,7 @@ for i in *support; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ tota
 
 **Q: How are the average bootstrap values? Can you imagine the reasons why?**
 
-## Tidy up your folder
+### Tidy up your folder
 
 ```bash
 # Create a new directory named "raxml-gene-trees"
