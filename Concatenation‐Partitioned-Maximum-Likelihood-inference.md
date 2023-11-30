@@ -47,19 +47,6 @@ raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --pr
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
 **Q: open the tree with figtree or seaview, did all the support values improve?**
 
-## Parallelization
-
-By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel. It will automatically determine the "reasonable" number of workers based on total number of tree searches, alignment length, available memory, and number of CPU cores.
-
-**Q Check in the concatenation.raxml.log file, how many threads did it decide to use in this case?**
-
-Try alternative parallelization schemes to test whether it will run faster, e.g.:
-
-```bash 
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation2 --threads 30 --workers 1
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation3 --threads 30 --workers 5
-```
-
 ## Number of starting trees
 
 `--tree pars{N},rand{M}` option specifies the number of starting trees
@@ -96,5 +83,19 @@ raxml-ng --rfdist --tree mltrees --prefix RF
 ```
 
 Use `cat` to examine the .rfDistances file.
+
+
+## Parallelization
+
+By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel. It will automatically determine the "reasonable" number of workers based on total number of tree searches, alignment length, available memory, and number of CPU cores.
+
+**Q Check in the concatenation.raxml.log file, how many threads did it decide to use in this case?**
+
+Try alternative parallelization schemes to test whether it will run faster, e.g.:
+
+```bash 
+raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation2 --threads 30 --workers 1
+raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation3 --threads 30 --workers 5
+```
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
