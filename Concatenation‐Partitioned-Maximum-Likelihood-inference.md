@@ -1,7 +1,17 @@
 
 ## Concatenation of filtered data
 
+```bash
+cp -r ../scripts/FastaCon/ .
+for i in `cat alignment_names.txt`; do cp $i FastaCon/fasta_files/; done
+for i in *keep; do mv $i $i.fasta; done
+cd ../
+./fastacon.py
 
+# Dowload the files if you prefer
+# wget 
+# wget 
+```
 
 ### Partition file
 
@@ -64,8 +74,7 @@ raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --br
 
 `--tree pars{N},rand{M}` option specifies the number of starting trees
 
-Although, the default settings is a reasonable choice for many practical cases, computational resources permitting, 
-we might want to increase the number of starting trees to explore the tree space more thoroughly:
+Although, the default settings is a reasonable choice for many practical cases, computational resources permitting, we might want to increase the number of starting trees to explore the tree space more thoroughly:
 
 ```bash
 raxml-ng --msa concatenated.fas --model partitions.txt --prefix T6 --tree pars{15},rand{15}
@@ -79,10 +88,10 @@ Conversely, we can perform a quick-and-dirty search from a single random startin
 raxml-ng --search1 --msa concatenated.fas --model partitions.txt --prefix T7
 ```
 
-See the difference in Final log likelihood with the following command:
+See the difference in Final log-likelihood with the following command:
 
 ```bash
-grep "Final LogLikelihood:" T[67]*log
+grep "Final LogLikelihood:" T*log
 ```
 
 There are some differences but are they because of the topology?
@@ -91,24 +100,22 @@ There are some differences but are they because of the topology?
 We can check this by using the `--rfdist` command to compute the topological Robinson-Foulds (RF) distance among all trees:
 
 ```bash
-cat T[67]*bestTree > mltrees
+cat *bestTree > mltrees
 raxml-ng --rfdist --tree mltrees --prefix RF
 ```
 
 Use `cat` to examine the .rfDistances file.
 
+**Q: are there topological differences this time? what does this tell us?**
 
 ## Parallelization
 
-By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel. It will automatically determine the "reasonable" number of workers based on total number of tree searches, alignment length, available memory, and number of CPU cores.
+By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel (coarse-grained parallelization). If the alignment is long then it might be suitable to run with multiple threads (fine-grained parallelization).
+
+It will automatically determine the "reasonable" number of threads based on the total number of tree searches, alignment length, available memory, and CPU cores.
 
 **Q Check in the concatenation.raxml.log file, how many threads did it decide to use in this case?**
 
-Try alternative parallelization schemes to test whether it will run faster, e.g.:
-
-```bash 
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation2 --threads 30 --workers 1
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --prefix concatenation3 --threads 30 --workers 5
-```
+Try alternative parallelization schemes to test whether it will run faster.
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
