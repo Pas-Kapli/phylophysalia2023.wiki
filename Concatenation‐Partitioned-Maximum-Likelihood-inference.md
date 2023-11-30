@@ -9,8 +9,8 @@ cd ../
 ./fastacon.py
 
 # Dowload the files if you prefer
-# wget 
-# wget 
+# wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/concatenated.fas
+# wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/partitions.txt
 ```
 
 ### Partition file
@@ -65,6 +65,13 @@ raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --br
 # iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T5 -b 100
 # IQtree command for running under the best fitting model
 # iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T6 -b 100 -MFP
+```
+
+Download if you prefer the results of all the concatenated runs 
+```
+wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/concatenation-ml-searches.tar.gz?raw=true > concatenation-ml-searches.tar.gz
+tar -xvzf concatenation-ml-searches.tar.gz
+rm concatenation-ml-searches.tar.gz
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
