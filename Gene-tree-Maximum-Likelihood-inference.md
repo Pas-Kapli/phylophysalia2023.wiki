@@ -107,7 +107,7 @@ raxml-ng --all --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy
 
 Check your T4.raxml.support file does it seem like a well supported phylogeny?
 
-## Tidy up your folder
+### Tidy up your folder
 
 ```bash 
 mkdir T1-T4-tests
