@@ -40,9 +40,55 @@ Use the `--check` command to check/optimize your dataset.
 `--check` command checks that the MSA can actually be read and doesn’t contain sites with only undetermined characters or sequences with undetermined characters or duplicate taxon names, etc. etc. If the problems are found, a “cleaned” file is written.
 
 ```bash
-raxml-ng --check --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T1
+raxml-ng --check --msa ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T1
 ```
 This command produces a single log file (T1.raxml.log) that contains the screen output, which inform us that the alignment was successfully parsed.
+
+***
+
+## Running ML search
+
+`--search` conducts a heuristic search for the ML tree
+
+By default, `--search` will perform 20 tree searches using 10 random and 10 parsimony-based starting trees, and pick the best-scoring topology. 
+
+```bash
+raxml-ng --msa ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T2
+
+# IQTree command:
+# iqtree -s ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T2iq
+```
+This run produced seven output files:
+1) `T2.raxml.bestTree`: Best-scoring ML tree (strictly bifurcating)
+2) `T2.raxml.bestTreeCollapsed`: Multifurcating version of the best-scoring ML tree.for branches with near-zero branch length
+3) `T2.raxml.mlTrees`: ML trees for each starting tree
+4) `T2.raxml.startTree`: Starting tree(s) used for ML inference
+5) `T2.raxml.log`: Screen log
+6) `T2.raxml.bestModel`: Optimized model parameters for the best-scoring ML tree
+7) `T2.raxml.rba`: Compressed MSA in binary format (RAxML Binary Alignment)
+
+
+### Check if all the independent tree searches converge to the same topology
+
+```
+# First let's if we get identical likelihood scores:
+grep "ML tree search #" *log
+```
+
+The likelihood scores are not all identical.. but are the trees different?
+We can compare them with the Robinson Foulds distance:
+```
+cat T2.raxml.bestTree T2.raxml.mlTrees > mltrees
+raxml-ng --rfdist --tree mltrees --prefix RF
+```
+
+**Q: What do the RF distances tell us about our phylogeny?**
+
+**Q: What would have been the problem if we had done the tree search starting from a single tree?**
+
+**Q: Check out the bestTree with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
+
+***
 
 ### Outgroup rooting
 
@@ -55,37 +101,12 @@ _Please note that outgroup rooting is just a drawing option and will not affect 
 In this case, the outgroup is "Mesalina_olivieri_S19" and "Holaspis_guentheri" and if we want to output rooted phylogenies we would run the analysis:
 
 ```bash
-raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T3 --outgroup Mesalina_olivieri_S19,Holaspis_guentheri
+raxml-ng --msa ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T3 --outgroup Mesalina_olivieri_S19,Holaspis_guentheri
 
 # IQTree command:
-# iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
+# iqtree -s ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T3iq -o Mesalina_olivieri_S19,Holaspis_guentheri
 ```
 **We will not be using the outgroup option in the rest of the tutorial.**
-
-***
-
-## Running ML search
-
-`--search` conducts a heuristic search for the ML tree
-
-By default, `--search` will perform 20 tree searches using 10 random and 10 parsimony-based starting trees, and pick the best-scoring topology. 
-
-```bash
-raxml-ng --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --prefix T2
-
-# IQTree command:
-# iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T2iq
-```
-This run produced seven output files:
-1) `T2.raxml.bestTree`: Best-scoring ML tree (strictly bifurcating)
-2) `T2.raxml.bestTreeCollapsed`: Multifurcating version of the best-scoring ML tree.for branches with near-zero branch length
-3) `T2.raxml.mlTrees`: ML trees for each starting tree
-4) `T2.raxml.startTree`: Starting tree(s) used for ML inference
-5) `T2.raxml.log`: Screen log
-6) `T2.raxml.bestModel`: Optimized model parameters for the best-scoring ML tree
-7) `T2.raxml.rba`: Compressed MSA in binary format (RAxML Binary Alignment)
-
-**Q: Check out the bestTree with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
 ***
 
@@ -94,10 +115,10 @@ This run produced seven output files:
 The `--all` command runs both ML search and bootstrap analysis;
 
 ```bash
-raxml-ng --all --msa ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --bs-trees 100 -prefix T4
+raxml-ng --all --msa ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep --model GTR+G --bs-trees 100 -prefix T4
 
 # IQTree command:
-# iqtree -s ../filtered_alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T4iq -b 100
+# iqtree -s ../filtered-alignments/locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep -m GTR+G -pre T4iq -b 100
 ```
 
 ### Additional output files when also running bootstrap:
@@ -119,31 +140,40 @@ mv *raxml* T1-T4-tests
 notice that if you do not specify the `-prefix` option the output files will be named after the locus name. 
 
 ```bash
-for i in ../filtered_alignments/*keep; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
+for i in ../filtered-alignments/*keep; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
 
 # IQTree command:
-# for i in ../filtered_alignments/*keep; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
+# for i in ../filtered-alignments/*keep; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
 ```
 
 Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, will still take a long time. If you have several CPUs available in your computer or server you can use the `parallel` command instead:
 
 ```bash
 #Store in a file the names of the input files
-ls ../filtered_alignments/*keep > alignment_names.txt
+ls ../filtered-alignments/*keep > alignment_names.txt
 
 #Execute all the analyses in parallel
 parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100" < alignment_names.txt
-
-#Move the alignments from the "filtering_alignments" folder to the "phylo" folder where we are
-mv ../filtered_alignments/*.raxml.* .
 ```
 
-Assuming you have more than 36 CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. 
+Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful! RAxML-ng optimizes the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers`:
 
-Given that there are many of us and the computational resources are limited for the workshop we will download the data from XXXhereXXX
+```
+# Execute all the analyses in parallel with a single thread each
+parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
+
+# Because we didn't specify the "prefix" for the output name it automatically takes it from 
+# the input file name. This means that our results will be in the "../filtered-alignments" folder..
+# Move the alignments from the "filtering_alignments" folder to the "phylo" folder where we are
+mv ../filtered-alignments/*.raxml.* .
+```
+
+Given that there are many of us and the computational resources are limited for the workshop we will download the data
 
 ```bash
-wget XXX
+wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
+tar -xvzf raxml-gene-trees.tar.gz
+rm raxml-gene-trees.tar.gz
 ```
 
 Let's now see the average bootstrap support per locus:
@@ -177,8 +207,13 @@ In fact, it is the default action of the `IQTree` program if there is no model f
 Let's run it for all our alignments:
 
 ```bash
-for i in ../filtered_alignments/*keep; do ~/SOFTWARE/iqtree-1.6.11-Linux/bin/iqtree -s $i; done
-mv ../filtered_alignments/*.keep.* .
+for i in ../filtered-alignments/locus_*keep; do iqtree -s $i; done
+mv ../filtered-alignments/*.keep.* .
+
+# Dowload the data if you run into trouble
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel1.tar.gz?raw=true > iqtree-gene-trees-modsel1.tar.gz
+# tar -xvzf iqtree-gene-trees-modsel1.tar.gz
+# rm iqtree-gene-trees-modsel1.tar.gz
 ```
 
 Check one of the *.log files with nano
@@ -206,18 +241,18 @@ mv *.keep.* iqtree-gene-trees-modsel1
 Let's now do the model selection but this time using the ML tree that we calculated before and also collect the best-fit models
 
 ```bash
-for i in `ls  ../filtered_alignments/*keep`; do  ~/SOFTWARE/iqtree-1.6.11-Linux/bin/iqtree -s $i -g iqtree-gene-trees-modsel1/`echo $i | sed "s/..\/filtered_alignments\///g"`.treefile; done
+for i in `ls  ../filtered-alignments/*keep`; do iqtree -s $i -g iqtree-gene-trees-modsel1/`echo $i | sed "s/..\/filtered-alignments\///g"`.treefile; done
+
+# Dowload the data if you ran into trouble
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel2.tar.gz?raw=true > iqtree-gene-trees-modsel2.tar.gz
+# tar -xvzf iqtree-gene-trees-modsel2.tar.gz
+# rm iqtree-gene-trees-modsel2.tar.gz
 
 # Move the files from the "filtered alignments" here
-mv ../filtered_alignments/*.keep.* .
+mv ../filtered-alignments/*.keep.* .
 
 # Collect the best-fitting models
-grep "Best-fit model" *.log | cut -
-
-# Move IQtree files in a new folder
-mkdir iqtree-gene-trees-modsel2
-mv *.keep.* iqtree-gene-trees-modsel2/
-```
+grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " > modsel2.txt
 
 Finally, let's do the model selection using a random tree:
 
@@ -228,14 +263,23 @@ ls *log > file_names.txt
 # Collect the number of taxa per locus that is mentioned in the corresponding log files
 for i in `cat file_names.txt`; do grep "Alignment has" $i; done | sed "s/Alignment has //g" | sed "s/ sequences with [0-9]* columns, [0-9]* distinct patterns//g" > number
 
+# Move IQtree files in a new folder
+mkdir iqtree-gene-trees-modsel2
+mv *.keep.* iqtree-gene-trees-modsel2/
+
 # Create random trees based on the taxa names in each alignment and the number of taxa collected above
 for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" alignment_names.txt` -r `sed -n "${i}p" number` ran.$i; done
 
 # Run the model selection with the corresponding random starting tree
-for i in `seq 1 36`; do  ~/SOFTWARE/iqtree-1.6.11-Linux/bin/iqtree -s `sed -n "${i}p" alignment_names.txt` -g ran.$i; done
+for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" alignment_names.txt` -g ran.$i; done
 
 # Move the files from the "filtered alignments" here
-mv ../filtered_alignments/*.keep.* .
+mv ../filtered-alignments/*.keep.* .
+
+# Dowload the data if you ran into trouble
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/iqtree-gene-trees-modsel2.tar.gz?raw=true > iqtree-gene-trees-modsel3.tar.gz
+# tar -xvzf iqtree-gene-trees-modsel3.tar.gz
+# rm iqtree-gene-trees-modsel3.tar.gz
 
 # Collect the best-fitting models
 grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " > modsel3.txt
@@ -251,7 +295,7 @@ Compare the best-fitting models from each of the three runs:
 paste -d" " modsel1.txt modsel2.txt modsel3.txt
 
 # Download the results if you prefer
-wget XXX
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/modsel1-2-3.txt
 ```
 
 **Q: Does the tree used for model selection affect the inference of the best-fitting model?**
