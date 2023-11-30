@@ -3,7 +3,7 @@
 
 
 
-## Partition file
+### Partition file
 
 If we are doing a multilocus analysis we can provide a partition file with the model assignment with the `--model` option that looks like:
 
