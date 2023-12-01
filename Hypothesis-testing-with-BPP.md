@@ -65,15 +65,18 @@ For each model we will generate the necessary folder structure and the control f
 To run our analyses, we will use the following folder structure:
 
 ```
+  model1/betaweights.csv
   model1/1/model1.ctl.1
         /2/model1.ctl.2
         ...
         /8/model1.ctl.8
+  model2/betaweights.csv
   model2/1/model2.ctl.1
         /2/model2.ctl.2
         ...
         /8/model2.ctl.8
   ...
+  model6/betaweights.csv
   model6/1/model6.ctl.1
         /2/model6.ctl.2
         ...
@@ -89,3 +92,7 @@ for i in {1..6}; do mkdir model-$i; cd model-$i; cp ../model${i}.ctl .; bpp --bf
 # now within each model's folder, create 8 new subfolders and move the corresponding control file
 for i in {1..6}; do cd model-$i; for j in {1..8}; do mkdir $j; mv model${i}.ctl.$j $j; done; cd ../; done;
 ```
+
+**We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
+
+Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta*, *weight*, *ElnfX*. The first two columns are already filled by BPP, and we need to fill the last column which is the expected 
