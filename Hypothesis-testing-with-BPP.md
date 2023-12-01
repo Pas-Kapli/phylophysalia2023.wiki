@@ -95,4 +95,20 @@ for i in {1..6}; do cd model-$i; for j in {1..8}; do mkdir $j; mv model${i}.ctl.
 
 **We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
 
-Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta*, *weight*, *ElnfX*. The first two columns are already filled by BPP, and we need to fill the last column with the output of BPP for each of the 8 runs. 
+Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
+At the end of each run you will notice a line:
+
+```
+BFbeta = X E_b(lnf(X)) = Y
+```
+you can copy value Y into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
+
+Once the `betaweights.txt` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
+
+$$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
+
+In other words, **pairwisely multiply** the columns **weight** and **ElnfX**, **add up** the products and **divide** by two.  You can do that with the following command:
+
+```bash
+cut -f 2,3 -d',' betaweights.csv | tail -n +2 | awk -F ',' '{print $1 * $2}' | paste -sd+ | bc -l | awk '{print $1/2}'
+```
