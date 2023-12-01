@@ -43,4 +43,10 @@ Here, we will compare the following six models:
   <tr>
     <td>4</td><td>Two episodic introgression events</td>
   </tr>
+  <tr>
+    <td>5</td><td>Species tree we inferred on Day 3</td>
+  </tr>
+  <tr>
+    <td>6</td><td>An alternative hybridisation hypothesis</td>
+  </tr>
 </table>
