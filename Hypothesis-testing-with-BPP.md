@@ -149,7 +149,7 @@ $$ B_{10,\varepsilon} = \frac{1 - \mathbb{P}(ø\ |\ X)}{\mathbb{P}(ø\ |\ X)} / 
 
 **Note**: this is **not** a log Bayes factor.
 
-For comparing model 1 (introgression from *A. digitata* into *A. grandidierii*) and model 0 (no gene flow) we have $\phi_0 = 0$ (no gene flow). We thus need to count the number of $\phi$ samples in the model 1 MCMC file smaller than $\varepsilon$.
+For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We then count the number of $\phi$ samples smaller than $\varepsilon$ in the Model 2 MCMC file, and calculate the proportion of those samples compared to the number of samples (`null_ratio` in the following code). The Bayes factor is the ratio of the cutoff and the `null_ratio`.
 
 ```python
 import pandas as pd
