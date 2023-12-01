@@ -1,5 +1,3 @@
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/adansonia-models.png)
-
 In model selection we want to choose between two models $M_1$ and $M_2$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the Bayes Factor $K$, i.e. the ratio of marginal likelihood values for the two models:
 
 $$ K = \frac{f(X\ |\ M_1)}{f(X\ |\ M_2)} $$
@@ -24,3 +22,22 @@ $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i
 
 Determining the number of steps required can be challenging, but we can repeat the analysis with increasing numbers of steps to check the stability of the marginal lnL estimate.
 We will use 8 steps here to expedite the process, but we will also examine some results with 32 steps to assess the impact of the number of steps on marginal lnL estimates and model selection outcomes.
+
+Here, we will compare the following six models:
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/adansonia-models.png)
+
+<table>
+  <tr>
+    <td>**Model**</td><td>**Description**</td>
+  </tr>
+  <tr>
+    <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td>
+  </tr>
+  <tr>
+    <td>2</td><td>Episodic introgression from *A. digitata* into *A. grandidierii*
+  </tr>
+  <tr>
+    <td>3</td><td>Episodic introgression from *A. rubrostipa* into *A. madagascariensis*
+  </tr>
+</table>
