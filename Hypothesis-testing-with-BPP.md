@@ -80,10 +80,9 @@ To run our analyses, we will use the following folder structure:
         /8/model6.ctl.8
 ```
 
-```bash
-
 To generate the above folder structure run the two for loops below:
 
+```bash
 # generate six folders called model-i (i=1,..,6) and inside each folder generate 8 control files
 for i in {1..6}; do mkdir model-$i; cd model-$i; cp ../model${i}.ctl .; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
 
