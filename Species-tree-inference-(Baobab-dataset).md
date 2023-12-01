@@ -42,11 +42,13 @@ As an outgroup we use *Scleronema micranthaum*. Below is the subset of species a
 </tr>
 </table>
 
-## Running BPP on the crop diversity HPC
+## Running BPP on the Amazon cloud
 
-Connect to the Crop Diversity HPC
+Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
+
 ```bash
-ssh username@gruffalo.cropdiversity.ac.uk
+chmod 600 file.pem
+ssh -i file.pem userX@IP
 ```
 
 If you have not obtained the dataset, follow the [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
@@ -55,7 +57,7 @@ If you have not obtained the dataset, follow the [Installation](Installation) in
 Create the appropriate folders and copy the control file:
 
 ```bash
-cd scratch
+cd
 mkdir -p bpp-runs/A01
 cd bpp-runs/A01
 cp ~/scratch/baobab/A01/baobab.A01.ctl .
