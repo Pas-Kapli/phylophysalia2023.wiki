@@ -50,3 +50,23 @@ Here, we will compare the following six models:
     <td>6</td><td>An alternative hybridisation hypothesis</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
   </tr>
 </table>
+
+Download the six control files to your folder:
+
+```bash
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model1.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model2.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model3.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model4.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model5.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model6.ctl
+```
+For each model we will generate the necessary folder structure and one control file for each of the $n=8$ points. The $n=8$ control files are identical except one line that specifies the beta value for the power posterior.
+
+```bash
+# generate six folders called model-i (i=1,..,6) and inside each folder generate 8 control files
+for i in {1..6}; do mkdir model-$i; cd model-$i; cp ../model${i}.ctl .; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
+
+# now within each model's folder, create 8 new subfolders and move the corresponding control file
+for i in {1..6}; do cd model-$i; for j in {1..8}; do mkdir $j; mv model${i}.ctl.$j $j; done; cd ../; done;
+```
