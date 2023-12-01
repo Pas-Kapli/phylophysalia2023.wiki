@@ -1,12 +1,12 @@
-In model selection we want to choose between two models $M_1$ and $M_2$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the Bayes Factor $K$, i.e. the ratio of marginal likelihood values for the two models:
+In model selection we want to choose between two models $M_1$ and $M_0$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the Bayes Factor, i.e. the ratio of marginal likelihood values for the two models:
 
-$$ K = \frac{f(X\ |\ M_1)}{f(X\ |\ M_2)} $$
+$$ B_{10} = \frac{f(X\ |\ M_1)}{f(X\ |\ M_0)} $$
 
 where 
 
 $$ f(X\ |\ M) = \int_\theta f(X\ |\ \theta, M) f(\theta\ |\ M)d\theta $$
 
-is the marginal likelihood for model $M$. For $K>1$ we have evidence in favor of $M_1$, while $K<1$ means evidence in favor of $M_2$.
+is the marginal likelihood for model $M$. For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $|B_{10}| > 100$).
 
 To approximate the marginal likelihood, we will use the path-sampling or thermodynamic integration approach, which requires us to generate a series of so-called power posteriors, defined as
 
@@ -29,24 +29,24 @@ Here, we will compare the following six models:
 
 <table>
   <tr>
-    <td><b>Model</b></td><td><b>Description</b></td>
+    <td><b>Model</b></td><td><b>Description</b></td><td><b>Control file</b></td>
   </tr>
   <tr>
-    <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td>
+    <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model1.ctl">model1.ctl</a></td>
   </tr>
   <tr>
-    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td>
+    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
   </tr>
   <tr>
-    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td>
+    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
   </tr>
   <tr>
-    <td>4</td><td>Two episodic introgression events</td>
+    <td>4</td><td>Two episodic introgression events</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model4.ctl">model4.ctl</a></td>
   </tr>
   <tr>
-    <td>5</td><td>Species tree we inferred on Day 3</td>
+    <td>5</td><td>Species tree we inferred on Day 3</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model5.ctl">model5.ctl</a></td>
   </tr>
   <tr>
-    <td>6</td><td>An alternative hybridisation hypothesis</td>
+    <td>6</td><td>An alternative hybridisation hypothesis</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
   </tr>
 </table>
