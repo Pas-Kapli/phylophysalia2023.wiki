@@ -127,3 +127,35 @@ Create a table of marginal log-likelihoods for the six models:
 and we should be able to calculate log-scale Bayes factors by subtracting marginal log-likelihoods. For example, to compare model 3 and 6:
 
 $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
+
+## Bayes factor approximation with the Savage-Dickey density ratio
+
+An approximation of Bayes factors can be done using the Savage-Dickey density ratio when the models we are comparing are nested, thus avoiding the expensive quadrature algorithm. 
+
+Suppose $(\phi^{(1)},\phi^{(2)},\ldots,\phi^{(N)})$ is an MCMC sample from the posterior $\pi(\phi\ |\ X)$. These are the $\phi$ values (introgression probability) sampled during the MCMC, with the values for other parameters ignored.
+
+We define a *null region* or region of null effects, $ø : |\phi - \phi_0| < \varepsilon$, inside which $\phi$ is very close to $\phi_0$. The null region is a small part of the parameter space for $M_1$ that represents $M_0$. We then define a Bayes factor to represent the evidence for $M_1$:
+
+$$ B_{10,\varepsilon} = \frac{1 - \mathbb{P}(ø\ |\ X)}{\mathbb{P}(ø\ |\ X)} / \frac{1 - \mathbb{P}(ø)}{\mathbb{P}(ø)} $$
+
+**Note**: this is **not** a log Bayes factor.
+
+For comparing model 1 (introgression from *A. digitata* into *A. grandidierii*) and model 0 (no gene flow) we have $\phi_0 = 0$ (no gene flow). We thus need to count the number of $\phi$ samples in the model 1 MCMC file smaller than $\varepsilon$.
+
+```python
+import pandas as pd
+
+# set our cutoff
+cutoff = 0.01
+
+# read the MCMC file for model 2 as a table
+pd.read_table('mcmc.model2.txt')
+
+#calculate the proportion of phi samples in the MCMC file smaller than cutoff
+null_ratio =  len(data.loc[data['phi_x<-w'] < cutoff]) / len(data)
+
+# calculate bayes factor
+bf = cutoff / null_ratio
+
+```
+
