@@ -1,4 +1,26 @@
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/adansonia-models.png)
 
-To approximate the marginal likelihood, we need to generate the series of power posteriors. Determining the number of steps required can be challenging, but we can repeat the analysis with increasing numbers of steps to check the stability of the marginal lnL estimate.
+In model selection we want to choose between two models $M_1$ and $M_2$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the Bayes Factor $K$, i.e. the ratio of marginal likelihood values for the two models:
+
+$$ K = \frac{f(X\ |\ M_1)}{f(X\ |\ M_2)} $$
+
+where 
+
+$$ f(X\ |\ M) = \int_\theta f(X\ |\ \theta, M) f(\theta\ |\ M)d\theta $$
+
+is the marginal likelihood for model $M$. For $K>1$ we have evidence in favor of $M_1$, while $K<1$ means evidence in favor of $M_2$.
+
+To approximate the marginal likelihood, we will use the path-sampling or thermodynamic integration approach, which requires us to generate a series of so-called power posteriors, defined as
+
+$$ f(\theta\ |\ X) \propto f(X\ |\ \theta)^\beta f(\theta), \quad \beta \in [0,1] $$
+
+which becomes the prior if $\beta = 0$ or the posterior if $\beta=1$, so that different values of $\beta$ form a path from the prior to the posterior. The logarithm of the marginal likelihood $f(X) = \int_\theta f(\theta)f(X\ |\ \theta)d\theta,$ is then given by
+
+$$ \log f(X\ |\ M) = \int_0^1 {\cal E}_\beta \\{ \log f(X\ |\ M) \\} d\beta $$
+
+We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_k}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
+
+$$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
+
+Determining the number of steps required can be challenging, but we can repeat the analysis with increasing numbers of steps to check the stability of the marginal lnL estimate.
 We will use 8 steps here to expedite the process, but we will also examine some results with 32 steps to assess the impact of the number of steps on marginal lnL estimates and model selection outcomes.
