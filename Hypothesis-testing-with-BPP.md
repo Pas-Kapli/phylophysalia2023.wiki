@@ -112,3 +112,18 @@ In other words, **pairwisely multiply** the columns **weight** and **ElnfX**, **
 ```bash
 cut -f 2,3 -d',' betaweights.csv | tail -n +2 | awk -F ',' '{print $1 * $2}' | paste -sd+ | bc -l | awk '{print $1/2}'
 ```
+
+Create a table of marginal log-likelihoods for the six models:
+
+| Model | $\log f(X \mid M)$ |
+| ----- | :----------------: |
+| 1     |                    |
+| 2     |                    |
+| 3     |                    |
+| 4     |                    |
+| 5     |                    |
+| 6     |                    |
+
+and we should be able to calculate log-scale Bayes factors by subtracting marginal log-likelihoods. For example, to compare model 3 and 6:
+
+$$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
