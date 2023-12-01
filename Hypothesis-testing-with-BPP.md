@@ -29,15 +29,18 @@ Here, we will compare the following six models:
 
 <table>
   <tr>
-    <td>**Model**</td><td>**Description**</td>
+    <td><b>Model</b></td><td><b>Description</b></td>
   </tr>
   <tr>
     <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td>
   </tr>
   <tr>
-    <td>2</td><td>Episodic introgression from *A. digitata* into *A. grandidierii*
+    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td>
   </tr>
   <tr>
-    <td>3</td><td>Episodic introgression from *A. rubrostipa* into *A. madagascariensis*
+    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td>
+  </tr>
+  <tr>
+    <td>4</td><td>Two episodic introgression events</td>
   </tr>
 </table>
