@@ -111,11 +111,10 @@ rm bpp-4.7.0-linux-x86_64.tar.gz
 ### Obtaining the tutorial files
 
 ```bash
-cd scratch
+cd
 wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
-cd
 ```
 
 #### Next: [BPP Assumptions](BPP-assumptions-models-and-input-files)
