@@ -95,4 +95,4 @@ for i in {1..6}; do cd model-$i; for j in {1..8}; do mkdir $j; mv model${i}.ctl.
 
 **We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
 
-Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta*, *weight*, *ElnfX*. The first two columns are already filled by BPP, and we need to fill the last column which is the expected 
+Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta*, *weight*, *ElnfX*. The first two columns are already filled by BPP, and we need to fill the last column with the output of BPP for each of the 8 runs. 
