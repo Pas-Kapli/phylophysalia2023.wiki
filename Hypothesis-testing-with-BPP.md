@@ -61,9 +61,29 @@ wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-d
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model5.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model6.ctl
 ```
-For each model we will generate the necessary folder structure and one control file for each of the $n=8$ points. The $n=8$ control files are identical except one line that specifies the beta value for the power posterior.
+For each model we will generate the necessary folder structure and the control files for each of the $n=8$ points. The control files for each model are identical except one line that specifies the beta value for the power posterior. 
+To run our analyses, we will use the following folder structure:
+
+```
+  model1/1/model1.ctl.1
+        /2/model1.ctl.2
+        ...
+        /8/model1.ctl.8
+  model2/1/model2.ctl.1
+        /2/model2.ctl.2
+        ...
+        /8/model2.ctl.8
+  ...
+  model6/1/model6.ctl.1
+        /2/model6.ctl.2
+        ...
+        /8/model6.ctl.8
+```
 
 ```bash
+
+To generate the above folder structure run the two for loops below:
+
 # generate six folders called model-i (i=1,..,6) and inside each folder generate 8 control files
 for i in {1..6}; do mkdir model-$i; cd model-$i; cp ../model${i}.ctl .; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
 
