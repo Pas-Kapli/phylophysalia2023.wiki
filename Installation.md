@@ -85,13 +85,23 @@ If using BASH, you can include the `$HOME/bin` folder in the path permanently by
 echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc
 ```
 
-### Using the crop diversity HPC
+### Using the Amazon Cloud
 
-Connect to the HPC via ssh, and install the BPP program by creating a `$HOME/bin` folder, copying the bpp binary there, and adding the folder to `$PATH`. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
+A BPP binary is already available on the Amazon Cloud system used by Physalia, and is accessible by all users. It resides in the `/user/local/bin` folder which is in `$PATH`, and can be executed by running
 
 ```bash
-# connect to the login node
-ssh username@gruffalo.cropdiversity.ac.uk
+bpp
+```
+from inside any folder.
+
+### Using a generic HPC
+
+The following instructions serve as guidelines on how to install BPP on a server or a desktop Linux system.
+Connect to the computer via ssh, and install the BPP program by creating a `$HOME/bin` folder, copying the bpp binary there, and adding the folder to `$PATH`. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
+
+```bash
+# connect to the computer
+ssh username@IPADDRESS
 
 # download and install BPP
 wget https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-x86_64.tar.gz
