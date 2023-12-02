@@ -1,4 +1,4 @@
-In **model selection** we want to choose between two models $M_1$ and $M_0$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the Bayes Factor, i.e. the ratio of marginal likelihood values for the two models:
+In **model selection** we want to choose between two models $M_1$ and $M_0$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the **Bayes Factor**, i.e. the **ratio of marginal likelihood values** for the two models:
 
 $$ B_{10} = \frac{f(X\ |\ M_1)}{f(X\ |\ M_0)} $$
 
