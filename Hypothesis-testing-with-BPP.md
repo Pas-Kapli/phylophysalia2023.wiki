@@ -158,7 +158,7 @@ import pandas as pd
 cutoff = 0.01
 
 # read the MCMC file for model 2 as a table
-pd.read_table('mcmc.model2.txt')
+data = pd.read_table('mcmc.model2.txt')
 
 #calculate the proportion of phi samples in the MCMC file smaller than cutoff
 null_ratio =  len(data.loc[data['phi_x<-w'] < cutoff]) / len(data)
