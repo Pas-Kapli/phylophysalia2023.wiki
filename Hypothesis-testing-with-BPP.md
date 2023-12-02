@@ -147,6 +147,7 @@ We define a *null region* or region of null effects, $ø : |\phi - \phi_0| < \va
 
 $$ B_{10,\varepsilon} = \frac{1 - \mathbb{P}(ø\ |\ X)}{\mathbb{P}(ø\ |\ X)} / \frac{1 - \mathbb{P}(ø)}{\mathbb{P}(ø)} \approx \frac{\mathbb{P}(ø)}{\mathbb{P}(ø\ |\ X)}$$
 
+The above equation expresses the bayes factor as a ratio of prior and posterior probabilities of the null region for model M1.
 **Note**: this is **not** a log Bayes factor.
 
 For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We then count the number of $\phi$ samples smaller than $\varepsilon$ in the Model 2 MCMC file, and calculate the proportion of those samples compared to the number of samples (`null_ratio` in the following code). The Bayes factor is the ratio of the cutoff and the `null_ratio`.
