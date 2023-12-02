@@ -22,3 +22,5 @@
 ## [Demo: Parameter estimation under the MSC (Baobab dataset)](Parameter-estimation-under-the-MSC-(Baobab-dataset))
 * [Running BPP](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Running-BPP)
 * [Output files](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Output-files)
+
+## [Species tree inference with Astral (Baobab dataset)](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral)
