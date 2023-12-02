@@ -16,3 +16,5 @@
 * [ML inference of concatenated data](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference#ml-inference-of-concatenated-alignment)
 * [Number of starting trees](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference#number-of-starting-trees)
 * [Parallelization](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference#parallelization)
+
+_Parts of this tutorial have been based on original tutorials or parts of manuals from the relevant tools, i.e., mafft, raxml-ng and iqtree._
