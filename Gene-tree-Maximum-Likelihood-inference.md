@@ -71,7 +71,7 @@ This run produced seven output files:
 ### Check if all the independent tree searches converge to the same topology
 
 ```
-# First let's if we get identical likelihood scores:
+# First let's find out if we get identical likelihood scores:
 grep "ML tree search #" *log
 ```
 
@@ -84,7 +84,7 @@ raxml-ng --rfdist --tree mltrees --prefix RF
 
 **Q: What do the RF distances tell us about our phylogeny?**
 
-**Q: What would have been the problem if we had done the tree search starting from a single tree?**
+**Q: Would it be adequate to start from a single tree?**
 
 **Q: Check out the bestTree with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
@@ -137,38 +137,38 @@ mv *raxml* T1-T4-tests
 
 ### Run the same analysis for all alignments
 
-notice that if you do not specify the `-prefix` option the output files will be named after the locus name. 
+notice that if you do not specify the `-prefix` option the output files will be named after the locus name. In means that by using the following command our results will be in the "../filtered-alignments" folder!
 
 ```bash
-for i in ../filtered-alignments/*keep; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
+#for i in ../filtered-alignments/*keep; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
+#mv ../filtered-alignments/*.raxml.* .
 
 # IQTree command:
 # for i in ../filtered-alignments/*keep; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
+#mv ../filtered-alignments/*.raxml.* .
 ```
 
 Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, will still take a long time. If you have several CPUs available in your computer or server you can use the `parallel` command instead:
 
 ```bash
 #Store in a file the names of the input files
-ls ../filtered-alignments/*keep > alignment_names.txt
+#ls ../filtered-alignments/*keep > alignment_names.txt
 
 #Execute all the analyses in parallel
-parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100" < alignment_names.txt
+#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100" < alignment_names.txt
+#mv ../filtered-alignments/*.raxml.* .
 ```
 
 Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful! RAxML-ng optimizes the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers`:
 
 ```
 # Execute all the analyses in parallel with a single thread each
-parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
+#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
 
-# Because we didn't specify the "prefix" for the output name it automatically takes it from 
-# the input file name. This means that our results will be in the "../filtered-alignments" folder..
-# Move the alignments from the "filtering_alignments" folder to the "phylo" folder where we are
-mv ../filtered-alignments/*.raxml.* .
+#mv ../filtered-alignments/*.raxml.* .
 ```
 
-Given that there are many of us and the computational resources are limited for the workshop we will download the data
+!!!**Given that there are many of us and the computational resources are limited for the workshop we will download the data**
 
 ```bash
 wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
@@ -216,7 +216,7 @@ mv ../filtered-alignments/*.keep.* .
 # rm iqtree-gene-trees-modsel1.tar.gz
 ```
 
-Check one of the *.log files with nano
+Check one of the *.log files with a terminal editor nano/pico/vi
 ```
 nano locus_1.fasta.mafft_filt.txt.nogappy.clean0.keep.log
 ```
