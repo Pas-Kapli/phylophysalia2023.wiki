@@ -9,7 +9,7 @@ In this tutorial we will use [mafft](https://mafft.cbrc.jp/alignment/software/) 
 
 make sure you are in the "alignments" subfolder. There are three major "accuracy-oriented" algorithms for aligning with Mafft:
 
-1. **L-INS-i** (Large - Iterative Refinement method with local pairwise alignment)**: Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. **In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions.** 
+1. **L-INS-i** (Large - Iterative Refinement method with local pairwise alignment): Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. **In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions.** 
 
 ```
 ooooooooooooooooooooooooooooooooXXXXXXXXXXX-XXXXXXXXXXXXXXX------------------
@@ -32,7 +32,7 @@ oooooooo-XXXXX----XXXX---------------------------------XXXXX---oooooooooo--ooooo
 ```
 
 
-3. **G-INS-i** (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the Needleman-Wunsch algorithm. It is suitable for sequences of similar lengths as shown below. 
+3. **G-INS-i** (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the [Needleman-Wunsch algorithm](https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm). It is suitable for sequences of similar lengths as shown below. 
 
 ```
 XXXXXXXXXXX-XXXXXXXXXXXXXXX
@@ -66,7 +66,7 @@ for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.m
 mv *mafft ../alignments
 cd ../alignments
 
-# Download the alignments if you did not manage to run them:
+# Download the alignments if you prefer:
 # wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
 # tar -xvzf raxml-gene-trees.tar.gz
 # rm raxml-gene-trees.tar.gz
@@ -85,7 +85,7 @@ You will now notice that the sequences are now aligned!
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary (e.g., [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763), [Talavera and Castresana, 2007](https://academic.oup.com/sysbio/article/56/4/564/1682121)), and hence trimming using automated pipelines should be used cautiously.
 
-We will follow a very mild trimming approach that aims to remove extremely divergent sequences and we will sequences with mostly missing data.
+We will follow a very mild trimming approach that aims to remove extremely divergent sequences (for our dataset) and loci with mostly missing data.
 
 **Step 1**: remove sequences with an average of >40% differences from other sequences in the alignment (except for potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
 
