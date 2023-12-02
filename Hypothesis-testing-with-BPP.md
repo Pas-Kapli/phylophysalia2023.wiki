@@ -162,10 +162,15 @@ cutoff = 0.01
 data = pd.read_table('mcmc.model2.txt')
 
 #calculate the proportion of phi samples in the MCMC file smaller than cutoff
-null_ratio =  len(data.loc[data['phi_x<-w'] < cutoff]) / len(data)
+posterior =  len(data.loc[data['phi_x<-w'] < cutoff]) / len(data)
+
+# calculate prior
+# Note: the prior is: scipy.stats.beta.cdf(cutoff,1,1)
+# but since Beta(1,1) corresponds to the uniform distribution, then the cdf = cutoff.
+prior = cutoff
 
 # calculate bayes factor
-bf = cutoff / null_ratio
+bf = prior / posterior
 
 ```
 
