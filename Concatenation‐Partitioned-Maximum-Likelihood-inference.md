@@ -77,6 +77,18 @@ rm concatenation-ml-searches.tar.gz
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
 **Q: open the tree with figtree or seaview, did all the support values improve?**
 
+## Compare your inferred tree to the published topology
+
+```bash
+#Dowload the published tree:
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/figa-topology.tre
+
+#Put the published and estimated phylogeny in a single file
+cat T5.raxml.bestTree figa-topology.tre > pubvsinf.tre
+raxml-ng --rfdist --tree pubvsinf.tre --prefix RF
+
+```
+
 ## Number of starting trees
 
 `--tree pars{N},rand{M}` option specifies the number of starting trees
@@ -108,7 +120,7 @@ We can check this by using the `--rfdist` command to compute the topological Rob
 
 ```bash
 cat *bestTree > mltrees
-raxml-ng --rfdist --tree mltrees --prefix RF
+raxml-ng --rfdist --tree mltrees --prefix RF2
 ```
 
 Use `cat` to examine the .rfDistances file.
