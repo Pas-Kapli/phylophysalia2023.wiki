@@ -63,12 +63,16 @@ Here, we will compare the following six models:
 Download the six control files to your folder:
 
 ```bash
+# you can download each file separately using wget
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model1.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model2.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model3.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model4.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model5.ctl
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model6.ctl
+
+# *OR* download all of them using one command (for loop)
+for i in {1..6}; do wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; done
 ```
 For each model we will generate the necessary folder structure and the control files for each of the $n=8$ points. The control files for each model are identical except one line that specifies the beta value for the power posterior. 
 To run our analyses, we will use the following folder structure:
