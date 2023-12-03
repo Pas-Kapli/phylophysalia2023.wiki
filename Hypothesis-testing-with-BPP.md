@@ -175,3 +175,10 @@ bf = prior / posterior
 
 ```
 
+You can download the following [script file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/scripts/savage-dickey.py):
+```
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/scripts/savage-dickey.py
+chmod +x savage-dickey.py
+./savage-dickey.py0.01 "phi_x<-w" 1 1 mcmc.model2.txt
+```
+**Note:** it's important to enclose the column name "phi_x<-w" in quotes to escape the character <-, which may otherwise cause issues with the linux shell (bash).
