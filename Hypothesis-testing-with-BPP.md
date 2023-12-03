@@ -150,7 +150,7 @@ $$ B_{10,\varepsilon} = \frac{1 - \mathbb{P}(ø\ |\ X)}{\mathbb{P}(ø\ |\ X)} / 
 The above equation expresses the bayes factor as a ratio of prior and posterior probabilities of the null region for model M1.
 **Note**: this is **not** a log Bayes factor.
 
-For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $\textit(Beta)(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
+For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $Beta(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
 The python code below illustrates the calculation.
 
 ```python
