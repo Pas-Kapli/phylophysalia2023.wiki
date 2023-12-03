@@ -139,7 +139,7 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
 ## Bayes factor approximation with the Savage-Dickey density ratio
 
-An approximation of Bayes factors can be done using the Savage-Dickey density ratio when the models we are comparing are nested, thus avoiding the expensive quadrature algorithm. 
+An approximation of Bayes factors can be done using the Savage-Dickey density ratio when the models we are comparing are **nested**, thus avoiding the expensive quadrature algorithm. 
 
 Suppose $(\phi^{(1)},\phi^{(2)},\ldots,\phi^{(N)})$ is an MCMC sample from the posterior $\pi(\phi\ |\ X)$. These are the $\phi$ values (introgression probability) sampled during the MCMC, with the values for other parameters ignored.
 
