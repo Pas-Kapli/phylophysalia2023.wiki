@@ -1,9 +1,11 @@
 
 ## Concatenation of filtered data
 
+Make sure you are still in the `phylo` folder
+ 
 ```bash
 cp -r ../scripts/FastaCon/ .
-for i in `cat alignment_names.txt`; do cp $i FastaCon/fasta_files/; done
+for i in `cat file_names.txt`; do cp $i FastaCon/fasta_files/; done
 cd FastaCon/fasta_files/
 for i in *keep; do mv $i $i.fasta; done
 cd ../
