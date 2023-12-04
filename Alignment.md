@@ -67,9 +67,9 @@ mv *mafft ../alignments
 cd ../alignments
 
 # Download the alignments if you prefer:
-# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
-# tar -xvzf raxml-gene-trees.tar.gz
-# rm raxml-gene-trees.tar.gz
+# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
+# tar -xvzf alignments.tar.gz
+# rm alignments.tar.gz
 ```
 
 Use alan to display one of the alignments in the terminal:
