@@ -270,10 +270,10 @@ mkdir iqtree-gene-trees-modsel2
 mv *.keep.* iqtree-gene-trees-modsel2/
 
 # Create random trees based on the taxa names in each alignment and the number of taxa collected above
-for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" alignment_names.txt` -r `sed -n "${i}p" number` ran.$i; done
+for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" file_names.txt ` -r `sed -n "${i}p" number` ran.$i; done
 
 # Run the model selection with the corresponding random starting tree
-for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" alignment_names.txt` -g ran.$i; done
+for i in `seq 1 36`; do iqtree -s `sed -n "${i}p" file_names.txt ` -g ran.$i; done
 
 # Move the files from the "filtered alignments" here
 mv ../filtered-alignments/*.keep.* .
