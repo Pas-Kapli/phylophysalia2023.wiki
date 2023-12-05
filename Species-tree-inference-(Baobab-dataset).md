@@ -51,8 +51,7 @@ chmod 600 file.pem
 ssh -i file.pem userX@IP
 ```
 
-If you have not obtained the dataset, follow the [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
-
+If you are running BPP on your own PC please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
 
 We will use the following folder structure:
 ```
