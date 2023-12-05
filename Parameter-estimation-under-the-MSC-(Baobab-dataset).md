@@ -498,3 +498,15 @@ Node (+1)       Tau      Theta    Label
   <td>2819.888803</td>
   </tr>
 </table>
+
+## Convergence
+
+Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+
+```bash
+./scatter-params.py mcmc1.txt mcmc2.txt
+```
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas.png)
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-better.png)
