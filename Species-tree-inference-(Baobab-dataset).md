@@ -83,16 +83,25 @@ cd
 mkdir -p DAY-3/BPP/A01/r{1,2}
 
 # download and extract data files
-cd DAY-3BPP
+cd DAY-3
 wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
 # copy control files to the right folders
-cd DAY-3/BPP/A01
-cd r1
-cp ~/baobab/A01/baobab.A01.ctl .
+cd
+cd DAY-3/BPP/A01/
+cp ../../baobab/A01/baobab.A01.ctl r1
+cp ../../baobab/A01/baobab.A01.ctl r2
 ```
+
+You can check if your folder structure resembles the one described above using the commands:
+```bash
+cd
+cd DAY-3
+tree --charset=ascii
+```
+
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
