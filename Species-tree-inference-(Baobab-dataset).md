@@ -102,23 +102,31 @@ cd DAY-3
 tree --charset=ascii
 ```
 
-Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+Now check that the BPP control files in the `DAY-3/BPP/A01/r1` and DAY-3/BPP/A01/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
- seqfile = ../baobab.phy
-Imapfile = ../baobab.map
+ seqfile = ../../../baobab/baobab.phy
+Imapfile = ../../../baobab/baobab.map
+```
+
+You can check by:
+```bash
+cd
+cd DAY-3/BPP/A01/
+cat r1/baobab.A01.ctl
+cat r2/baobab.A01.ctl
 ```
 You can use the available editors to open the file, e.g.
 ```bash
 # vi/vim editor
-vi baobab.A01.ctl
+vi r1/baobab.A01.ctl
 
 #emacs
-emacs baobab.A01.ctl
+emacs r1/baobab.A01.ctl
 
 # nano or pico
-nano baobab.A01.ctl
-pico baobab.A01.ctl
+nano r1/baobab.A01.ctl
+pico r1/baobab.A01.ctl
 ```
 
 Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
