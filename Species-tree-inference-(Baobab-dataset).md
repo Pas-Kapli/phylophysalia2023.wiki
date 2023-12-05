@@ -357,17 +357,31 @@ The two best trees differ on the placement of Agre and are illustrated below:
 The red annotations indicate the differences between the two trees.
 
 **Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets.
-The figure below provides a refresher of what bipartitions (or splits) are:
+The figure below provides a refresher for what bipartitions (or splits) are:
  
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-5-bipart.png)
 
-**Exercise:** Calculate the RF distance between the two best trees (Tree 1 and Tree 2 in the figure above). 
 
-
-There are three columns:
+Back to the BPP output. There are three columns:
 1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
 2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
-3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition each taxon falls into, following the order specified above Part A.
+3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition that each taxon falls into (either 0 or 1), following the order specified above the Part A output. In this case, the order is of taxa is: Adig, Agra, Agre, Amad, Arub, Smic
+
+| Frequency | Posterior probability | Bit-encoded bipartition |     Taxa encoded bipartition     |
+| :-------: | :-------------------: | :---------------------: | :------------------------------: |
+|  100000   |       0.999990        |        010110           | Adig,Agre,Smic \| Agra,Amad,Arub |
+|  100000   |       0.999990        |        111110           | Adig,Agra,Agre,Amad,Arub \| Smic |
+|   89610   |       0.896091        |        000110           | Adig,Agra,Agre,Smic \| Amad,Arub |
+|   46267   |       0.462665        |        110110           | Adig,Agra,Amad,Arub \| Agre,Smic |
+|   38911   |       0.389106        |        101000           | Adig,Agre \| Agra,Amad,Arub,Smic |
+|   14823   |       0.148229        |        011110           | Adig,Smic \| Agra,Agre,Amad,Arub |
+|    9120   |       0.091199        |        010100           | Adig,Agre,Arub,Smic \| Agra,Amad |
+|    1270   |       0.012700        |        010010           | Adig,Agre,Amad,Smic \| Agra,Arub |
+|       1   |       0.000010        |        111101           | Adig,Agra,Agre,Amad,Smic \| Arub |
+|       1   |       0.000010        |        010101           | Agra,Amad,Smic \| Adig,Agre,Arub |
+|       1   |       0.000010        |        000101           | Amad,Smic \| Adig,Agra,Agre,Arub |
+
+**Exercise:** Calculate the RF distance between the two best trees (Tree 1 and Tree 2 in the figure above). 
 
 **Part (C) presents the majority-rule consensus tree** in newick format. This tree is constructed by amalgamating all splits with frequency exceeding 50%. This criterion ensures that only the most robust and well-supported splits contribute to the final consensus tree. However, in cases where the available data do not provide sufficient information, the majority-rule consensus tree might contain multifurcations, which indicate instances where the data lack the necessary detail to resolve the corresponding clades. For example, the first bipartition (010110) tells us that Agra, Amad, and Arub appeared in the same clade in all but one of the samples.
 
