@@ -3,7 +3,7 @@
 
 ## [Species tree inference with Astral (Baobab dataset)](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral)
 
-## BPP
+## Species tree inference with BPP
 
 ### [Installation](Installation)
 * [Compiling BPP from source](Installation#Compiling-BPP-from-source)
