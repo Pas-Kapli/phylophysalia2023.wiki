@@ -58,15 +58,16 @@ Create the appropriate folders and copy the control file:
 
 ```bash
 cd
-mkdir -p bpp-runs/A01
-cd bpp-runs/A01
-cp ~/scratch/baobab/A01/baobab.A01.ctl .
+mkdir -p DAY-3/BPP/A01
+cd DAY-3/BPP/A01
+mkdir r1 r2
+cp ~/baobab/A01/baobab.A01.ctl .
 ```
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
- seqfile = /home/username/scratch/baobab/baobab.phy
-Imapfile = /home/username/scratch/baobab/baobab.map
+ seqfile = ../baobab.phy
+Imapfile = ../baobab.map
 ```
 You can use the available editors to open the file, e.g.
 ```bash
@@ -81,7 +82,9 @@ nano baobab.A01.ctl
 pico baobab.A01.ctl
 ```
 
-Finally, run bpp on a compute node:
+Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
+
+Finally, run bpp:
 
 ```bash
 bpp --cfile baobab.A01.ctl
