@@ -103,7 +103,7 @@ Now check that the BPP control files in the `DAY-3/BPP/A01/r1` and `DAY-3/BPP/A0
 
 ```
  seqfile = ../../../baobab/baobab.phy
-Imapfile = ../../../baobab/baobab.map
+Imapfile = ../../../baobab/baobab.map.txt
 ```
 
 You can check by:
