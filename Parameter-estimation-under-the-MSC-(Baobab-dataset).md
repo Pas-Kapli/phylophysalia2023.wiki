@@ -3,26 +3,79 @@
 Here we will estimate the divergence times and population size parameter using Tree 1 from the A01 analysis:
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree1.png)
 
-Connect to the Crop Diversity HPC
+Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
+
 ```bash
-ssh username@gruffalo.cropdiversity.ac.uk
+chmod 600 file.pem
+ssh -i file.pem userX@IP
 ```
 
-If you have not obtained the dataset, follow the instructions [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
+If you are running BPP on your own PC please follow the [Installation](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
 
-Create the appropriate folders and copy the control file:
-```bash
-cd scratch
-mkdir -p bpp-runs/A00
-cd bpp-runs/A00
-cp ~/scratch/baobab/A00/baobab.A00.ctl .
+We will use the following folder structure:
 ```
+|-- baobab
+|   |-- A00
+|   |   |-- baobab.A00.ctl
+|   |   `-- baobab.A00.msci.ctl
+|   |-- A01
+|   |   `-- baobab.A01.ctl
+|   |-- baobab.map.txt
+|   `-- baobab.phy
+`-- BPP
+    |-- A00
+    |   |-- r1
+    |   |   `-- baobab.A00.ctl
+    |   `-- r2
+    |       `-- baobab.A00.ctl
+    `-- A01
+        |-- r1
+        |   `-- baobab.A01.ctl
+        `-- r2
+            `-- baobab.A01.ctl
+
+10 directories, 9 files
+```
+Below are the steps to create the folder structure, and copy control files to the folders where we will run BPP. The section for downloading and extracting data files is commented out as you have already done that.
+
+```bash
+# create folder structure
+cd
+mkdir -p DAY-3/BPP/A00/r{1,2}
+
+# download and extract data files (we already did this)
+# cd DAY-3
+# wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+# tar zxvf baobab.tar.gz
+# rm baobab.tar.gz
+
+# copy control files to the right folders
+cd ~/DAY-3/BPP/A00/
+cp ../../baobab/A00/baobab.A00.ctl r1
+cp ../../baobab/A00/baobab.A00.ctl r2
+```
+You can check if your folder structure resembles the one described above using the commands:
+
+```bash
+cd ~/DAY-3
+tree --charset=ascii
+```
+Now check that the BPP control files in the `DAY-3/BPP/A00/r1` and `DAY-3/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
- seqfile = /home/username/scratch/baobab/baobab.phy
-Imapfile = /home/username/scratch/baobab/baobab.map
+ seqfile = ../../../baobab/baobab.phy
+Imapfile = ../../../baobab/baobab.map
 ```
+You can check by:
+
+```bash
+cd ~/DAY-3/BPP/A00/
+cat r1/baobab.A00.ctl
+cat r2/baobab.A00.ctl
+```
+
 You can use the available editors to open the file, e.g.
 ```bash
 # vi/vim editor
@@ -35,13 +88,15 @@ emacs baobab.A00.ctl
 nano baobab.A00.ctl
 pico baobab.A00.ctl
 ```
+Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
 
-Finally, run bpp on a compute node:
+Finally, run bpp:
 
 ```bash
-srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=debug --pty bash
+cd ~/DAY-3/BPP/A00/r1
 bpp --cfile baobab.A00.ctl
 ```
+
 If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
