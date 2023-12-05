@@ -51,7 +51,7 @@ chmod 600 file.pem
 ssh -i file.pem userX@IP
 ```
 
-If you are running BPP on your own PC please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
+If you are running BPP on **your own PC** please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
 
 We will use the following folder structure:
 ```
