@@ -84,7 +84,6 @@ pico baobab.A01.ctl
 Finally, run bpp on a compute node:
 
 ```bash
-srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=debug --pty bash
 bpp --cfile baobab.A01.ctl
 ```
 If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
