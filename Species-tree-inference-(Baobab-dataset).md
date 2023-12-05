@@ -54,13 +54,43 @@ ssh -i file.pem userX@IP
 If you have not obtained the dataset, follow the [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
 
 
-Create the appropriate folders and copy the control file:
+We will use the following folder structure:
+```
+`-- DAY-3
+    |-- baobab
+    |   |-- A00
+    |   |   |-- baobab.A00.ctl
+    |   |   `-- baobab.A00.msci.ctl
+    |   |-- A01
+    |   |   `-- baobab.A01.ctl
+    |   |-- baobab.map.txt
+    |   `-- baobab.phy
+    `-- BPP
+        `-- A01
+            |-- r1
+            |   `-- baobab.A01.ctl
+            `-- r2
+                `-- baobab.A01.ctl
+
+9 directories, 7 files
+```
+
+Below are the steps to create the folder structure, download the data files, and copy control files to the folders where we will run BPP:
 
 ```bash
+# create folder structure
 cd
-mkdir -p DAY-3/BPP/A01
+mkdir -p DAY-3/BPP/A01/r{1,2}
+
+# download and extract data files
+cd DAY-3BPP
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+tar zxvf baobab.tar.gz
+rm baobab.tar.gz
+
+# copy control files to the right folders
 cd DAY-3/BPP/A01
-mkdir r1 r2
+cd r1
 cp ~/baobab/A01/baobab.A01.ctl .
 ```
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
