@@ -66,7 +66,7 @@ Now open the control file and edit the path to the sequence and map file, so tha
 
 ```
  seqfile = ../../../baobab/baobab.phy
-Imapfile = ../../../baobab/baobab.map
+Imapfile = ../../../baobab/baobab.map.txt
 ```
 You can check by:
 
