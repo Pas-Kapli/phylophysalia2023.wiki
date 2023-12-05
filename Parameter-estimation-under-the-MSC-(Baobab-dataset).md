@@ -112,6 +112,22 @@ Typically, we need to run at least two analyses in order to check for convergenc
 Output shown on screen is also logged in the file specified by the `outfile` option in the control file. 
 See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/master/output/out.baobab.A00.txt) for the Baobap dataset.
 
+**Important note:** The following output will differ from the output of your run. The discrepancy between the outputs can be attributed to several factors. One primary reason is the variance caused by different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output we are viewing here originated from a run with the following settings:
+```
+burnin = 50000
+sampfreq = 5
+nsample = 100000
+```
+This configuration implies a total of `burnin + sampfreq*nsample = 550,000` MCMC steps, with 100,000 samples stored in the MCMC file. In contrast, your current runs are comparatively smaller:
+
+```
+burnin = 50000
+sampfreq = 2
+nsample = 50000
+```
+which is equivalent to 150,000 MCMC steps, with 50,000 samples stored.
+
+
 **The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by the alignments in compressed form : i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
 
 ```
