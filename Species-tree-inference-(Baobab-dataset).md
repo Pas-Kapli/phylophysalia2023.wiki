@@ -365,21 +365,22 @@ The figure below provides a refresher for what bipartitions (or splits) are:
 Back to the BPP output. There are three columns:
 1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
 2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
-3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition that each taxon falls into (either 0 or 1), following the order specified above the Part A output. In this case, the order is of taxa is: Adig, Agra, Agre, Amad, Arub, Smic
+3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition that each taxon falls into (either 0 or 1), following the order specified above the Part A output. In this case, the order is of taxa is: Adig, Agra, Agre, Amad, Arub, Smic.
+Below you can see the taxon-encoded bipartitions (taxa falling in partition 0 are on the left side of the bipartition).
 
 | Frequency | Posterior probability | Bit-encoded bipartition |     Taxa encoded bipartition     |
 | :-------: | :-------------------: | :---------------------: | :------------------------------: |
 |  100000   |       0.999990        |        010110           | Adig,Agre,Smic \| Agra,Amad,Arub |
-|  100000   |       0.999990        |        111110           | Adig,Agra,Agre,Amad,Arub \| Smic |
+|  100000   |       0.999990        |        111110           | Smic \| Adig,Agra,Agre,Amad,Arub |
 |   89610   |       0.896091        |        000110           | Adig,Agra,Agre,Smic \| Amad,Arub |
-|   46267   |       0.462665        |        110110           | Adig,Agra,Amad,Arub \| Agre,Smic |
-|   38911   |       0.389106        |        101000           | Adig,Agre \| Agra,Amad,Arub,Smic |
+|   46267   |       0.462665        |        110110           | Agre,Smic \| Adig,Agra,Amad,Arub |
+|   38911   |       0.389106        |        101000           | Agra,Amad,Arub,Smic \| Adig,Agre |
 |   14823   |       0.148229        |        011110           | Adig,Smic \| Agra,Agre,Amad,Arub |
 |    9120   |       0.091199        |        010100           | Adig,Agre,Arub,Smic \| Agra,Amad |
 |    1270   |       0.012700        |        010010           | Adig,Agre,Amad,Smic \| Agra,Arub |
 |       1   |       0.000010        |        111101           | Adig,Agra,Agre,Amad,Smic \| Arub |
-|       1   |       0.000010        |        010101           | Agra,Amad,Smic \| Adig,Agre,Arub |
-|       1   |       0.000010        |        000101           | Amad,Smic \| Adig,Agra,Agre,Arub |
+|       1   |       0.000010        |        010101           | Adig,Agre,Arub \| Agra,Amad,Smic |
+|       1   |       0.000010        |        000101           | Adig,Agra,Agre,Arub \| Amad,Smic |
 
 **Exercise:** Calculate the RF distance between the two best trees (Tree 1 and Tree 2 in the figure above). 
 
