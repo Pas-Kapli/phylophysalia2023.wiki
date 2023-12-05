@@ -110,7 +110,7 @@ Typically, we need to run at least two analyses in order to check for convergenc
 ## Output screen
 
 Output shown on screen is also logged in the file specified by the `outfile` option in the control file. 
-See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/master/output/out.baobab.A00.txt) for the Baobap dataset.
+See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out.baobab.A00.txt) for the Baobap dataset.
 
 **Important note:** The following output will differ from the output of your run. The discrepancy between the outputs can be attributed to several factors. One primary reason is the variance caused by different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output we are viewing here originated from a run with the following settings:
 ```
