@@ -109,8 +109,7 @@ Imapfile = ../../../baobab/baobab.map
 
 You can check by:
 ```bash
-cd
-cd DAY-3/BPP/A01/
+cd ~/DAY-3/BPP/A01/
 cat r1/baobab.A01.ctl
 cat r2/baobab.A01.ctl
 ```
@@ -132,6 +131,7 @@ Note: In case you open the vi/vim editor accidentally and don't know how to get 
 Finally, run bpp:
 
 ```bash
+cd ~/DAY-3/BPP/A01/r1
 bpp --cfile baobab.A01.ctl
 ```
 If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
