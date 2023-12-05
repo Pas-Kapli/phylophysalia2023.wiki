@@ -354,8 +354,17 @@ The two best trees differ on the placement of Agre and are illustrated below:
 ```
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-A01.png)
 
+The red annotations indicate the differences between the two trees.
 
-**Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets. There are three columns:
+**Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets.
+The figure below provides a refresher of what bipartitions (or splits) are:
+ 
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-5-bipart.png)
+
+**Exercise:** Calculate the RF distance between the two best trees (Tree 1 and Tree 2 in the figure above). 
+
+
+There are three columns:
 1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
 2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
 3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition each taxon falls into, following the order specified above Part A.
