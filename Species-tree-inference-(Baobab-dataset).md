@@ -99,7 +99,7 @@ cd ~/DAY-3
 tree --charset=ascii
 ```
 
-Now check that the BPP control files in the `DAY-3/BPP/A01/r1` and DAY-3/BPP/A01/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+Now check that the BPP control files in the `DAY-3/BPP/A01/r1` and `DAY-3/BPP/A01/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
  seqfile = ../../../baobab/baobab.phy
