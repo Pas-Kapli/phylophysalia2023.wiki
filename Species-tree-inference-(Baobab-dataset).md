@@ -141,6 +141,9 @@ bpp --no-pin --cfile baobab.A01.ctl
 
 Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
 
+### Synchronization point: Make sure everybody reached this stage
+***
+
 
 ## Output screen
 
