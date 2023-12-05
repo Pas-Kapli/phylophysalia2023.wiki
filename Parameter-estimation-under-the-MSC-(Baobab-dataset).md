@@ -507,7 +507,7 @@ Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https:
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas.png)
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-small.png)
 
 The below plot shows a longer run
 
