@@ -360,7 +360,7 @@ The two best trees differ on the placement of Agre and are illustrated below:
 The red annotations indicate the differences between the two trees.
 
 **Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets.
-The figure below provides a refresher for what bipartitions (or splits) are:
+The figure below illustrates the concept of bipartitions (or splits):
  
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-5-bipart.png)
 
