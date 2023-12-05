@@ -89,16 +89,14 @@ tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
 # copy control files to the right folders
-cd
-cd DAY-3/BPP/A01/
+cd ~/DAY-3/BPP/A01/
 cp ../../baobab/A01/baobab.A01.ctl r1
 cp ../../baobab/A01/baobab.A01.ctl r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
 ```bash
-cd
-cd DAY-3
+cd ~/DAY-3
 tree --charset=ascii
 ```
 
