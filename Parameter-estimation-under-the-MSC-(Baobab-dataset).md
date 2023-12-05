@@ -509,4 +509,6 @@ Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https:
 
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas.png)
 
+The below plot shows a longer run
+
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-better.png)
