@@ -64,7 +64,13 @@ tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;
 hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
 ```
 
-and run the `--msci-create` switch:
+You can create the file with the following commands without the need of using an editor:
+```bash
+cd ~/DAY-4/BPP/A00
+echo 'tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;' > baobab-msci-defs.txt
+echo 'hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1' >> baobab-msci-defs.txt 
+```
+and then run the `--msci-create` switch:
 ```bash
 bpp --msci-create baobab-msci-defs.txt
 ```
@@ -116,7 +122,8 @@ We will use the following control file for the inference (which already includes
 ```
 
 ## Running BPP
-Now check that the BPP control files in the `DAY-4/BPP/A00/r1` and `DAY-4/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+
+Check that the BPP control files in the `DAY-4/BPP/A00/r1` and `DAY-4/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
  seqfile = ../../../baobab/baobab.phy
@@ -129,20 +136,6 @@ cd ~/DAY-4/BPP/A00/
 cat r1/baobab.A00.msci.ctl
 cat r2/baobab.A00.msci.ctl
 ```
-You can use the available editors to open the file, e.g.
-```bash
-# vi/vim editor
-vi r1/baobab.A00.msci.ctl
-
-#emacs
-emacs r1/baobab.A00.msci.ctl
-
-# nano or pico
-nano r1/baobab.A00.msci.ctl
-pico r1/baobab.A00.msci.ctl
-```
-
-Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
 
 Finally, run bpp:
 
@@ -160,8 +153,6 @@ Typically, we need to make at least two runs in order to check for convergence. 
 
 ### Synchronization point: Make sure everybody reached this stage
 ***
-
-Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
 
