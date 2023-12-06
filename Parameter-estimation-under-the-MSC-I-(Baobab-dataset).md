@@ -85,8 +85,8 @@ We will use the following control file for the inference (which already includes
 ```
           seed =  -1
 
-       seqfile = /home/username/scratch/baobab/baobab.phy
-      Imapfile = /home/username/scratch/baobab/baobab.map
+       seqfile = ../../../baobab/baobab.phy
+      Imapfile = ../../../baobab/baobab.map.txt
        outfile = model3.out
       mcmcfile = mcmc.txt
 
@@ -115,8 +115,8 @@ We will use the following control file for the inference (which already includes
       finetune =  1: 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02
          print = 1 0 0 0   * MCMC samples, locusrate, heredityscalars, Genetrees
         burnin = 50000
-      sampfreq = 5
-       nsample = 100000
+      sampfreq = 2
+       nsample = 50000
 
     #  threads = 4 1 1
 ```
