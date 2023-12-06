@@ -192,3 +192,5 @@ chmod +x savage-dickey.py
 **Note:** it's important to enclose the column name "phi_x<-w" in quotes to escape the character <-, which may otherwise cause issues with the linux shell (bash).
 
 The syntax is: `./savage-dickey.py cutoff column beta_prior_a beta_prior_b mcmcfile`
+
+#### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
