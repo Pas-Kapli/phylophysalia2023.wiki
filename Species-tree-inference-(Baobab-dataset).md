@@ -391,4 +391,20 @@ Below you can see the taxon-encoded bipartitions (taxa falling in partition 0 ar
 
 **Part (D) shows the best tree from the MCMC sample file** in newick format and its posterior probability from Part A. This tree is bifurcating as it comes from the sample file, and has support values on each inner node. The support value represents the frequency of the split (Part B) defined by its parental node.
 
+## Sample result files
+
+Below are some results from our runs. 
+<table>
+<tr>
+  <td rowspan=2><b>#</b></td><td colspan=2><b>Long run</b></td><td colspan=2><b>Short run</b></td>
+</tr>
+<tr>
+  <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
+</tr>
+<tr>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.A01.r1.txt">out.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r1.tar.gz">A01.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.A01.r1.txt">out.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r1.tar.gz">A01.short.r1.tar.gz</a></td>
+</tr>
+
+</table>
+
 #### Next: [Demo 2: A00](Parameter-estimation-under-the-MSC-(Baobab-dataset))
