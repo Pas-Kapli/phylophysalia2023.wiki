@@ -9,10 +9,10 @@ The test assumes that any incongruence between the species tree and a gene tree 
 _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
 
 ### Logic:
-Assuming A to be the ancestral and B to be the derived allele, there are three possible configurations:
-1. `BBAA` this site-pattern is congruent with the species tree and suggests that `A` changed into `B` in the ancestor or sp 1 and sp 2. 
-2. `ABBA` this site-pattern in incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 and sp 2. 
-3. `BABA` this site-pattern in incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 and sp 1. 
+Assuming A to be the ancestral and B to be the derived allele, there are three possible site patterns:
+1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor or sp 1 and sp 2. 
+2. `ABBA` which is incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 and sp 2. 
+3. `BABA` which is incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 and sp 1. 
 
 Under just ILS the ABBA and BABA patterns should be equal while deviations from this expectation reflect possible gene flow from the source species (3) to either species 1 or species 2. 
 
