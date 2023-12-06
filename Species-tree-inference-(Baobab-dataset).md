@@ -404,6 +404,15 @@ Below are some results from our runs.
 <tr>
   <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r1.txt">out.long.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r1.tar.gz">A01.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r1.txt">out.short.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r1.tar.gz">A01.short.r1.tar.gz</a></td>
 </tr>
+<tr>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r2.txt">out.long.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r2.tar.gz">A01.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r2.txt">out.short.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r2.tar.gz">A01.short.r2.tar.gz</a></td>
+</tr>
+<tr>
+  <td>3</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r3.txt">out.long.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r3.tar.gz">A01.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r3.txt">out.short.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r3.tar.gz">A01.short.r3.tar.gz</a></td>
+</tr>
+<tr>
+  <td>4</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r4.txt">out.long.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r4.tar.gz">A01.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r4.txt">out.short.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r4.tar.gz">A01.short.r4.tar.gz</a></td>
+</tr>
 
 </table>
 
