@@ -4,10 +4,10 @@
 Make sure you are still in the `phylo` folder
  
 ```bash
-ls ../filtered-alignments/* > file_names.t
 cp -r ../scripts/FastaCon/ .
-for i in `cat file_names.txt`; do cp $i FastaCon/fasta_files/; done
-cd FastaCon/fasta_files/
+cd FastaCon
+cp ../../filtered-alignments/*keep fasta_files/
+cd fasta_files/
 for i in *keep; do mv $i $i.fasta; done
 cd ../
 ./fastacon.py
