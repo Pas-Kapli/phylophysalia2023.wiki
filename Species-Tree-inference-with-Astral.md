@@ -7,7 +7,7 @@ mkdir baobap-astral
 cd baobap-astral
 
 #Download the data in the new folder
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/baobap-loci.tar.gz?raw=true > baobap-loci.tar.gz
+wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz?raw=true > baobap-loci.tar.gz
 tar -xvzf baobap-loci.tar.gz
 rm baobap-loci.tar.gz
 ```
