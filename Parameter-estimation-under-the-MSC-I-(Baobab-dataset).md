@@ -45,8 +45,8 @@ rm baobab.tar.gz
 
 # copy control files to the right folders
 cd ~/DAY-4/BPP/A00/
-cp ../../baobab/A00/baobab.A00.ctl r1
-cp ../../baobab/A00/baobab.A00.ctl r2
+cp ../../baobab/A00/baobab.A00.msci.ctl r1
+cp ../../baobab/A00/baobab.A00.msci.ctl r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
@@ -167,7 +167,7 @@ bpp --cfile baobab.A00.msci.ctl
 If BPP you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
-bpp --no-pin --cfile baobab.A00.ctl
+bpp --no-pin --cfile baobab.A00.msci.ctl
 ```
 
 Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
