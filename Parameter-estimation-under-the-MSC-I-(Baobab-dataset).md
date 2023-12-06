@@ -2,38 +2,103 @@ In this demo we will infer the parameters for the MSC-I model with the following
 
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-msci.png)
 
-Connect to the Crop Diversity HPC
+Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
 ```bash
-ssh username@gruffalo.cropdiversity.ac.uk
+chmod 600 file.pem
+ssh -i file.pem userX@IP
+```
+If you are running BPP on **your own PC** please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
+
+We will use the following folder structure:
+```
+`-- DAY-4
+    |-- baobab
+    |   |-- A00
+    |   |   |-- baobab.A00.ctl
+    |   |   `-- baobab.A00.msci.ctl
+    |   |-- A01
+    |   |   `-- baobab.A01.ctl
+    |   |-- baobab.map.txt
+    |   `-- baobab.phy
+    `-- BPP
+        `-- A01
+            |-- r1
+            |   `-- baobab.A01.ctl
+            `-- r2
+                `-- baobab.A01.ctl
+
+9 directories, 7 files
 ```
 
-If you have not obtained the dataset, follow the instructions [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
+Below are the steps to create the folder structure, download the data files, and copy control files to the folders where we will run BPP:
 
-Create the appropriate folders and copy the control file:
 ```bash
-cd scratch
-mkdir -p bpp-runs/A00
-cd bpp-runs/A00
-cp ~/scratch/baobab/A00/baobab.A00.msci.ctl .
+# create folder structure
+cd
+mkdir -p DAY-4/BPP/A00/r{1,2}
+
+# download and extract data files
+cd DAY-4
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+tar zxvf baobab.tar.gz
+rm baobab.tar.gz
+
+# copy control files to the right folders
+cd ~/DAY-4/BPP/A00/
+cp ../../baobab/A00/baobab.A00.ctl r1
+cp ../../baobab/A00/baobab.A00.ctl r2
 ```
-Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+
+You can check if your folder structure resembles the one described above using the commands:
+```bash
+cd ~/DAY-4
+tree --charset=ascii
+```
+
+Now check that the BPP control files in the `DAY-3/BPP/A01/r1` and `DAY-3/BPP/A01/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
- seqfile = /home/username/scratch/baobab/baobab.phy
-Imapfile = /home/username/scratch/baobab/baobab.map
+ seqfile = ../../../baobab/baobab.phy
+Imapfile = ../../../baobab/baobab.map.txt
+```
+
+You can check by:
+```bash
+cd ~/DAY-4/BPP/A00/
+cat r1/baobab.A00.msci.ctl
+cat r2/baobab.A00.msci.ctl
 ```
 You can use the available editors to open the file, e.g.
 ```bash
 # vi/vim editor
-vi baobab.A00.ctl
+vi r1/baobab.A01.ctl
 
 #emacs
-emacs baobab.A00.ctl
+emacs r1/baobab.A01.ctl
 
 # nano or pico
-nano baobab.A00.ctl
-pico baobab.A00.ctl
+nano r1/baobab.A01.ctl
+pico r1/baobab.A01.ctl
 ```
+
+Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
+
+Finally, run bpp:
+
+```bash
+cd ~/DAY-4/BPP/A00/r1
+bpp --cfile baobab.A00.msci.ctl
+```
+If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
+
+```bash
+bpp --no-pin --cfile baobab.A00.msci.ctl
+```
+
+Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
+
+### Synchronization point: Make sure everybody reached this stage
+***
 
 To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci-defs.txt` and use the following specifications to define the MSC-I model:
 
