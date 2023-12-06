@@ -21,11 +21,11 @@ We will use the following folder structure:
     |   |-- baobab.map.txt
     |   `-- baobab.phy
     `-- BPP
-        `-- A01
+        `-- A00
             |-- r1
-            |   `-- baobab.A01.ctl
+            |   `-- baobab.A00.msci.ctl
             `-- r2
-                `-- baobab.A01.ctl
+                `-- baobab.A00.msci.ctl
 
 9 directories, 7 files
 ```
@@ -55,50 +55,7 @@ cd ~/DAY-4
 tree --charset=ascii
 ```
 
-Now check that the BPP control files in the `DAY-4/BPP/A00/r1` and `DAY-4/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
-
-```
- seqfile = ../../../baobab/baobab.phy
-Imapfile = ../../../baobab/baobab.map.txt
-```
-
-You can check by:
-```bash
-cd ~/DAY-4/BPP/A00/
-cat r1/baobab.A00.msci.ctl
-cat r2/baobab.A00.msci.ctl
-```
-You can use the available editors to open the file, e.g.
-```bash
-# vi/vim editor
-vi r1/baobab.A00.msci.ctl
-
-#emacs
-emacs r1/baobab.A00.msci.ctl
-
-# nano or pico
-nano r1/baobab.A00.msci.ctl
-pico r1/baobab.A00.msci.ctl
-```
-
-Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
-
-Finally, run bpp:
-
-```bash
-cd ~/DAY-4/BPP/A00/r1
-bpp --cfile baobab.A00.msci.ctl
-```
-If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
-
-```bash
-bpp --no-pin --cfile baobab.A00.msci.ctl
-```
-
-Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
-
-### Synchronization point: Make sure everybody reached this stage
-***
+## Constructing the newick format for an MSC-I model
 
 To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci-defs.txt` and use the following specifications to define the MSC-I model:
 
@@ -158,17 +115,51 @@ We will use the following control file for the inference (which already includes
     #  threads = 4 1 1
 ```
 
-Request a compute node and run BPP:
-```bash
-srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=debug --pty bash
-bpp --cfile baobab.A00.msci.ctl
+## Running BPP
+Now check that the BPP control files in the `DAY-4/BPP/A00/r1` and `DAY-4/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+
+```
+ seqfile = ../../../baobab/baobab.phy
+Imapfile = ../../../baobab/baobab.map.txt
 ```
 
-If BPP you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
+You can check by:
+```bash
+cd ~/DAY-4/BPP/A00/
+cat r1/baobab.A00.msci.ctl
+cat r2/baobab.A00.msci.ctl
+```
+You can use the available editors to open the file, e.g.
+```bash
+# vi/vim editor
+vi r1/baobab.A00.msci.ctl
+
+#emacs
+emacs r1/baobab.A00.msci.ctl
+
+# nano or pico
+nano r1/baobab.A00.msci.ctl
+pico r1/baobab.A00.msci.ctl
+```
+
+Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
+
+Finally, run bpp:
+
+```bash
+cd ~/DAY-4/BPP/A00/r1
+bpp --cfile baobab.A00.msci.ctl
+```
+If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
 bpp --no-pin --cfile baobab.A00.msci.ctl
 ```
+
+Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
+
+### Synchronization point: Make sure everybody reached this stage
+***
 
 Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
