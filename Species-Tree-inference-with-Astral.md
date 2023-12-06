@@ -1,6 +1,6 @@
 [Astral](https://github.com/smirarab/ASTRAL) is species tree inference program that takes as input a set of pre-computed unrooted gene-trees. Astral is statistically consistent under the multi-species coalescent model and it is therefore often used as an alternative to the concatenation approach for assessing whether the case under study might be affected by the Anomaly Zone. 
 
-Download the data:
+Download the [data](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)#dataset):
 
 ```bash
 mkdir baobap-astral
