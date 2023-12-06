@@ -589,4 +589,4 @@ Species tree network with taus and thetas:
 
 See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
 
-#### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
+#### Next: [Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
