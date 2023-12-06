@@ -64,6 +64,10 @@ Having the map file ("baobab.Astral.map.txt") and the input gene-trees ("baobap-
 ```
 astral -i baobap-mltrees.txt -o baobap-astral.tre -a baobab.Astral.map.txt 2> baobap-astral.log
 ```
+You can visualize the astral tree on your computer using e.g. seaview, assuming you have it installed:
+```bash
+seaview baobap-astral.tre
+```
 
 ## Astral Output
 
