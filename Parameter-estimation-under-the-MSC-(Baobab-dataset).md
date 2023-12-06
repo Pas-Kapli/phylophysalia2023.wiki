@@ -518,3 +518,29 @@ The script will produce two plots, one for thetas (`thetas.pdf`) and one for tau
 The below plot shows a longer run
 
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-better.png)
+
+
+## Sample result files
+
+Below are some results from our runs. 
+<table>
+<tr>
+  <td rowspan=2><b>#</b></td><td colspan=2><b>Long run</b></td><td colspan=2><b>Short run</b></td>
+</tr>
+<tr>
+  <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
+</tr>
+<tr>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r1.txt">out.long.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r1.tar.gz">A00.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r1.txt">out.short.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r1.tar.gz">A00.short.r1.tar.gz</a></td>
+</tr>
+<tr>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r2.txt">out.long.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r2.tar.gz">A00.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r2.txt">out.short.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r2.tar.gz">A00.short.r2.tar.gz</a></td>
+</tr>
+<tr>
+  <td>3</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r3.txt">out.long.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r3.tar.gz">A00.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r3.txt">out.short.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r3.tar.gz">A00.short.r3.tar.gz</a></td>
+</tr>
+<tr>
+  <td>4</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r4.txt">out.long.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r4.tar.gz">A00.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r4.txt">out.short.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r4.tar.gz">A00.short.r4.tar.gz</a></td>
+</tr>
+
+</table>
