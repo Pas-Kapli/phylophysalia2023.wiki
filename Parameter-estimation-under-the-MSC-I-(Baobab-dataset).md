@@ -120,6 +120,18 @@ We will use the following control file for the inference (which already includes
 
     #  threads = 4 1 1
 ```
+## Priors
+
+Note that we have the new keyword `phiprior` in the control file, which is used to assign a prior on the parameter $\varphi$ (introgression probability).
+
+The syntax is
+```
+betaprior = alpha beta
+```
+where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we have used to assign a prior on taus and thetas.
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/plot-prior-beta-ig.png)
+
 
 ## Running BPP
 
