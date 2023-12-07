@@ -135,15 +135,23 @@ To run our analyses, we will use the following folder structure:
 ```
 
 To generate the above folder structure run the two for loops below:
-
 ```bash
-# generate six folders called model-i (i=1,..,6) and inside each folder generate 8 control files
-for i in {1..6}; do mkdir model-$i; cd model-$i; cp ../model${i}.ctl .; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
+# create folder structure
+cd
+mkdir -p DAY-4/BPP/bf/model{1..6}/{1..8}
 
-# now within each model's folder, create 8 new subfolders and move the corresponding control file
-for i in {1..6}; do cd model-$i; for j in {1..8}; do mkdir $j; mv model${i}.ctl.$j $j; done; cd ../; done;
+# download control files
+cd ~/DAY-4/BPP/bf
+for i in {1..6}; do cd model$i; wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; cd ../; done
+
+# create control files with differnet beta values
+cd ~/DAY-4/BPP/bf
+for i in {1..6}; do cd model$i; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
+
+# copy each of the 8 files of each model to separate subfolders
+cd ~/DAY-4/BPP/bf
+for i in {1..6}; do cd model$i; for j in {1..8}; do mv model$i.ctl.$j $j; done; cd ../; done
 ```
-
 **We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
 
 Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
