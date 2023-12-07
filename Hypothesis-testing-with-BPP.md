@@ -231,4 +231,16 @@ Below is a table of completed long runs for the six models. You can use those to
 <tr><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model6-large.tar.gz">model6-large.tar.gz</a></td></tr>
 </table>
 
+**Exercise:** Compare models 2 and 3 against model 1. Use the MCMC files from the above table and the [savage-dickey.py](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/scripts/savage-dickey.py) script.
+
+Below is an example for comparing model 2 against model 1.
+```bash
+cd ~/DAY-4/SD
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model2-large.tar.gz
+tar zxvf model2-large.tar.gz
+cd model2-large
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/scripts/savage-dickey.py
+./savage-dickey.py 0.01 "phi_x<-w" 1 1 mcmc.model2.txt
+```
+
 #### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
