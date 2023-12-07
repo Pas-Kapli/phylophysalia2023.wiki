@@ -24,7 +24,7 @@ $$ D = \frac{{ABBA - BABA}}{{ABBA + BABA}} $$
 
 * `D = 0` suggests there is no gene flow 
 * `D > 0` suggests there is gene flow among sp 3 and sp 2
-* `D < 0` suggests there is gene flow among sp 3 and sp 2
+* `D < 0` suggests there is gene flow among sp 3 and sp 1
 
 ### 'D' statistic cannot:
 * Infer gene flow between sister species
