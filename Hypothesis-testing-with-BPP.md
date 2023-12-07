@@ -145,6 +145,18 @@ and we should be able to calculate log-scale Bayes factors by subtracting margin
 
 $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
+<table>
+<tr>
+  <td>Model</td>
+</tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EUZXs0vyDYxDvzmSCNvPSEYB0mv-kVaL9tTPazhDxnRBvA?e=zvTUxH">model-1.tar.gz</a></td>
+</tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EVf8V9bm8Z5AjQjat8U_ipcBSc0IJ8Zn-BMx82qVgxzWuA?e=8NgDqX">model-2.tar.gz</a></td>
+</tr>
+</table>
+
 ## Bayes factor approximation with the Savage-Dickey density ratio
 
 An approximation of Bayes factors can be done using the Savage-Dickey density ratio when the models we are comparing are **nested**, thus avoiding the expensive quadrature algorithm. 
