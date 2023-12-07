@@ -65,6 +65,15 @@ Model C: ((H[&phi=0.400000,tau-parent=no],A)S, (B,(C)H[&phi=0.600000,tau-parent=
 Model D: ((A,Y[&phi=0.200000])X, (B,X[&phi=0.100000])Y)R;
 ```
 
+If we remove the (necessary) annotation of hybrid nodes, we can get a simpler newick format which you might see some patterns of how the introgressions are represented:
+```
+Model A: ((H,A)S, (B,(C)H)T)R;
+Model B: ((H,A)S, (B,(C)H)T)R;
+Model C: ((H,A)S, (B,(C)H)T)R;
+Model D: ((A,Y)X, (B,X)Y)R;
+```
+
+
 ### BPP Control file
 
 We use the same control file as for the A00 MSC analyses with the following two changes:
