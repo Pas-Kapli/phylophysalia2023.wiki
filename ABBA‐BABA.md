@@ -31,3 +31,11 @@ $$ D = \frac{{ABBA - BABA}}{{ABBA + BABA}} $$
 * Infer the direction of gene flow 
 * Infer the intensity of gene flow
 * Infer the timing of gene flow
+
+### Exercise
+
+Try to detect introgression patterns using bpp-tools.
+
+```bash
+/bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --out o --map baobab.map.txt --bscount 1000 --seed 10
+```
