@@ -642,4 +642,4 @@ Below are some results from our runs.
 
 See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
 
-#### Next: [Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
+#### Next: [Optional: Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
