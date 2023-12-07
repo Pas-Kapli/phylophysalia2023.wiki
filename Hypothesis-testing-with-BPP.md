@@ -127,7 +127,7 @@ $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i
 In other words, **pairwisely multiply** the columns **weight** and **ElnfX**, **add up** the products and **divide** by two.  You can do that with the following command:
 
 ```bash
-cut -f 2,3 -d',' betaweights.csv | tail -n +2 | awk -F ',' '{print $1 * $2}' | paste -sd+ | bc -l | awk '{print $1/2}'
+cut -f 2,3 -d',' betaweights.csv | tail -n +2 | awk -F ',' '{printf "%.6f\n", $1 * $2}' | paste -sd+ | bc -l | awk '{printf "%.6f\n", $1/2}'
 ```
 
 Create a table of marginal log-likelihoods for the six models:
