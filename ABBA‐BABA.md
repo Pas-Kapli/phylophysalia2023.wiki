@@ -37,5 +37,19 @@ $$ D = \frac{{ABBA - BABA}}{{ABBA + BABA}} $$
 Try to detect introgression patterns using bpp-tools.
 
 ```bash
-/bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --out o --map baobab.map.txt --bscount 1000 --seed 10
+cd
+mkdir -p DAY-4/
+
+# download and extract data files
+cd ~/DAY-4
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+tar zxvf baobab.tar.gz
+rm baobab.tar.gz
+
+```
+
+
+```bash
+cd ~/DAY-4/baobab
+bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --out o --map baobab.map.txt --bscount 1000 --seed 10
 ```
