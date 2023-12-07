@@ -155,6 +155,18 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 <tr>
   <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EVf8V9bm8Z5AjQjat8U_ipcBSc0IJ8Zn-BMx82qVgxzWuA?e=8NgDqX">model-2.tar.gz</a></td>
 </tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/Ef3JbJVSTLlMsmMqCEbBH3cBnPyUhoNVgMlENBIHE7aX5A?e=AEMWYT">model-3.tar.gz</a></td>
+</tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-4.tar.gz</a></td>
+</tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-5.tar.gz</a></td>
+</tr>
+<tr>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td>
+</tr>
 </table>
 
 ## Bayes factor approximation with the Savage-Dickey density ratio
