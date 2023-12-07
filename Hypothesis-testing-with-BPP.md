@@ -82,6 +82,32 @@ For each model we will generate the necessary folder structure and the control f
 To run our analyses, we will use the following folder structure:
 
 ```
+|-- baobab
+|   |-- A00
+|   |   |-- baobab.A00.ctl
+|   |   `-- baobab.A00.msci.ctl
+|   |-- A01
+|   |   `-- baobab.A01.ctl
+|   |-- baobab.map.txt
+|   `-- baobab.phy
+`-- BPP
+    `-- bf
+        |-- model1
+        |   |-- 1
+            ...
+        |   `-- 8
+        |-- model2
+        |   |-- 1
+            ...
+        |   `-- 8
+  ....
+        |-- model6
+        |   |-- 1
+            ...
+        |   `-- 8
+
+
+
   model1/betaweights.csv
   model1/1/model1.ctl.1
         /2/model1.ctl.2
