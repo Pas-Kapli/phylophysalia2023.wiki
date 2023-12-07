@@ -11,8 +11,8 @@ _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
 ### Logic:
 Assuming A to be the ancestral and B to be the derived allele, there are three possible site patterns:
 1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor or sp 1 & 2. 
-2. `ABBA` which is incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 & 2. 
-3. `BABA` which is incongruent with the species tre and  can be the result of either ILS or gene flow among sp 3 & 1. 
+2. `ABBA` which is incongruent with the species tree and  can be the result of either ILS or gene flow among sp 3 & 2. 
+3. `BABA` which is incongruent with the species tree and  can be the result of either ILS or gene flow among sp 3 & 1. 
 
 Under just ILS the ABBA and BABA patterns should be equal while deviations from this expectation reflect possible gene flow from the source species (3) to either species 1 or species 2. 
 
