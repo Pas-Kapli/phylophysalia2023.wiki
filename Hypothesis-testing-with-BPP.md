@@ -219,4 +219,16 @@ chmod +x savage-dickey.py
 
 The syntax is: `./savage-dickey.py cutoff column beta_prior_a beta_prior_b mcmcfile`
 
+Below is a table of completed long runs for the six models. You can use those to calculate the Savage-Dickey density ratio.
+
+<table>
+<tr><td><b>Model</b></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model1-large.tar.gz">model1-large.tar.gz</a></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model2-large.tar.gz">model2-large.tar.gz</a></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model3-large.tar.gz">model3-large.tar.gz</a></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model4-large.tar.gz">model4-large.tar.gz</a></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model5-large.tar.gz">model5-large.tar.gz</a></td></tr>
+<tr><td><a href"https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model6-large.tar.gz">model6-large.tar.gz</a></td></tr>
+</table>
+
 #### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
