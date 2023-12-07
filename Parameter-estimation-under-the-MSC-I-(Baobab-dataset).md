@@ -597,6 +597,26 @@ Species tree network with taus and thetas:
 
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-msci-final.png)
 
+## Convergence
+
+Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+
+```bash
+# download script
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py
+
+# run script on your two mcmc files
+./scatter-params.py mcmc1.txt mcmc2.txt
+```
+
+The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/output/thetas-short.png)
+
+The below plot shows a longer run
+
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/output/thetas-long.png)
+
 ### Additional options
 
 See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
