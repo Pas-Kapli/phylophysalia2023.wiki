@@ -160,13 +160,18 @@ cd ~/DAY-4/BPP/bf/modelX/Y
 bpp --cfile modelX.ctl.Y
 ```
 
-Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
+Each `modelX` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
 At the end of each run you will notice a line:
 
 ```
-BFbeta = X E_b(lnf(X)) = Y
+BFbeta = B E_b(lnf(X)) = L
 ```
-you can copy value Y into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
+you can also obtain the value by grepping the output file with BFbeta, once your run finishes:
+```bash
+grep BFbeta out.modelX.txt
+```
+
+you can copy value L into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
 
 Once the `betaweights.txt` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
 
