@@ -154,6 +154,12 @@ for i in {1..6}; do cd model$i; for j in {1..8}; do mv model$i.ctl.$j $j; done; 
 ```
 **We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
 
+Select a model (say X) and one of the 8 files (say Y), and run bpp. **IMPORTANT: Change X and Y in the following command to the numbers you picked:**
+```bash
+cd ~/DAY-4/BPP/bf/modelX/Y
+bpp --cfile modelX.ctl.Y
+```
+
 Each `model-X` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
 At the end of each run you will notice a line:
 
