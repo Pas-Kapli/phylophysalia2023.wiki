@@ -94,36 +94,44 @@ To run our analyses, we will use the following folder structure:
     `-- bf
         |-- model1
         |   |-- 1
-            ...
-        |   `-- 8
-        |-- model2
-        |   |-- 1
-            ...
-        |   `-- 8
+        |   |   `-- model1.ctl.1
+        |   |-- 2
+        |   |   `-- model1.ctl.2
+        |   |-- 3
+        |   |   `-- model1.ctl.3
+        |   |-- 4
+        |   |   `-- model1.ctl.4
+        |   |-- 5
+        |   |   `-- model1.ctl.5
+        |   |-- 6
+        |   |   `-- model1.ctl.6
+        |   |-- 7
+        |   |   `-- model1.ctl.7
+        |   |-- 8
+        |   |   `-- model1.ctl.8
+        |   |-- betaweights.csv
+        |   |-- model1.ctl
   ....
-        |-- model6
-        |   |-- 1
-            ...
-        |   `-- 8
+        `-- model6
+            |-- 1
+            |   `-- model6.ctl.1
+            |-- 2
+            |   `-- model6.ctl.2
+            |-- 3
+            |   `-- model6.ctl.3
+            |-- 4
+            |   `-- model6.ctl.4
+            |-- 5
+            |   `-- model6.ctl.5
+            |-- 6
+            |   `-- model6.ctl.6
+            |-- 7
+            |   `-- model6.ctl.7
+            |-- 8
+            |   `-- model6.ctl.8
+            |-- betaweights.csv
+            |-- model6.ctl
 
-
-
-  model1/betaweights.csv
-  model1/1/model1.ctl.1
-        /2/model1.ctl.2
-        ...
-        /8/model1.ctl.8
-  model2/betaweights.csv
-  model2/1/model2.ctl.1
-        /2/model2.ctl.2
-        ...
-        /8/model2.ctl.8
-  ...
-  model6/betaweights.csv
-  model6/1/model6.ctl.1
-        /2/model6.ctl.2
-        ...
-        /8/model6.ctl.8
 ```
 
 To generate the above folder structure run the two for loops below:
