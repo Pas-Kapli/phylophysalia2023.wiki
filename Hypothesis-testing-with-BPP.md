@@ -173,6 +173,17 @@ grep BFbeta out.modelX.txt
 
 you can copy value L into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
 
+As we might not be able to finish all runs in time during the tutorial, the below table contains the output files of output files of the 48 runs:
+
+| Model |   8 output files   |
+| ----- | :----------------: |
+| 1     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out1.tar.gz) |
+| 2     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out2.tar.gz) |
+| 3     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out3.tar.gz) |
+| 4     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out4.tar.gz) |
+| 5     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out5.tar.gz) |
+| 6     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out6.tar.gz) |
+
 Once the `betaweights.txt` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
 
 $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
