@@ -617,6 +617,26 @@ The below plot shows a longer run
 
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/output/thetas-long.png)
 
+
+## Sample result files
+
+Below are some results from our runs. 
+<table>
+<tr>
+  <td rowspan=2><b>#</b></td><td colspan=2><b>Long run</b></td><td colspan=2><b>Short run</b></td>
+</tr>
+<tr>
+  <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
+</tr>
+<tr>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt">out.long.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-long-r1.tar.gz">MSCI-long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-short/out.short.A00.r1.txt">out.short.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-short-r1.tar.gz">MSCI-short-r1.tar.gz</a></td>
+</tr>
+<tr>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r2.txt">out.long.A00.msci.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-long-r2.tar.gz">MSCI-long-r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-short/out.short.A00.msci.r2.txt">out.short.msci.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-short-r2.tar.gz">MSCI-short-r2.tar.gz</a></td>
+</tr>
+
+</table>
+
 ### Additional options
 
 See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
