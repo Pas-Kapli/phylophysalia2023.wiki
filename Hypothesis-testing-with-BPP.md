@@ -145,6 +145,8 @@ and we should be able to calculate log-scale Bayes factors by subtracting margin
 
 $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
+**Exercise:** Below is a table with our completed larger runs with 16 points. You can download the completed `betaweights.csv` and try to calculate the marginal log-likelihood for each model, and then decide which model is the most probable.
+
 <table>
 <tr>
   <td>Model</td><td>Beta weights file</td>
