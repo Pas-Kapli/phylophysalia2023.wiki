@@ -6,6 +6,6 @@
 
 ## [Demo: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
 
-## [Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
+## [Optional: Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
