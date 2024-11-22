@@ -87,6 +87,12 @@ In phylogenetics, we are interested in accurately reconstructing orthologous seq
 
 We will use a custom python script for a very mild trimming approach that aims to remove extremely divergent sequences (>40%) and loci with mostly missing data (>50%, individual sequences and entire alignments).
 
+```
+cd ../filtered_alignments
+wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/refs/heads/main/first-day/filtering.py
+chmod +x filtering.py
+```
+
 For filtering a single alignment:
 ```
 ./filtering.py locus_10.fasta.mafft test.fasta.filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
