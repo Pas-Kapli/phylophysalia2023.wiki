@@ -85,49 +85,19 @@ You will now notice that the sequences are now aligned!
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary (e.g., [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763), [Talavera and Castresana, 2007](https://academic.oup.com/sysbio/article/56/4/564/1682121)), and hence trimming using automated pipelines should be used cautiously.
 
-We will follow a very mild trimming approach that aims to remove extremely divergent sequences (for our dataset) and loci with mostly missing data.
+We will use a custom python script for a very mild trimming approach that aims to remove extremely divergent sequences (>40%) and loci with mostly missing data (>50%, individual sequences and entire alignments).
 
-**Step 1**: remove sequences with an average of >40% differences from other sequences in the alignment (except for potentially distant outgroups, here "Holaspis_guentheri" and "Mesalina_olivieri_S19"! The two are already coded in the script we use below)
-
-```bash
-for i in *mafft; do ../scripts/remove_alien_fasta.py $i 0.4; done
+For filtering a single alignment:
+```
+./filtering.py locus_10.fasta.mafft test.fasta.filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
 ```
 
-**Step 2**: remove sequences that have >50% missing data.
-
-```bash
-for i in *filt.txt; do ../scripts/filter_gappy_taxa.py $i 0.5; done
+For filtering all of the alignments with a `for loop`:
+```
+for i in *mafft; do ./filtering.py $i $i.filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
 ```
 
-**Step 3**: remove columns with no states (all gaps).
 
-```bash
-for i in *nogappy; do ../scripts/filter_alignment_empty_columns.py $i; done
-```
-
-**Step 4**: remove loci that comprise >50% of columns with missing data.
-
-```bash
-for i in *clean0; do ../scripts/identify_nongappy_loci.py $i 0.5; done
-```
-
-Tidy up:
-
-```bash
-rm *filt.txt *nogappy *clean0
-```
-
-mv filtered data to the folder "filtered-alignments"
-
-```bash
-mv *keep ../filtered-alignments/
-cd ../filtered-alignments/
-
-# Download filtered data if you had trouble creating them
-# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/filtered_alignments.tar.gz?raw=true > filtered_alignments.tar.gz
-# tar -xvzf filtered_alignments.tar.gz
-# rm filtered_alignments.tar.gz
-```
 ## **Q: How many loci and sequences were removed?**
 
 Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference)
