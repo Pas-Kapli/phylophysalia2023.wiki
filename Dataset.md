@@ -20,13 +20,7 @@ Prepare the folders that we will be using throughout the tutorial
 ```bash
 mkdir lizard-exercise
 cd lizard-exercise
-mkdir data alignments scripts concatenation phylo filtered-alignments
-
-# Enter the "scripts" folder and download the compressed necessary scripts with wget and uncompress
-cd scripts
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/scripts.tar.gz?raw=true > scripts.tar.gz
-tar -xvzf scripts.tar.gz
-rm scripts.tar.gz
+mkdir data alignments concatenation phylo filtered-alignments
 
 
 # Enter the "data" folder and download the compressed fasta files and uncompress
