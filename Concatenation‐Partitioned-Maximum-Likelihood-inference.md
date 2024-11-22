@@ -4,34 +4,26 @@
 Make sure you are still in the `phylo` folder
  
 ```bash
-cp -r ../scripts/FastaCon/ .
-cd FastaCon
-cp ../../filtered-alignments/*keep fasta_files/
-cd fasta_files/
-for i in *keep; do mv $i $i.fasta; done
-cd ../
-./fastacon.py
-
-# Dowload the files if you prefer
-# wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/concatenated.fas
-# wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/partitions.txt
+cd concatenation
+iqtree2 -p ../filtered_alignments/ --out-format FASTA --out-aln concatenated.fas
 ```
+This command creates a concatenated alignment in fasta format by stitching together all the filtered alignments in the `filtered_alignments` folder. The new file is named `concatenated.fas`. 
 
 ### Partition file
 
-If we are doing a multilocus analysis we can provide a partition file with the model assignment with the `--model` option that looks like:
+The command also creates a partition file `concatenated.fas.partitions` that provides the order of the loci used and the start and end point of each locus. Note below that the names of the partitions correspond to the names of the fasta files used.
 
 ```
-GTR+G, locus1 = 1-580
-GTR+G, locus2 = 581-2547
-GTR+G, locus3 = 2548-35056
-GTR+G, locus4 = 35057-47924
-GTR+G, locus5 = 47925-50606
-GTR+G, locus6 = 50607-67434
-GTR+G, locus7 = 67435-70707
-GTR+G, locus8 = 70708-72939
-GTR+G, locus9 = 72940-75159
-GTR+G, locus10 = 75160-76575
+DNA, locus_1.fasta.mafft.filter = 1-1431
+DNA, locus_10.fasta.mafft.filter = 1432-2277
+DNA, locus_11.fasta.mafft.filter = 2278-3381
+DNA, locus_12.fasta.mafft.filter = 3382-4203
+DNA, locus_13.fasta.mafft.filter = 4204-6393
+DNA, locus_15.fasta.mafft.filter = 6394-6990
+DNA, locus_17.fasta.mafft.filter = 6991-9234
+DNA, locus_18.fasta.mafft.filter = 9235-10068
+DNA, locus_19.fasta.mafft.filter = 10069-10887
+DNA, locus_20.fasta.mafft.filter = 10888-12333
 ...
 ```
 
@@ -63,7 +55,7 @@ There are three common ways to estimate branch lengths (sometimes called branch 
 For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
 
 ```bash
-raxml-ng --all --msa concatenated.fas --model partitions.txt --bs-trees 100 --brlen scaled --prefix T5
+raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
 
 # IQtree command for running under the "GTR+G" model
 # iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T5 -b 100
@@ -93,6 +85,7 @@ raxml-ng --rfdist --tree pubvsinf.tre --prefix RF
 
 ```
 
+# OPTIONAL PART
 ## Number of starting trees
 
 `--tree pars{N},rand{M}` option specifies the number of starting trees
