@@ -1,7 +1,9 @@
 
 ## Concatenation of filtered data
 
-Make sure you are still in the `phylo` folder
+Make sure you are still in the `phylo` folder. 
+
+Using IQTree2 it is to do the concatenation of multiple independent alignments into a super-alignment.
  
 ```bash
 cd concatenation
