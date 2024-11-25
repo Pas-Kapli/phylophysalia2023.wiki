@@ -1,6 +1,6 @@
 **Detailed instructions on installing BPP are available on the [GitHub site](https://github.com/bpp/bpp)**.
 
-For this tutorial we will use **BPP v4.8.1**. You can either compile BPP from source, or download a pre-compiled binary distribution:
+For this tutorial we will use **BPP v4.8.1**. You can either [compile BPP from source](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation#compiling-bpp-from-source), or [download a pre-compiled binary distribution](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation#pre-compiled-bpp-binaries):
 
 ***
 
