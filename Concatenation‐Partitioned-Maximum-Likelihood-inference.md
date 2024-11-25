@@ -3,13 +3,13 @@
 
 Make sure you are still in the `phylo` folder. 
 
-Using IQTree2 it is to do the concatenation of multiple independent alignments into a super-alignment.
+Using IQTree2 it is possible to concatenate multiple independent alignments into a super-alignment.
  
 ```bash
 cd concatenation
 iqtree2 -p ../filtered_alignments/ --out-format FASTA --out-aln concatenated.fas
 ```
-This command creates a concatenated alignment in fasta format by stitching together all the filtered alignments in the `filtered_alignments` folder. The new file is named `concatenated.fas`. 
+This command creates a concatenated alignment in fasta format by stitching together all the filtered alignments found in the `filtered_alignments` folder. The new file is named `concatenated.fas`. 
 
 ### Partition file
 
