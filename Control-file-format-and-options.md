@@ -69,8 +69,7 @@ seed =  -1
 # input and output files
 seqfile  = baobab.phy     # sequence file (per-locus alignments)
 Imapfile = baobab.map     # assignments of samples to species
-outfile  = out.A01.txt    # output log file
-mcmcfile = mcmc.A01.txt   # file to log mcmc samples
+jobname  = bb1            # serves as the prefix for all output filenames, including MCMC sample file and output log file
 
 # Selection of analysis type by setting options "speciesdelimitation" and "speciestree"
 # A00 - estimation of parameters on fixed phylogeny
@@ -117,10 +116,12 @@ speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted t
 #thetaprior = gamma 3 300     # Gamma(a,b) for theta
 #tauprior   = gamma 3 85      # Gamma(a,b) for root tau
 
-# auto-tune step-length parameters during burnin (1: yes, 0: no)
-# Potentially, followed by a colon and starting values (otherwise defaults are used)
+# auto-adjust step lengths during burnin (1: yes, 0: no)
+# Potentially, followed by a list of key:val entries, where 
+# key specifies the step length and val the corresponding value
+# Default values are used for missing step length entries.
 finetune = 1
-# finetune = 1: .01 .0001 .005 .0005 .2 .01 .01 .01  # GBtj, GBspr, theta, tau, mix, locusrate, ...
+# finetune = 1 gage:5 gspr:0.001 th1:0.001 tau:0.001 mix:0.3
 
 # binary flags on what to log
 print = 1 0 0 0    # MCMC samples, locusrate, heredity scalars, Gene trees
@@ -144,7 +145,6 @@ All $\theta$ parameters (both modern and extinct ancestral species) in the MSC m
 thetaprior = gamma a b          # Gamma(a,b) 
 thetaprior = invgamma a b e     # Inverse-Gamma(a,b) with estimation of theta
 thetaprior = invgamma a b       # Inverse-Gamma(a,b) with integrated-out theta
-thetaprior = beta p q min max   # Beta(p,q,min,max)
 ```
 
 The prior for the the root node $\tau$ is:
