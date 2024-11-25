@@ -18,7 +18,7 @@ cd ../phylo
 We have to specify our data and model in all RAxML-NG commands.
 `--msa` <FILE> option (required) specifies alignment
 
-RAxML-NG supports alignments in FASTA and PHYLIP formats. By default, RAxML-NG will try to automatically detect alignment format based on the file contents. 
+RAxML-NG supports alignments in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) and [PHYLIP](https://en.wikipedia.org/wiki/PHYLIP) formats. By default, RAxML-NG will try to automatically detect alignment format based on the file contents. 
 
 `--model` <MODEL> option (required) specifies the model of evolution in the case of analysing a single locus. Examples of possible models are GTR+G for nucleotide data, JTT+G for aa data and BIN for binary data.
 
