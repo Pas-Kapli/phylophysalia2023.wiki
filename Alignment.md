@@ -96,14 +96,14 @@ chmod +x filtering.py
 
 For filtering a single alignment:
 ```bash
-./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
+./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
 
 rm test.fasta.filter
 ```
 
 For filtering all of the alignments with a `for loop`:
 ```bash
-for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
+for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
 ```
 
 ## **Q: How many loci and sequences were removed?**
