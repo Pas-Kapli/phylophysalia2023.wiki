@@ -34,6 +34,7 @@ iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre 
 #RAxML-ng command:
 raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2
 ```
+Note that if you do not specify the `-prefix` option the output files will be named after the locus name. In this case this means that the results would go to the "../../filtered_alignments" folder!
 
 This run produced six output files for IQTree:
 1) `T2iq.treefile`: Best-scoring ML tree
@@ -96,7 +97,6 @@ for i in `cat alig-names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-mode
 grep Tree0 *rfdist
 ```
 
-
 **Q: What do you think might be happening?**
 
 ***
@@ -126,16 +126,18 @@ raxml-ng --all --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --mo
 
 ***
 
-### Run the same analysis for all alignments
-
-Note that if you do not specify the `-prefix` option the output files will be named after the locus name. In means that by using the following command our results will be in the "../filtered-alignments" folder!
+### NOTES on how to run the analyses for all the alignments:
 
 ```bash
-#for i in ../filtered-alignments/*keep; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
-#mv ../filtered-alignments/*.raxml.* .
-
 # IQTree command:
-# for i in ../filtered-alignments/*keep; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
+cd../
+mkdir bootstrap-all
+cd bootstrap-all
+#for i in ../../filtered_alignments/*.filtered; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
+#mv ../../filtered_alignments/*.filtered.* .
+
+# RAxML-ng command:
+#for i in ../../filtered_alignments/*.filtered; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
 #mv ../filtered-alignments/*.raxml.* .
 ```
 
@@ -143,23 +145,22 @@ Running ML with bootstrap for each of the loci serially (i.e., one after the oth
 
 ```bash
 #Store in a file the names of the input files
-#ls ../filtered-alignments/*keep > alignment_names.txt
+#cd bootstrap-all
+#ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
 #Execute all the analyses in parallel
-#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100" < alignment_names.txt
-#mv ../filtered-alignments/*.raxml.* .
+#parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alignment_names.txt
+#mv ../../filtered_alignments/*.filtered.* .
 ```
 
-Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful! RAxML-ng optimizes the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers`:
+Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
 
 ```
 # Execute all the analyses in parallel with a single thread each
 #parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
 
-#mv ../filtered-alignments/*.raxml.* .
+#mv ../../filtered_alignments/*.raxml.* .
 ```
-
-!!!**Given that there are many of us and the computational resources are limited for the workshop we will download the data**
 
 ```bash
 wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
@@ -170,23 +171,13 @@ rm raxml-gene-trees.tar.gz
 Let's now see the average bootstrap support per locus:
 
 ```bash
-for i in *support; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
+for i in *contree; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
 
-# IQTree command:
-# the same for loop as above but instead of "*support" we would need to use "*contree"
+# RAxML command:
+# the same for loop as above but instead of "*contree" we would need to use "*support"
 ```
 
 **Q: How are the average bootstrap values? Can you imagine the reasons why?**
-
-### Tidy up your folder
-
-```bash
-# Create a new directory named "raxml-gene-trees"
-mkdir raxml-gene-trees
-
-# Move the raxml output files in the new folder
-mv *.raxml.* raxml-gene-trees
-```
 
 ***
 
