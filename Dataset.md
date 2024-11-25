@@ -24,8 +24,8 @@ mkdir data alignments concatenation phylo filtered-alignments
 
 
 # Enter the "data" folder and download the compressed fasta files and uncompress
-cd ../data 
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/fasta-files.tar.gz?raw=true > fasta-files.tar.gz
+cd data 
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/fasta-files.tar.gz
 tar -xvzf fasta-files.tar.gz
 rm fasta-files.tar.gz
 ```
