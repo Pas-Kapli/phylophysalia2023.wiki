@@ -15,7 +15,7 @@ Despite this assumption, protein-coding genes appear to be useable for BPP analy
 
 ### 4. All loci evolve clock-like (default option)
 By default BPP assumes a constant rate over time (the molecular clock). This a suitable assumption for analyzing closely related species with sequence divergences below ∼10%.
-However, BPP implements more general susbstitution models such as the general time reversible model (GTR), and relaxed clocks to allow the rate to vary among species. This allows the estimation of species divergence and ancestral population sizes using genomic sequences sampled from contemporary species when the strict clock assumption is violated (Flouri et al. 2022).
+However, BPP implements more general susbstitution models such as the general time reversible model (GTR), and relaxed clocks to allow the rate to vary among species. This allows the estimation of species divergence and ancestral population sizes using genomic sequences sampled from contemporary species when the strict clock assumption is violated ([Flouri et al. 2022](https://doi.org/10.1093/molbev/msac161)).
 
 ## MSC model
 
@@ -43,13 +43,13 @@ BPP implements four methods for analyzing multi-locus sequence data. They can be
   </tr>
   <tr>
     <td align="center"><b>0</b></td>
-    <td><b>A00.</b> &nbsp; Estimation of parameters under the multispecies coalescent model with or without gene flow (Yang and Rannala, 2003; Flouri et al. 2020; Flouri et al. 2023)</td>
-    <td><b>A01.</b> &nbsp; Inference of species tree when the assignment and delimitation are given (Rannala and Yang, 2017; Flouri et al. 2018)</td>
+    <td><b>A00.</b> &nbsp; Estimation of parameters under the multispecies coalescent model with or without gene flow (<a href="https://doi.org/10.1093/genetics/164.4.1645">Yang and Rannala, 2003</a>; <a href="https://doi.org/10.1093/molbev/msz296">Flouri et al. 2020</a>; <a href="https://doi.org/10.1073/pnas.2310708120">Flouri et al. 2023</a>)</td>
+    <td><b>A01.</b> &nbsp; Inference of species tree when the assignment and delimitation are given (<a href="http://dx.doi.org/10.1093/sysbio/syw119">Rannala and Yang, 2017</a>; <a href="https://doi.org/10.1093/molbev/msy147">Flouri et al. 2018</a>)</td>
   </tr>
   <tr>
     <td align="center"><b>1</b></td>
-    <td><b>A10.</b> &nbsp; Species delimitation using a ﬁxed guide tree (Yang and Rannala, 2010; Rannala and Yang, 2013)</td>
-    <td><b>A11.</b> &nbsp; Joint species delimitation and species-tree inference or unguided species delimitation (Yang and Rannala, 2014)</td>
+    <td><b>A10.</b> &nbsp; Species delimitation using a ﬁxed guide tree (<a href="http://dx.doi.org/10.1073/pnas.0913022107">Yang and Rannala, 2010</a>; <a href="http://dx.doi.org/10.1534/genetics.112.149039">Rannala and Yang, 2013</a>)</td>
+    <td><b>A11.</b> &nbsp; Joint species delimitation and species-tree inference or unguided species delimitation (<a href="http://dx.doi.org/10.1093/molbev/msu279">Yang and Rannala, 2014</a>)</td>
   </tr>
 </table>
 
@@ -102,7 +102,7 @@ doi:[10.1534/genetics.112.149039](http://dx.doi.org/10.1534/genetics.112.149039)
 * Rannala B., Yang Z. (2017)
 **Efficient Bayesian Species Tree Inference under the Multispecies Coalescent.**
 *Systematic Biology*, 66(5):823-842.
-doi:[0.1093/sysbio/syw119](http://dx.doi.org/0.1093/sysbio/syw119)
+doi:[10.1093/sysbio/syw119](http://dx.doi.org/10.1093/sysbio/syw119)
 
 * Yang Z., Rannala B. (2003)
 **Bayes Estimation of Species Divergence Times and Ancestral Population Sizes using DNA Sequences From Multiple Loci.**
