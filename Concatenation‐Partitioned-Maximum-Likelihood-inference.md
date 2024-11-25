@@ -6,10 +6,10 @@ Make sure you are still in the `phylo` folder.
 Using IQTree2 it is possible to concatenate multiple independent alignments into a super-alignment.
  
 ```bash
-cd concatenation
-iqtree2 -p ../filtered_alignments/ --out-format FASTA --out-aln concatenated.fas
+cd ../../concatenation
+iqtree2 -p ../filtered-alignments/ --out-aln concatenated.fas
 ```
-This command creates a concatenated alignment in fasta format by stitching together all the filtered alignments found in the `filtered_alignments` folder. The new file is named `concatenated.fas`. 
+This command creates a concatenated alignment in fasta (concatenated.fas) and nexus (concatenated.fas.nex) format by stitching together all the filtered alignments found in the `filtered_alignments` folder. We will continue with the concatenated.fas file. 
 
 ### Partition file
 
@@ -31,24 +31,23 @@ DNA, locus_20.fasta.mafft.filter = 10888-12333
 
 ## ML inference of concatenated alignment
 
-The `-brlen` option sets the branch linkage model.
 
 There are three common ways to estimate branch lengths (sometimes called branch linkage modes):
     
-**linked**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
+**linked `-p`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/linked.png">
 </p>
 
-**scaled (proportional)**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (#branches + #partitions).
+**scaled (proportional) `-spp`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (#branches + #partitions).
 
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/proportional.png">
 </p>
 
-**unlinked**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (#branches * #partitions), which makes it prone to overfitting.
+**unlinked `-sp`**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (#branches * #partitions), which makes it prone to overfitting.
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/unlinked.png">
@@ -57,19 +56,22 @@ There are three common ways to estimate branch lengths (sometimes called branch 
 For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
 
 ```bash
+# IQtree command for running under the "GTR+G" model (~25 minutes single thread)
+iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
+
+# Or download the resulting files: 
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
+tar -xvzf concat-iqtree-gtr.tar.gz
+
+# IQtree command for running under the best fitting model per partition 
+iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
+
+# Or download the resulting files: 
+wget XXXXXXXXXX
+tar -xvzf XXXXXXXXXXXXXX
+
+# RAxML-ng command:
 raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
-
-# IQtree command for running under the "GTR+G" model
-# iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T5 -b 100
-# IQtree command for running under the best fitting model
-# iqtree -s concatenated.fas -spp partitions.txt -pre iqtree-T6 -b 100 -MFP
-```
-
-Download if you prefer the results of all the concatenated runs 
-```
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/concatenation-ml-searches.tar.gz?raw=true > concatenation-ml-searches.tar.gz
-tar -xvzf concatenation-ml-searches.tar.gz
-rm concatenation-ml-searches.tar.gz
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
@@ -78,7 +80,7 @@ rm concatenation-ml-searches.tar.gz
 ## Compare your inferred tree to the published topology
 
 ```bash
-#Dowload the published tree:
+#Download the published tree:
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/figa-topology.tre
 
 #Put the published and estimated phylogeny in a single file
@@ -136,4 +138,4 @@ It will automatically determine the "reasonable" number of threads based on the 
 
 Try alternative parallelization schemes to test whether it will run faster.
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
