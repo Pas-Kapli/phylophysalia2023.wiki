@@ -59,7 +59,7 @@ mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta
 # with "--preservecase" we maintain the upper lower case of the sequences, if this is not defined mafft will convert all sequences to lower case.
 ```
 
-Now let's run mafft for all our loci:
+Now let's run mafft for all our loci - this should take about 2-5 minutes:
 
 ```bash
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft; done
@@ -97,13 +97,14 @@ chmod +x filtering.py
 For filtering a single alignment:
 ```bash
 ./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
+
+rm test.fasta.filter
 ```
 
 For filtering all of the alignments with a `for loop`:
 ```bash
 for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filter --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
 ```
-
 
 ## **Q: How many loci and sequences were removed?**
 
