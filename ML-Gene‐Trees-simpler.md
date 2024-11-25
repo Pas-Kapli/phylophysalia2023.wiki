@@ -8,12 +8,10 @@ Move into the "phylo" folder:
 cd ../phylo
 ```
 
-## Basic commands
+## Data and Model
 
 ### Getting help
 `--help` option displays the help menu for both RAxML-ng and IQTree.
-
-### Data and Model
 
 RAxML-NG supports alignments in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) and [PHYLIP](https://en.wikipedia.org/wiki/PHYLIP) formats. IQTree also accepts [NEXUS](https://en.wikipedia.org/wiki/Nexus_file)
 
@@ -24,7 +22,7 @@ For amino acid data, model selection is even less straightforward given our poor
 Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. In an empirical dataset like here we cannot possibly evaluate the effect of the model specification on the resulting phylogeny because we don't know the true relationships. We can however assess whether the model selection makes a difference. 
 
 
-## Running ML search
+## Maximum Likelihood Tree Inference 
 
 ```bash
 mkdir first
@@ -57,7 +55,7 @@ mv ../../filtered_alignments/*.filtered.* .
 
 ***
 
-## Model selection & tree inference
+## Model Selection & ML Tree Inference
 
 With IQtree it is possible to run model selection before the phylogenetic inference. 
 In fact, it is the default action of the `IQTree` program if there is no model flag (`-m`) specified in the command.
@@ -86,7 +84,9 @@ Store the best-fitting model for all your loci:
 grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " > best-models.txt
 ```
 
-## Compare gene-trees from the two runs
+## Comparison of gene-trees (GTR vs. Best Fitting)
+
+We will perform a comparison among pairs of trees estimated for each locus using the GTR+G and the best fitting model as inferred above.
 
 ```
 cd ..
@@ -97,13 +97,13 @@ for i in `cat alig-names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-mode
 grep Tree0 *rfdist
 ```
 
-**Q: What do you think might be happening?**
+**Q: What possible reasons could be driving this result?**
 
 ***
 
-### Running ML search and bootstrap analysis in one step
+## ML Tree Inference and Bootstrap Support Values
 
-The `--all` command runs both ML search and bootstrap analysis;
+To assess the robustness of the ML trees we can use Bootstrap Support values. **Bootstrap values** are a measure of support for the branches in a phylogenetic tree. They are calculated by resampling the original alignment (with replacement) to create multiple bootstrap datasets, inferring a tree for each, and then determining how often each branch appears across all bootstrap trees. High bootstrap values (e.g., >70%) indicate strong support for a branch, while low values suggest uncertainty.
 
 ```bash
 cd ../
@@ -125,32 +125,27 @@ raxml-ng --all --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --mo
 
 
 ***
+[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
 
-### NOTES on how to run the analyses for all the alignments:
+***
+
+## OPTIONAL -Parallel running of Bootstrap analysis for multiple loci:
+
+Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop` as we saw for the tree inference earlier) even though fast, will still take a long time. 
+
+If you have several CPUs available in your computer or server you can use the `parallel` command instead:
 
 ```bash
-# IQTree command:
 cd../
 mkdir bootstrap-all
 cd bootstrap-all
-#for i in ../../filtered_alignments/*.filtered; do iqtree -s $i -m GTR+G -pre T4iq -b 100; done
-#mv ../../filtered_alignments/*.filtered.* .
 
-# RAxML-ng command:
-#for i in ../../filtered_alignments/*.filtered; do raxml-ng --all --msa $i --model GTR+G --bs-trees 100; done
-#mv ../filtered-alignments/*.raxml.* .
-```
-
-Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop`) even though fast, will still take a long time. If you have several CPUs available in your computer or server you can use the `parallel` command instead:
-
-```bash
 #Store in a file the names of the input files
-#cd bootstrap-all
-#ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
+ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
 #Execute all the analyses in parallel
-#parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alignment_names.txt
-#mv ../../filtered_alignments/*.filtered.* .
+parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alignment_names.txt
+mv ../../filtered_alignments/*.filtered.* .
 ```
 
 Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
@@ -162,24 +157,22 @@ Assuming you have a lot of CPUs available, the above `parallel` command will exe
 #mv ../../filtered_alignments/*.raxml.* .
 ```
 
-```bash
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/raxml-gene-trees.tar.gz?raw=true > raxml-gene-trees.tar.gz
-tar -xvzf raxml-gene-trees.tar.gz
-rm raxml-gene-trees.tar.gz
-```
-
 Let's now see the average bootstrap support per locus:
 
 ```bash
+# Download the data:
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/bootstrap-all.tar.gz
+tar -xvzf bootstrap-all.tar.gz
+rm bootstrap-all.tar.gz
+
 for i in *contree; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
 
 # RAxML command:
 # the same for loop as above but instead of "*contree" we would need to use "*support"
 ```
 
-**Q: How are the average bootstrap values? Can you imagine the reasons why?**
+**Q: How are the average bootstrap values? Can you think of some reasons why?**
 
 ***
-
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
