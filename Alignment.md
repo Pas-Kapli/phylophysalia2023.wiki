@@ -104,6 +104,8 @@ rm test.fasta.filter
 For filtering all of the alignments with a `for loop`:
 ```bash
 for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
+
+mv filtering.py ../
 ```
 
 ## **Q: How many loci and sequences were removed?**
