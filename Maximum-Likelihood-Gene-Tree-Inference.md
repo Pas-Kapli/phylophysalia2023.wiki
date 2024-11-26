@@ -71,7 +71,7 @@ mv ../../filtered-alignments/*.filtered.* .
 ```
 
 Check one of the *.log files with a terminal editor nano/pico/vi
-```
+```bash
 nano locus_1.fasta.mafft.filtered.log
 ```
 
@@ -89,7 +89,7 @@ grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " | sort | uniq -c
 
 We will perform a comparison among pairs of trees estimated for each locus using the GTR+G and the best fitting model as inferred above.
 
-```
+```bash
 cd ..
 mkdir compare-gene-trees
 cd compare-gene-trees
