@@ -107,7 +107,7 @@ doi:[10.1093/sysbio/syw119](http://dx.doi.org/10.1093/sysbio/syw119)
 * Yang Z., Rannala B. (2003)
 **Bayes Estimation of Species Divergence Times and Ancestral Population Sizes using DNA Sequences From Multiple Loci.**
 *Genetics*, 164:1645-1656.
-Available at: [http://www.genetics.org/content/164/4/1645.long](http://www.genetics.org/content/164/4/1645.long)
+doi:[10.1093/genetics/164.4.1645](http://dx.doi.org/10.1093/genetics/164.4.1645)
 
 * Yang Z., Rannala B. (2010)
 **Bayesian species delimitation using multilocus sequence data.**
