@@ -11,7 +11,7 @@
 * [Maximum likelihood inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference#maximum-likelihood-tree-inference)
 * [Model selection and tree inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference#model-selection--ml-tree-inference)
 * [Bootstrap Support Values](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference#ml-tree-inference-and-bootstrap-support-values)
-[Gene tree Maximum Likelihood inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference)
+* [Gene tree Maximum Likelihood inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference)
 
 [Older version](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 
