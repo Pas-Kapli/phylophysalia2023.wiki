@@ -27,10 +27,10 @@ Our example sequences represent inter-genus relationships and are relatively div
 ```bash
 mkdir first
 cd first
-iqtree2 -s ../../filtered-alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T2iq
+iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T2iq
 
 #RAxML-ng command:
-raxml-ng --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2
+raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2
 ```
 Note that if you do not specify the `-prefix` option the output files will be named after the locus name. In this case this means that the results would go to the "../../filtered-alignments" folder!
 
@@ -44,13 +44,13 @@ This run produced six output files for IQTree:
 
 **Q: Check out the T2iq.treefile with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
-Let's run it for all our alignments (this should take 1-2 minutes):
+Let's run it for all our alignments (this should take** 1-2 minutes**):
 ```bash
 cd ../
 mkdir all-GTR
 cd all-GTR
-for i in ../../filtered-alignments/locus_*.filtered; do iqtree2 -s $i -m GTR+G; done
-mv ../../filtered-alignments/*.filtered.* .
+for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i -m GTR+G; done
+mv ../../filtered_alignments/*.filtered.* .
 ```
 
 ***
@@ -60,14 +60,14 @@ mv ../../filtered-alignments/*.filtered.* .
 With IQtree it is possible to run model selection before the phylogenetic inference. 
 In fact, it is the default action of the `IQTree` program if there is no model flag (`-m`) specified in the command.
 
-Let's run ML search with model selection for all our alignments (this should take 1-2 minutes):
+Let's run ML search with model selection for all our alignments (this should take **1-2 minutes**):
 
 ```bash
 cd ../
 mkdir all-modeltest
 cd all-modeltest
-for i in ../../filtered-alignments/locus_*.filtered; do iqtree2 -s $i; done
-mv ../../filtered-alignments/*.filtered.* .
+for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i; done
+mv ../../filtered_alignments/*.filtered.* .
 ```
 
 Check one of the *.log files with a terminal editor nano/pico/vi
@@ -85,6 +85,9 @@ Let's see what were the best-fitting model selected across the loci:
 grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " | sort | uniq -c
 ```
 
+Check what each models is in the [iqtree manual](http://www.iqtree.org/doc/iqtree-doc.pdf) page 139.
+
+
 ## Comparison of gene-trees (GTR vs. Best Fitting)
 
 We will perform a comparison among pairs of trees estimated for each locus using the GTR+G and the best fitting model as inferred above.
@@ -93,7 +96,19 @@ We will perform a comparison among pairs of trees estimated for each locus using
 cd ..
 mkdir compare-gene-trees
 cd compare-gene-trees
-ls ../../filtered-alignments/*filtered | cut -f4 -d'/' > alig-names.txt
+ls ../../filtered_alignments/*filtered | cut -f4 -d'/' > alig-names.txt
+head alig-names.txt
+locus_10.fasta.mafft.filtered
+locus_11.fasta.mafft.filtered
+locus_12.fasta.mafft.filtered
+locus_13.fasta.mafft.filtered
+locus_15.fasta.mafft.filtered
+locus_17.fasta.mafft.filtered
+locus_18.fasta.mafft.filtered
+locus_19.fasta.mafft.filtered
+locus_1.fasta.mafft.filtered
+locus_20.fasta.mafft.filtered
+
 for i in `cat alig-names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-modeltest/$i.treefile -pre $i; done
 grep Tree0 *rfdist
 ```
@@ -106,13 +121,13 @@ grep Tree0 *rfdist
 
 To assess the robustness of the ML trees we can use Bootstrap Support values. **Bootstrap values** are a measure of support for the branches in a phylogenetic tree. They are calculated by resampling the original alignment (with replacement) to create multiple bootstrap datasets, inferring a tree for each, and then determining how often each branch appears across all bootstrap trees. High bootstrap values (e.g., >70%) indicate strong support for a branch, while low values suggest uncertainty.
 
-Let's run ML with bootstrap support calculation for the first locus (this should take ~2 minutes):
+Let's run ML with bootstrap support calculation for the first locus (this should take **~2 minutes**):
 
 ```bash
 cd ../
 mkdir bootstrap
 cd bootstrap
-iqtree2 -s ../../filtered-alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T4iq -b 100
+iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T4iq -b 100
 
 #RAxML-ng command:
 raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --model GTR+G --bs-trees 100 -prefix T4
@@ -144,18 +159,20 @@ mkdir bootstrap-all
 cd bootstrap-all
 
 #Store in a file the names of the input files
-ls ../../filtered-alignments/ | cut -f3 -d$'\t' > alignment_names.txt
+ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
 #Execute all the analyses in parallel
-parallel --jobs 36 "iqtree2 -s ../../filtered-alignments/{} -m GTR+G -b 100" < alignment_names.txt
-mv ../../filtered-alignments/*.filtered.* .
+cp ../compare-gene-trees/alig-names.txt .
+parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
+mv ../../filtered_alignments/*.filtered.* .
 ```
 
 Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
 
 ```
 # Execute all the analyses in parallel with a single thread each
-#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
+
+#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alig-names.txt
 
 #mv ../../filtered-alignments/*.raxml.* .
 ```
