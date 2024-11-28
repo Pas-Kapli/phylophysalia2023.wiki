@@ -59,7 +59,7 @@ mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta
 # with "--preservecase" we maintain the upper lower case of the sequences, if this is not defined mafft will convert all sequences to lower case.
 ```
 
-Now let's run mafft for all our loci - this should take about 2-5 minutes:
+Now let's run mafft for all our loci - this should take about **2-5 minutes**:
 
 ```bash
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft; done
