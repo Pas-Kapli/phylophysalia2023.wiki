@@ -13,6 +13,15 @@ For our tutorial, we will use a subset of the most recent publication on the Lac
 The total amount of loci was 6269 and the relevant phylogeny is shown in the Figure above in panel a. 
 For practical reasons, we will use a subset of 50 loci for 20 samples corresponding to 18 species and 17 genera (compared to the original data shown in a in the figure above we have removed the two most distant outgroup _Gallotia_ and _Psammodromus_ and two problematic taxa _Hellenolacerta_ and one of the _Podarcis liolepis_ samples) .
 
+## What makes a phylogeny difficult?
+
+<p align="center">
+  <img width="600" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/challenge.png">
+</p>
+
+* Short time among speciation events (limited phylogenetic signal, incomplete lineage sorting, hybridization)
+* Long time since speciation events (homoplasy, heterogeneous evolution)
+
 ## Pre-processing
 
 Prepare the folders that we will be using throughout the tutorial
