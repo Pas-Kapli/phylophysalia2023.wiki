@@ -84,12 +84,9 @@ raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-t
 
 ```bash
 #Download the published tree:
+cd ../phylo
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/figa-topology.tre
-
-#Put the published and estimated phylogeny in a single file
-cat T5.raxml.bestTree figa-topology.tre > pubvsinf.tre
-raxml-ng --rfdist --tree pubvsinf.tre --prefix RF
-
+iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
 ```
 
 ## Concordance Analysis
