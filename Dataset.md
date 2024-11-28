@@ -20,7 +20,7 @@ Prepare the folders that we will be using throughout the tutorial
 ```bash
 mkdir lizard-exercise
 cd lizard-exercise
-mkdir data alignments concatenation phylo filtered-alignments
+mkdir data alignments concatenation phylo filtered_alignments
 
 
 # Enter the "data" folder and download the compressed fasta files and uncompress
