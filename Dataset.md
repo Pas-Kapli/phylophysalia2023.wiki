@@ -37,6 +37,8 @@ alan locus_1.fasta
 
 You will notice that the sequences are not aligned! We need to align them before moving to phylogenetic inference.
 
+Type `:q` to exit the alan viewer.
+
 
 Next, [alignment and alignment filtering](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
 
