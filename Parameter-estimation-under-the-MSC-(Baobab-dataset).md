@@ -110,26 +110,26 @@ We need to run at least two analyses in order to check for convergence. We will 
 
 ## Output screen
 
-Output shown on screen is also logged in the file specified by the `outfile` option in the control file. 
-See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out.baobab.A00.txt) for the Baobap dataset.
+The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out.baobab.A00.txt) for the Baobab dataset.
 
-**Important note:** The following output will differ from the output of your run. The discrepancy between the outputs can be attributed to several factors. One primary reason is the variance caused by different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output we are viewing here originated from a run with the following settings:
+
+**Important note:** The output shown here will differ from the output of your run. The discrepancies can be attributed to several factors. One major reason is the variance due to different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output presented here is from a run with the following settings:
 ```
 burnin = 50000
 sampfreq = 5
 nsample = 100000
 ```
-This configuration implies a total of `burnin + sampfreq*nsample = 550,000` MCMC steps, with 100,000 samples stored in the MCMC file. In contrast, your current runs are comparatively smaller:
+This configuration results in a total of `burnin + sampfreq * nsample = 550,000` MCMC steps, with 100,000 samples stored in the MCMC file. In contrast, your current runs are smaller in scale, with settings:
 
 ```
 burnin = 50000
 sampfreq = 2
 nsample = 50000
 ```
-which is equivalent to 150,000 MCMC steps, with 50,000 samples stored.
+This corresponds to 150,000 MCMC steps, with 50,000 samples stored.
 
 
-**The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by the alignments in compressed form : i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
+**The first part of the output provides a summary of the input data**. It includes a brief description of the data for each locus, followed by the alignments in compressed form. In this compressed format, sites with identical likelihoods according to the specified substitution model are collapsed into a single site, and a weight (the number of times observed) is assigned to each cluster of such sites.
 
 ```
 Analysis started at: Mon Nov  6 00:06:43 2023
