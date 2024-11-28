@@ -89,7 +89,7 @@ wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-da
 iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
 ```
 
-## Concordance Analysis
+## Gene concordance factor (gCF)
 
 Concordance analysis in IQTree quantifies the proportion of gene trees supporting a specific topology or clade on a reference tree. To perform concordance analysis, you need a set of pre-computed gene trees (in newick format) and the reference topology, in our case the topology inferred based on the concatenated alignment. 
 
