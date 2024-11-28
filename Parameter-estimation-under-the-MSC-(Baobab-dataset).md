@@ -195,15 +195,20 @@ Distributing workload to threads:
 Restarting timer...
 ```
 
-The next part provides a description of the values printed on screen during the MCMC run.
-BPP prints many values on screen which we can cluster into three categories:
-1. The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
-2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have six active proposals.
-3. The remaining columns indicate information about the chain at that point in the run.  Those are running means for three thetas and three taus, the sum of gene tree log-densities, and the mean log-likelihood.
+**The next part provides a description of the values printed on screen during the MCMC run**.
+BPP prints several values on the screen, which we can grouped into three categories:
+1. **Progress Indicator:** The first column shows the percentage of the completed MCMC run. A negative value indicates that the burn-in phase is still ongoing.
+2. **Acceptance Proportions:** The following set of columns displays the acceptance proportions for each active MCMC move. In our case, there are six active proposals.
+3. **Chain Information:** The remaining columns provide details about the chain at that point in the run. This includes running means for three thetas and three taus, the sum of gene tree log-densities, and the mean log-likelihood.
 
-If `finetune` was set to 1, BPP will optimize step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
+If the `finetune` option is set to 1, BPP will optimize the step-length values during burn-in to ensure that acceptance proportions (Pjump) are around 30%.
 
-BPP typically does four rounds of optimization and prints on screen the *Current Pjump* (acceptance proportions for each enabled MCMC move at that step), *Current finetune* (step-length/tuning parameters at that step) and *New finetune* (the new optimized tuning parameter values).
+BPP typically performs four rounds of optimization, during which it prints the following on the screen: 
+- **Current Pjump:** The acceptance proportions for each active MCMC move at that step.
+- **Current finetune**: The step-length/tuning parameters at that step..
+- **New finetune**: The newly optimized tuning parameter values.
+
+
 
 ```
 -*- Terms index -*-
