@@ -1,16 +1,16 @@
 ## Running BPP
 
-Here we will estimate the divergence times and population size parameter using Tree 1 from the A01 analysis:
+We will estimate **divergence times** and **population size** parameters using Tree 1 from the A01 analysis:
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree1.png)
 
-Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
+Connect to the Amazon cloud using your username and the .pem file. Make sure you have adjusted the .pem file permissions before connecting.
 
 ```bash
 chmod 600 file.pem
 ssh -i file.pem userX@IP
 ```
 
-If you are running BPP on your own PC please follow the [Installation](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
+If you are running BPP on your local computer, follow the [Installation](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation) instructions to obtain a BPP binary compatible with your operating system and computer architecture.
 
 We will use the following folder structure:
 ```
@@ -36,7 +36,7 @@ We will use the following folder structure:
 
 10 directories, 9 files
 ```
-Below are the steps to create the folder structure, and copy control files to the folders where we will run BPP. The section for downloading and extracting data files is commented out as you have already done that.
+The steps below outline how to create the folder structure and copy the control files into the appropriate directories for running BPP. The section for downloading and extracting data files is commented out, as this step has already been completed.
 
 ```bash
 # create folder structure
@@ -54,21 +54,20 @@ cd ~/DAY-3/BPP/A00/
 cp ../../baobab/A00/baobab.A00.ctl r1
 cp ../../baobab/A00/baobab.A00.ctl r2
 ```
-You can check if your folder structure resembles the one described above using the commands:
+To verify that your folder structure matches the one described above, use the following commands:
 
 ```bash
 cd ~/DAY-3
 tree --charset=ascii
 ```
-Now check that the BPP control files in the `DAY-3/BPP/A00/r1` and `DAY-3/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
-Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+Ensure that the BPP control files in `DAY-3/BPP/A00/r1` and `DAY-3/BPP/A00/r2` reference the correct PHYLIP (sequence alignment) and map files. The `seqfile` and `imapfile` fields should follow the structure shown below:
 
 ```
  seqfile = ../../../baobab/baobab.phy
 Imapfile = ../../../baobab/baobab.map.txt
 ```
-You can check by:
+You can confirm this by running the following commands:
 
 ```bash
 cd ~/DAY-3/BPP/A00/
@@ -76,37 +75,37 @@ cat r1/baobab.A00.ctl
 cat r2/baobab.A00.ctl
 ```
 
-You can use the available editors to open the file, e.g.
+You can open the file using any of the available editors, such as:
 ```bash
 # vi/vim editor
 vi baobab.A00.ctl
 
-#emacs
+# emacs editor
 emacs baobab.A00.ctl
 
-# nano or pico
+# nano or pico editor
 nano baobab.A00.ctl
 pico baobab.A00.ctl
 ```
-Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
+**Note:** If you accidentally open the `vi` or `vim` editor and are unsure how to exit, press `ESC` a few times and then type `:q!` to quit without saving.
 
-Finally, run bpp:
+
+Finally, to run BPP, use the following commands:
 
 ```bash
 cd ~/DAY-3/BPP/A00/r1
 bpp --cfile baobab.A00.ctl
 ```
 
-If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
+If you encounter issues with core pinning or see the error message: "Error while pinning thread to core." try running BPP with the `--no-pin` option:
 
 ```bash
 bpp --no-pin --cfile baobab.A00.ctl
 ```
+We need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
-Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
-
-### Synchronization point: Make sure everybody reached this stage
+### :zzz: Synchronization point: Make sure everybody reached this stage :zzz:
 ***
 
 ## Output screen
