@@ -7,8 +7,11 @@ Using IQTree2 it is possible to concatenate multiple independent alignments into
  
 ```bash
 cd ../../concatenation
-iqtree2 -p ../filtered-alignments/ --out-aln concatenated.fas
+iqtree2 -p ../filtered_alignments/ --out-aln concatenated.fas
+ls
+concatenated.fas  concatenated.fas.nex  concatenated.fas.partitions
 ```
+
 This command creates a concatenated alignment in fasta (concatenated.fas) and nexus (concatenated.fas.nex) format by stitching together all the filtered alignments found in the `filtered_alignments` folder. We will continue with the concatenated.fas file. 
 
 ### Partition file
@@ -67,8 +70,8 @@ tar -xvzf concat-iqtree-gtr.tar.gz
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 
 # Or download the resulting files: 
-wget XXXXXXXXXX
-tar -xvzf XXXXXXXXXXXXXX
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-model-sel.tar.gz
+tar -xvzf concat-iqtree-model-sel.tar.gz
 
 # RAxML-ng command:
 raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
@@ -88,6 +91,20 @@ cat T5.raxml.bestTree figa-topology.tre > pubvsinf.tre
 raxml-ng --rfdist --tree pubvsinf.tre --prefix RF
 
 ```
+
+## Concordance Analysis
+
+Concordance analysis in IQTree quantifies the proportion of gene trees supporting a specific topology or clade on a reference tree. To perform concordance analysis, you need a set of pre-computed gene trees (in newick format) and the reference topology, in our case the topology inferred based on the concatenated alignment. 
+
+```bash
+mkdir concordance
+cd concordance
+cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
+iqtree2 -s ../concatenated.fas -t gene_trees-gtr.nwk --gcf -te ../concat-iqtree-gtr/iqtree-T5.contree -pre gcf-gtr
+```
+
+[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+
 
 # OPTIONAL PART
 ## Number of starting trees
