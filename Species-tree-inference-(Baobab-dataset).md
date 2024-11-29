@@ -308,6 +308,12 @@ New finetune:      7.70501 0.00180 0.00154 0.00527 0.00025 0.01656
 
 43:41 spent in MCMC
 ```
+**Note:** After each round of step length optimization, BPP outputs a line with the optimizes step length values. This line can be directly incorporated into your control file for improved performance:
+
+```
+finetune = 1 Gage:7.705014 Gspr:0.001805 th1:0.001541 th2:0.005268 tau:0.000252 mix:0.016563
+```
+To enhance the convergence rate in subsequent runs, replace the existing `finetune` line in your control file with this updated line containing the optimized values, and re-run BPP.
 
 In the last part of the output, BPP summarizes the MCMC sample. There are four sections:
 
