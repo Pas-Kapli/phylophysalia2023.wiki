@@ -105,11 +105,11 @@ phase = 0 0 0 0 0 0     # phase data
 speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted trees
 
 # gamma and inverse gamma priors on thetas and root tau
- thetaprior = 2 0.01 e         # Inverse-Gamma(a, b) for thetas
+ thetaprior = 3 0.02           # Inverse-Gamma(a, b) for thetas
  tauprior   = 3 0.07           # Inverse-Gamma(a, b) for root tau
 
 # equivalently, we could have used:
-# thetaprior = invgamma 2 0.01 e
+# thetaprior = invgamma 3 0.02  
 # tauprior   = invgamma 3 0.07
 
 # gamma priors are also available
@@ -134,8 +134,8 @@ sampfreq = 5           # log sample every 5th step (after burnin)
  nsample = 100000      # number of samples to log in mcmcfile
 
 # threads
-# threads = 2          # threads = threads
-  threads = 2 1 1      # threads = threads starting_core step
+# threads = 2          # threads = threads_count
+  threads = 2 1 1      # threads = threads_count starting_core step
 ```
 ### Priors on theta and tau
 
@@ -143,8 +143,8 @@ All $\theta$ parameters (both modern and extinct ancestral species) in the MSC m
 
 ```
 thetaprior = gamma a b          # Gamma(a,b) 
-thetaprior = invgamma a b e     # Inverse-Gamma(a,b) with estimation of theta
-thetaprior = invgamma a b       # Inverse-Gamma(a,b) with integrated-out theta
+thetaprior = invgamma a b       # Inverse-Gamma(a,b) with estimation of theta
+thetaprior = invgamma a b int   # Inverse-Gamma(a,b) with integrated-out theta
 ```
 
 The prior for the the root node $\tau$ is:
