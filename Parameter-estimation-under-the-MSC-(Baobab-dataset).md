@@ -553,6 +553,9 @@ Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https:
 # download script
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py
 
+# add execute permission
+chmod +x scatter-params.py
+
 # run script on your two mcmc files
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
