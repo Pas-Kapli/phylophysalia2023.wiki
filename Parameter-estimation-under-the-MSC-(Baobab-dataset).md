@@ -295,6 +295,7 @@ New finetune:      7.60659 0.00180 0.00182 0.00457 0.00026 0.01670
 
 25:53 spent in MCMC
 ```
+In the last part of the output, BPP processes the MCMC sample file and outputs summary statistics for each parameter in the model:
 
 ```
 Node-Index  Node-Type  Node-Label
@@ -344,6 +345,25 @@ Node (+1)       Tau      Theta    Label
 9          0.003677   0.014410                   Agra,Amad,Arub [ Agra Amad Arub ]
 10         0.003259   0.011724                        Amad,Arub [ Amad Arub ]
 ```
+BPP versions starting v4.8.0 display an additional output section, displaying posterior summaries for parameters whose conditionals are analytically available or can be approximated (thetas, migration rates, introgression probabilities).
+The parameters of the conditionals are stored in the file `JOBNAME.conditional_a1b1.txt` which is summarized by BPP. Mixing efficiency is typically much higher.
+
+```
+Summarizing parameter estimates using file baobab.conditional_a1b1.txt ...
+
+ param      mean      S.D       2.5%     97.5%    2.5%HPD   97.5%HPD    Effu      Effy       c    
+--------------------------------------------------------------------------------------------------
+ theta:1  0.006035  0.000687  0.004833  0.007517  0.004706  0.007368  3.897399  0.872228  9.083285
+ theta:2  0.005386  0.000648  0.004258  0.006789  0.004149  0.006654  3.275034  0.859708  7.034599
+ theta:4  0.004474  0.000534  0.003542  0.005625  0.003469  0.005531  3.229788  0.865578  6.480029
+ theta:5  0.006306  0.000802  0.004924  0.008048  0.004796  0.007888  4.254287  0.922688  6.610829
+ theta:7  0.034489  0.002784  0.029355  0.040224  0.029155  0.040001  0.039164  0.038079  3.666643
+ theta:8  0.022575  0.001575  0.019645  0.025806  0.019494  0.025642  0.207533  0.183332  2.747749
+ theta:9  0.010914  0.005403  0.003074  0.023760  0.001870  0.021386  0.586597  0.508896  1.351882
+theta:10  0.014384  0.003458  0.008173  0.021784  0.007647  0.021203  0.217778  0.207091  1.310520
+theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  0.435441  1.360213
+```
+
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab.A00.png)
 
 <table>
