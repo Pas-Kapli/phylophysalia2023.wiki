@@ -44,7 +44,7 @@ This run produced six output files for IQTree:
 
 **Q: Check out the T2iq.treefile with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
-Let's run it for all our alignments (this should take** 1-2 minutes**):
+Let's run it for all our alignments (this should take **1-2 minutes**):
 ```bash
 cd ../
 mkdir all-GTR
