@@ -47,7 +47,7 @@ For more details check [here](https://mafft.cbrc.jp/alignment/software/manual/ma
 We will use the L-INS-i algorithm for our alignments:
 
 ```bash
-# Make sure you are in the "data" repository 
+# Make sure you are in the "data" folder 
 pwd
 # This should return:
 ~/lizard-exercise/data
