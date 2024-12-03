@@ -15,3 +15,9 @@ In the centre is depicted a class of species tree (coalescent) methods in which 
 On the right are depicted so-called two-step species tree methods, in which gene trees are first estimated using classical approaches and then used as input data to estimate a species tree using algorithms such as [Astral](https://academic.oup.com/bioinformatics/article/30/17/i541/200803?login=true) that we will use in this tutorial.
 
 _Figure and caption (edited) from [Liu et al., 2015](https://nyaspubs.onlinelibrary.wiley.com/doi/full/10.1111/nyas.12747)_
+
+
+Next, [Specie Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral)
+
+
+[Specie Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
