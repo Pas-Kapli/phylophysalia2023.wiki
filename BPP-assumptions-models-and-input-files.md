@@ -1,7 +1,9 @@
 ## Assumptions when using BPP
 ### 1. There is no recombination within a locus.
 
-To ensure this assumption is met a good strategy is to target short (e.g., 500 to 1000 bp) genomic segments (loci).
+To ensure this assumption is met a good strategy is to target short (e.g., 500 to 1000 bp) genomic segments (loci). 
+
+_Note that simulations based results suggests that phylogenomic inferences under the multi-species coalescent model are robust to realistic amounts of intralocus recombination (Zhu et al, 2021)[https://onlinelibrary.wiley.com/doi/full/10.1111/mec.16433]._
 
 ### 2. There is free recombination between loci.
 
