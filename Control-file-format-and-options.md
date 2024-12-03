@@ -19,12 +19,12 @@ See the [Imap file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia202
 
 ## Sequence file
 
-BPP takes as input a **single file containing all aligned loci of a dataset**. In this file, the alignments are arranged one after the other, in contrast to other phylogenetic software that usually concatenate them one next to the other.
+BPP requires a **single input file containing all aligned loci for a dataset**. In this file, the alignments (in PHYLIP format) are arranged sequentially, one below the other, unlike other phylogenetic software that typically concatenate them side by side.
 
 The **sequence file format** is as follows:
 
 ```
-[#SEQUENCES_LOCUS1] [#ALIGNMENT_SITES_LOCUS1]
+[#SEQUENCES_LOCUS_1] [#ALIGNMENT_SITES_LOCUS_1]
 
 SequenceNameA^SampleName1     GGAGCCAACAGAGTTTAACGTTCT...
 SequenceNameB^SampleName2     GGAGCCAACAGAGTTTAACATTCT...
@@ -34,7 +34,7 @@ SequenceNameE^SampleName5     GGAGCCAACAGAGTTTAACGTTCT...
 .
 .
 
-[#SEQUENCES_LOCUS2] [#ALIGNMENT_SITES_LOCUS2]
+[#SEQUENCES_LOCUS_2] [#ALIGNMENT_SITES_LOCUS_2]
 
 SequenceNameA^SampleName1     TCCCTTTCTCGGGCATTG...
 SequenceNameB^SampleName2     TCCCTTTCTCGGGCATTG...
