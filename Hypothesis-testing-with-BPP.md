@@ -173,7 +173,7 @@ grep BFbeta out.modelX.txt
 
 you can copy value L into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
 
-As we might not be able to finish all runs in time during the tutorial, the below table contains the output files of output files of the 48 runs:
+As we might not be able to finish all runs in time during the tutorial, the below table contains the output files of the 48 runs:
 
 | Model |   8 output files   |
 | ----- | :----------------: |
@@ -209,7 +209,7 @@ and we should be able to calculate log-scale Bayes factors by subtracting margin
 
 $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
-**Exercise:** Below is a table with our completed larger runs with 16 points. You can download the completed `betaweights.csv` and try to calculate the marginal log-likelihood for each model, and then decide which model is the most probable. Compare also the marginal likelihoods with the ones produces from the smaller runs with 8 points.
+**Exercise:** Below is a table with our completed larger runs with 16 points. You can download the completed `betaweights.csv` and try to calculate the marginal log-likelihood for each model, and then decide which model is the most probable. Compare also the marginal likelihoods with the ones produced from the smaller runs with 8 points.
 
 <table>
 <tr>
