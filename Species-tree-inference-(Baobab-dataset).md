@@ -225,9 +225,9 @@ BPP prints many values on screen which we can cluster into three categories:
 2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have 8 active proposals.
 3. The remaining columns indicate information about the chain at that point in the run, e.g. running means for the root theta and tau, sum of gene tree log-densities, and mean log-likelihood.
 
-If `finetune` was set to 1, BPP will optimize step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
+If `finetune` was set to 1, BPP will adjust step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
 
-BPP typically does four rounds of optimization and prints on screen the *Current Pjump* (acceptance proportions for each enabled MCMC move at that step), *Current finetune* (step-length/tuning parameters at that step) and *New finetune* (the new optimized tuning parameter values).
+BPP typically does four rounds of adjustments and prints on screen the *Current Pjump* (acceptance proportions for each enabled MCMC move at that step), *Current finetune* (step-lengths at that step) and *New finetune* (the new adjusted step-lengths).
 
 ```
 -*- Terms index -*-
@@ -313,7 +313,7 @@ New finetune:      7.70501 0.00180 0.00154 0.00527 0.00025 0.01656
 ```
 finetune = 1 Gage:7.705014 Gspr:0.001805 th1:0.001541 th2:0.005268 tau:0.000252 mix:0.016563
 ```
-To enhance the convergence rate in subsequent runs, replace the existing `finetune` line in your control file with this updated line containing the optimized values, and re-run BPP.
+To improve convergence rate in subsequent runs, replace the existing `finetune` line in your control file with the updated line containing the adjusted values, and re-run BPP.
 
 In the last part of the output, BPP summarizes the MCMC sample. There are four sections:
 
