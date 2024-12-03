@@ -7,9 +7,7 @@ mkdir baobap-astral
 cd baobap-astral
 
 #Download the data in the new folder
-wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz?raw=true > baobap-loci.tar.gz
-tar -xvzf baobap-loci.tar.gz
-rm baobap-loci.tar.gz
+wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz
 ```
 
 Astral runs in two steps:
@@ -19,15 +17,13 @@ Astral runs in two steps:
 We saw how to do that on the [first day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day) of the workshop:
 
 ```bash
-for i in locus-*; do raxml-ng --model GTR+G --msa $i; done
-#Alternatively you could run it with the "parallel" command
+# This will take about 2 minutes
+for i in locus-*; do iqtree2 -m GTR+G -s $i; done
 
 #Collect all the ML trees in a single file 
-cat *bestTree > baobap-mltrees.txt 
-```
+cat *treefile > baobap-mltrees.txt 
 
-This might take a while so if you prefer we can download the ML tree all in one file:
-```bash 
+#Download the file with the trees if you prefer:
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobap-mltrees.txt
 ```
 
@@ -74,7 +70,7 @@ seaview baobap-astral.tre
 ### Newick tree
 The output file of Astral is an unrooted newick tree and can be viewed with any tree viewer such as Seaview, Figtree etc. 
 
-### Branch lenghts
+### Branch lengths
 The branch lengths in the tree are in coalescent units, i.e., a direct measure of the amount of discordance in the gene trees. As such, they are prone to underestimation because of statistical noise in gene tree estimation.
 They are sensible only for internal branches and those terminal branches that correspond to species with more than one individuals sampled.
 
