@@ -432,4 +432,5 @@ Below are some results from our runs.
 
 </table>
 
-#### Next: [Demo 2: A00](Parameter-estimation-under-the-MSC-(Baobab-dataset))
+#### Next: [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+[Specie Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
