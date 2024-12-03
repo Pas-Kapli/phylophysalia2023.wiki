@@ -23,7 +23,14 @@ for i in locus-*; do iqtree2 -m GTR+G -s $i; done
 #Collect all the ML trees in a single file 
 cat *treefile > baobap-mltrees.txt 
 
-#Download the file with the trees if you prefer:
+#Create a new folder
+mkdir species-tree
+
+#Move your trees in the new folder
+mv baobap-mltrees.txt species-tree
+cd species-tree
+
+#Or download the file with the trees in the "species-tree" folder if you prefer:
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobap-mltrees.txt
 ```
 
@@ -57,13 +64,10 @@ wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/bao
 ### Running Astral
 Having the map file ("baobab.Astral.map.txt") and the input gene-trees ("baobap-mltrees.txt"), we can now run Astral:
 
-```
+```bash
 astral -i baobap-mltrees.txt -o baobap-astral.tre -a baobab.Astral.map.txt 2> baobap-astral.log
 ```
-You can visualize the astral tree on your computer using e.g. seaview, assuming you have it installed:
-```bash
-seaview baobap-astral.tre
-```
+You can visualize the astral tree on your computer using e.g. seaview or figtree
 
 ## Astral Output
 
