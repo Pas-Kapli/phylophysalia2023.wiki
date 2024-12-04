@@ -311,6 +311,23 @@ New finetune:      7.02621 0.00179 0.00169 0.01036 0.00027 0.01369 0.08648
 The last part provides a summary:
 
 ```
+Node-Index  Node-Type  Node-Label
+---------------------------------
+1           Tip        Adig
+2           Tip        Agra
+3           Tip        Agre
+4           Tip        Amad
+5           Tip        Arub
+6           Tip        Smic
+7           Root       a
+8           Inner      b
+9           Inner      c
+10          Inner      d
+11          Inner      y
+12          Inner      e
+13          Hybrid     z (parental node index: 12)
+14          Hybrid     z (parental node index: 11)
+
 
   param       mean     median      S.D       min       max       2.5%     97.5%    2.5%HPD   97.5%HPD      ESS*        Eff*      rho1  
 ---------------------------------------------------------------------------------------------------------------------------------------
