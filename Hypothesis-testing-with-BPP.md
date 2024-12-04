@@ -306,7 +306,7 @@ wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/model
 tar zxvf model2-large.tar.gz
 cd model2-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/scripts/savage-dickey.py
-./savage-dickey.py 0.01 "phi_x<-w" 1 1 mcmc.model2.txt
+./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 mcmc.model2.txt
 ```
 
 #### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
