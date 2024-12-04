@@ -139,7 +139,16 @@ If you run into problems with core pinning, or BPP exits with the error: "Error 
 bpp --no-pin --cfile baobab.A01.ctl
 ```
 
-Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
+Typically, we need to make at least two independent runs (with different starting seeds) in order to check for convergence. We will compare runs when they finish.
+
+For each run, BPP will create the following files
+|      Filename      |             Description            |
+| ------------------ | ---------------------------------- |
+| `JOBNAME.mcmc.txt` | MCMC sample file                   |
+| `JOBNAME.txt`      | Output file (log of screen output) |
+| `JOBNAME.SeedUsed` | Seed used for this run             |
+
+where `JOBNAME` is the label provided in the `jobname` control file option.
 
 ### Synchronization point: Make sure everybody reached this stage
 ***
