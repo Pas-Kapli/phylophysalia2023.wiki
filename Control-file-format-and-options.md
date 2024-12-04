@@ -85,6 +85,12 @@ speciesdelimitation = 0             # species delimitation disabled (default)
 # enable species tree inference
 speciestree = 1
 
+# species model prior (four potential priors: 0,1,2,3)
+# Method A01 (species tree inference) uses speciesmodelprior = 1
+# Method A10 (species delimitation with a fixed guide tree) uses either speciesmodelprior=0,1
+# Method A11 (joint species delimitation and species tree inference) uses either speciesmodelprior=0,1,2,3
+speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted trees
+
 # specification of: # of species, whitespace-separated list of species
 # followed by max number of sequences for each species at a locus,
 # and a starting species tree (fixed for A00 and A10)
@@ -98,11 +104,6 @@ species&tree =  6  Adig Agra Agre Amad Arub Smic
 
 cleandata = 0      # remove sites with ambiguity data (1:yes, 0:no)?
 phase = 0 0 0 0 0 0     # phase data
-# species model prior (four potential priors: 0,1,2,3)
-# Method A01 (species tree inference) uses speciesmodelprior = 1
-# Method A10 (species delimitation with a fixed guide tree) uses either speciesmodelprior=0,1
-# Method A11 (joint species delimitation and species tree inference) uses either speciesmodelprior=0,1,2,3
-speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted trees
 
 # gamma and inverse gamma priors on thetas and root tau
  thetaprior = 3 0.02           # Inverse-Gamma(a, b) for thetas
