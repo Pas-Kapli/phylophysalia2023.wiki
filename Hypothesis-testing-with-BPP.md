@@ -160,7 +160,7 @@ cd ~/DAY-4/BPP/bf/modelX/Y
 bpp --cfile modelX.ctl.Y
 ```
 
-Each `modelX` folder contains a file called `betaweights.csv`. We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
+Each `modelX` folder contains a file called `betaweights.csv` (depending on BPP version, it may be called `modelX.ctrl.betaweights.csv`; just rename to `betaweights.csv`). We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
 At the end of each run you will notice a line:
 
 ```
@@ -171,7 +171,7 @@ you can also obtain the value by grepping the output file with BFbeta, once your
 grep BFbeta out.modelX.txt
 ```
 
-you can copy value L into the correspodning line in `betaweights.txt`. Make sure the value in the *beta* column matches the BPP output.
+you can copy value L into the correspodning line in `betaweights.csv`. Make sure the value in the *beta* column matches the BPP output.
 
 As we might not be able to finish all runs in time during the tutorial, the below table contains the output files of the 48 runs:
 
@@ -184,7 +184,7 @@ As we might not be able to finish all runs in time during the tutorial, the belo
 | 5     | [bf-small-out5.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out5.tar.gz) |
 | 6     | [bf-small-out6.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out6.tar.gz) |
 
-Once the `betaweights.txt` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
+Once the `betaweights.csv` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
 
 $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
 
