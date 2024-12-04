@@ -141,7 +141,7 @@ bpp --no-pin --cfile baobab.A01.ctl
 
 Typically, we need to make at least two independent runs (with different starting seeds) in order to check for convergence. We will compare runs when they finish.
 
-For each run, BPP will create the following files
+For each A01 run, BPP will create the following files:
 |      Filename      |             Description            |
 | ------------------ | ---------------------------------- |
 | `JOBNAME.mcmc.txt` | MCMC sample file                   |
