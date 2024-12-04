@@ -160,7 +160,7 @@ cd ~/DAY-4/BPP/bf/modelX/Y
 bpp --cfile modelX.ctl.Y
 ```
 
-Each `modelX` folder contains a file called `betaweights.csv` (depending on BPP version, it may be called `modelX.ctrl.betaweights.csv`; just rename to `betaweights.csv`). We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
+Each `modelX` folder contains a file called `betaweights.csv` (depending on BPP version, it may be called `modelX.ctrl.betaweights.csv`; we will refer to it as `betaweights.csv`, therefore simply rename to `betaweights.csv`). We can make use of that file to calculate the marginal log-likelihood once the 8 runs for model X finish. The file has three columns: *beta* (beta value), *weight* (quadrature weight), *ElnfX* (average log-likelihood for power beta). The first two columns are already filled by BPP, and we need to fill the last column with the output from BPP.
 At the end of each run you will notice a line:
 
 ```
