@@ -8,6 +8,8 @@ cd baobap-astral
 
 #Download the data in the new folder
 wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz
+tar -xvzf baobap-loci.tar.gz
+rm baobap-loci.tar.gz
 ```
 
 Astral runs in two steps:
