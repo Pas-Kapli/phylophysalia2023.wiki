@@ -102,8 +102,19 @@ If you encounter issues with core pinning or see the error message: "Error while
 ```bash
 bpp --no-pin --cfile baobab.A00.ctl
 ```
-We need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
+We need to run at least two independent analyses (with different starting seeds) in order to check for convergence. We will compare runs when they finish.
 
+For each A00 run, BPP will create the following files:
+|            Filename            |                      Description                    |
+| ------------------------------ | --------------------------------------------------- |
+| `JOBNAME.mcmc.txt`             | MCMC sample file                                    |
+| `JOBNAME.txt`                  | Output file (log of screen output)                  |
+| `JOBNAME.SeedUsed`             | Seed used for this run                              |
+| `JOBNAME.conditional_a1b1.txt` | Theta estimates from using conditionals (NEW)       |
+| `JOBNAME.FigTree.tre`          | Output tree with parameters to be used with FigTree |
+| `JOBNAME.pdf`                  | Tree visualization in PDF format                    |
+
+where `JOBNAME` is the label provided in the `jobname` control file option.
 
 ### :zzz: Synchronization point: Make sure everybody reached this stage :zzz:
 ***
