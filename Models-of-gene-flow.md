@@ -127,7 +127,7 @@ migration = 2
             S C
 ```
 
-the priors are $\varpi_{AC} \sim G(2,0.5)$ with the prior mean 4 and $M_{SC} \sim G(2,1)$ from the default prior specified by `wprior`.
+the priors are $\varpi_{AC} \sim G(2,0.5)$ with the prior mean 4 and $\varpi_{SC} \sim G(2,1)$ from the default prior specified by `wprior`.
 
 ### Model of variable migration rates among loci
 
