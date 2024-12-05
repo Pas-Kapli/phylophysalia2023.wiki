@@ -104,42 +104,43 @@ species&tree = 4 A B C D
                  2 2 2 2
                  ((A,B)S, (C,D)T)R;
 
-migration = 2 200
 migration = 2
             A C
             S C
+wprior = 2 1
 ```
 
-The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* commkon ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
-The `migration` line specifies 2 migration events, from the source population $A$ to the target population $C$, and from $S$ to $C$, with migration rates $M_{AC}$ and $M_{SC}$.
+The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* common ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
+The `migration` line specifies 2 migration events, from the source population $A$ to the target population $C$, and from $S$ to $C$, with migration rates $\varpi_{AC}$ and $\varpi_{SC}$.
 
-The migration rate $M_{AC}=m_{AC}N_C$ is the expected number of immigrants in population $C$ that are from population $A$ per generation under the real-world view with time running forward, where $m_{AC}$ is the proportion of immigrants in population $C$ that are from population $A$.
+Here migration rate $\varpi_{AC}=m_{AC}/\mu$ is the mutation-scaled migration rate where $\mu$ is the mutation rate per generation. In BPP versions 4.7 and earlier, we used the population migration rate $M_{AC}=m_{AC}N_C$, which
+is the expected number of immigrants in population $C$ that are from population $A$ per generation under the real-world view with time running forward, where $m_{AC}$ is the proportion of immigrants in population $C$ that are from population $A$.
 
-The keyword `migprior` specifies a default gamma prior for all migration rates. Here, both $M_{AC}$ $M_{SC}$ are assigned the gamma prior $G(2,200)$, with prior mean 2/200=0/01.
+The keyword `wprior` specifies a default gamma prior for all migration rates. Here, both $\varpi_{AC}$ and $\varpi_{SC}$ are assigned the gamma prior $G(2,1)$, with prior mean 2/1=2.
 
 Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification takes precedence. For example, if we specify
 
 ```
-migprior = 2 200
+wprior = 2 1
 migration = 2
-            A C 2 100
+            A C 2 0.5
             S C
 ```
 
-the priors are $M_{AC} \sim G(2,100)$ with the prior mean 0.02 and $M_{SC} \sim G(2,200)$ from the default prior specified by `migprior`.
+the priors are $\varpi_{AC} \sim G(2,0.5)$ with the prior mean 4 and $M_{SC} \sim G(2,1)$ from the default prior specified by `wprior`.
 
 ### Model of variable migration rates among loci
 
-In this model, the migration rate $M_i$ at each locus $i$ varies according to a gamma distribution $M_i \sim G(\alpha_M,\alpha_M / \overline{M})$, with shape parameter $\alpha_M$ while the mean rate $\overline{M}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_M$ is a parameter that characterize the variation of $M_i$ among loci, with a small $\alpha_M$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_M$ meaning nearly constant migration rates among loci (with $\alpha_M = \inf$ meaning that all loci have the same rate).
+In this model, the migration rate $\varpi_i$ at each locus $i$ varies according to a gamma distribution $\varpi_i \sim G(\alpha_\varpi,\alpha_\varpi / \overline{\varpi})$, with shape parameter $\alpha_\varpi$ while the mean rate $\overline{\varpi}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_\varpi$ is a parameter that characterize the variation of $\varpi_i$ among loci, with a small $\alpha\varpiM$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_\varpi$ meaning nearly constant migration rates among loci (with $\alpha_\varpi = \inf$ meaning that all loci have the same rate).
 
 ```
- migprior = 2 200
+   wprior = 2 1
 migration = 2
-            A C 2 100 5
+            A C 2 0.5 5
             S C         
 ```
 
-In the above example, $M_{SC}$ is applied to all loci with the default prior $G(2,200)$, but $M_{AC}$ varies among loci according to the shape parameter $\alpha_M = 5$, and the mean rate for all loci $\overline{M}_{AC}$ is assigned the gamma prior $G(2,100)$.
+In the above example, $\varpi_{SC}$ is applied to all loci with the default prior $G(2,1)$, but $\varpi_{AC}$ varies among loci according to the shape parameter $\alpha_\varpi = 5$, and the mean rate for all loci $\overline{\varpi}_{AC}$ is assigned the gamma prior $G(2,0.5)$.
 
 #### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
 
