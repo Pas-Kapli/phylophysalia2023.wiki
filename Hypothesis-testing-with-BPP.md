@@ -156,6 +156,7 @@ for i in {1..6}; do cd model$i; for j in {1..8}; do mv model$i.ctl.$j $j; done; 
 
 You can check that your directory and file structure resembles the diagram above (Note: the above diagram is shortened and does not show the directories for models 2 to 5).
 ```bash
+cd ~/DAY-4
 tree
 # or:  tree --charset=ascii
 ```
