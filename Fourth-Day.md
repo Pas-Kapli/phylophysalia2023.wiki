@@ -1,7 +1,7 @@
 ## [ABBA-BABA](https://github.com/Pas-Kapli/phylophysalia2023/wiki/ABBA%E2%80%90BABA)
 
 ## [Models of gene flow](Models-of-gene-flow)
-* [Multispecies coalesscent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
+* [Multispecies coalescent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
 * [Multispecies coalescent with migration (MSC-M) model](Models-of-gene-flow#multispecies-coalescent-with-migration-msc-m-model)
 
 ## [Demo: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
