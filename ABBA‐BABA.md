@@ -51,5 +51,5 @@ rm baobab.tar.gz
 
 ```bash
 cd ~/DAY-4/baobab
-bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --out o --map baobab.map.txt --bscount 1000 --seed 10
+bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --map baobab.map.txt --bscount 1000 --seed 10
 ```
