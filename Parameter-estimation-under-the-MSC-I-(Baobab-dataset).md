@@ -167,6 +167,7 @@ Typically, we need to make at least two runs in order to check for convergence. 
 ***
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
+See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt) for the MSC-I analysis.
 
 ```
 Analysis started at: Tue Dec  3 14:49:45 2024
