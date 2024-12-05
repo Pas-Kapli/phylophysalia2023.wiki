@@ -8,7 +8,13 @@ where
 
 $$ f(X\ |\ M) = \int_\theta f(X\ |\ \theta, M) f(\theta\ |\ M)d\theta $$
 
-is the marginal likelihood for model $M$. It is a likelihood function that has been integrated over the parameter space, i.e. the probability of generating the observed sample for all possible parameter values. You can think of it as the probability of the model.
+is the marginal likelihood for model $M$. It is a likelihood function that has been integrated over the parameter space, i.e. the probability of generating the observed sample for all possible parameter values. You may think of it as the probability of the model (but it's not).
+
+(**Start of note:** If you want to consider the probability of a model given the data, you could use Bayes' theorem:
+
+$$ P(M_k\ |\ X) = \frac{P(X\ |\ M_k)P(M_k)}{P(X)} $$
+
+where $P(X) = \sum_j P(X\ |\ M_j)P(M_j)$ is the total probability of the data considering all possible models.  **End of note**)
 
 For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $|B_{10}| > 100$). Below is a table from Kass and Raftery, 1995 
 
