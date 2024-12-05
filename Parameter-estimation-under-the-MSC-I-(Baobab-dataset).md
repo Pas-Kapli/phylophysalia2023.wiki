@@ -79,6 +79,7 @@ You should obtain the following newick string:
 ```
 (Smic, (Agre,(Adig,((z[&phi=0.100000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.900000,tau-parent=yes])e)d)c)b)a;
 ```
+For more information on the `--msci-create` option, see the [documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
 
 We will use the following control file for the inference (which already includes the correct MSC-I model):
 
