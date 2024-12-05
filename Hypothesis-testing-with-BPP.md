@@ -154,6 +154,12 @@ for i in {1..6}; do cd model$i; for j in {1..8}; do mv model$i.ctl.$j $j; done; 
 ```
 **We now have 48 control files (6 models $\times$ 8 points). Each one of us picks 1-2 control files and runs them.**
 
+You can check that your directory and file structure resembles the diagram above (Note: the above diagram is shortened and does not show the directories for models 2 to 5).
+```bash
+tree
+# or:  tree --charset=ascii
+```
+
 Select a model (say X) and one of the 8 files (say Y), and run bpp. **IMPORTANT: Change X and Y in the following command to the numbers you picked:**
 ```bash
 cd ~/DAY-4/BPP/bf/modelX/Y
