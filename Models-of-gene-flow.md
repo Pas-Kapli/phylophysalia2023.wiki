@@ -21,7 +21,14 @@ The following illustration shows an example of an MSC-I model with one embedded 
 ### Specifying an MSC-I model
 
 Even with a single introgression event, constructing an extended newick format for the MSC-I model can be tedious. BPP provides a simple tool for specifying the introgression events on a binary species tree using source and target branches, and prints out the extended newick notation for the MSC-I model.
-The command works by providing a text file with the specifications of the model, an
+The command operates by reading a text file that defines the model's specifications, including:
+
+* A binary rooted species tree with labels on its internal nodes.
+* A list of introgression events specified on the tree's edges.
+* Details regarding the presence of tau parameters at the source introgression node to differentiate among models.
+
+For more information, refer to the [--msci-create documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
+
 
 ```bash
 bpp --msci-create msci.txt
@@ -131,7 +138,7 @@ the priors are $\varpi_{AC} \sim G(2,0.5)$ with the prior mean 4 and $\varpi_{SC
 
 ### Model of variable migration rates among loci
 
-In this model, the migration rate $\varpi_i$ at each locus $i$ varies according to a gamma distribution $\varpi_i \sim G(\alpha_\varpi,\alpha_\varpi / \overline{\varpi})$, with shape parameter $\alpha_\varpi$ while the mean rate $\overline{\varpi}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_\varpi$ is a parameter that characterize the variation of $\varpi_i$ among loci, with a small $\alpha\varpiM$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_\varpi$ meaning nearly constant migration rates among loci (with $\alpha_\varpi = \inf$ meaning that all loci have the same rate).
+In this model, the migration rate $\varpi_i$ at each locus $i$ varies according to a gamma distribution $\varpi_i \sim G(\alpha_\varpi,\alpha_\varpi / \overline{\varpi})$, with shape parameter $\alpha_\varpi$ while the mean rate $\overline{\varpi}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_\varpi$ is a parameter that characterize the variation of $\varpi_i$ among loci, with a small $\alpha_\varpi$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_\varpi$ meaning nearly constant migration rates among loci (with $\alpha_\varpi = \inf$ meaning that all loci have the same rate).
 
 ```
    wprior = 2 1
