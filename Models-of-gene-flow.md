@@ -85,7 +85,13 @@ Model D: ((A,Y)X, (B,X)Y)R;
 
 The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus appear twice in the binary tree: once as a binary node, and once as an unary node.
 The newick notation of the "binary tree" corresponds to the MSC-I model.
-We need to use attributes like "tau-parent=X" to define the MSC-I model. 
+We need to use attributes like `tau-parent=X` to define the MSC-I model.
+
+The newick notation for the above example is:
+`(((Arub,z)y,((Amad)z,Agra)e)d,Adig)c;`
+
+To specify the MSC-I model we use the `tau-parent` attributes:
+`(((Arub,z[tau-parent=yes])y,((Amad)z[tau-parent=yes],Agra)e)d,Adig)c;`
 
 ### BPP Control file
 
