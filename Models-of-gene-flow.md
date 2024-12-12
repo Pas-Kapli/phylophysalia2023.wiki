@@ -80,6 +80,8 @@ Model C: ((H,A)S, (B,(C)H)T)R;
 Model D: ((A,Y)X, (B,X)Y)R;
 ```
 
+### Alternative way to specify MSCI models (example)
+![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-msci-binary.png)
 
 ### BPP Control file
 
