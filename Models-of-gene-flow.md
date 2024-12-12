@@ -83,6 +83,10 @@ Model D: ((A,Y)X, (B,X)Y)R;
 ### Alternative way to specify MSCI models (example)
 ![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-msci-binary.png)
 
+The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus appear twice in the binary tree: once as a binary node, and once as an unary node.
+The newick notation of the "binary tree" corresponds to the MSC-I model.
+We need to use attributes like "tau-parent=X" to define the MSC-I model. 
+
 ### BPP Control file
 
 We use the same control file as for the A00 MSC analyses with the following two changes:
