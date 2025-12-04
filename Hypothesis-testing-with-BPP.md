@@ -244,7 +244,7 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
   <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-5.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-5/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-6/betaweights.csv">betaweights.csv</a></td>
 </tr>
 </table>
 
